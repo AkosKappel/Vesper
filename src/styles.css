@@ -106,7 +106,8 @@
 
   /* Opens below its button, or above where there is no room. */
   .menu {
-    @apply inset-auto m-0 my-2 min-w-60 rounded-2xl bg-raised p-1.5 text-paper shadow-2xl ring-1 shadow-black/50 ring-paper/15;
+    /* As for the list below: no hole in a globe behind it. */
+    @apply opacity-99 inset-auto m-0 my-2 min-w-60 rounded-2xl bg-raised p-1.5 text-paper shadow-2xl ring-1 shadow-black/50 ring-paper/15;
     position-area: block-end span-inline-end;
     position-try-fallbacks:
       flip-block,

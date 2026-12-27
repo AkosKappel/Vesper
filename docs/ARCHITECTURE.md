@@ -31,7 +31,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 | State | Place |
 | --- | --- |
 | Place with its time zone | URL |
-| Recent places, sightings, language | `localStorage` |
+| Recent places, sightings, language, hidden layers of the globe | `localStorage` |
 | Satellite data, clouds, asteroids, comets, news of the Sun | `httpResource` in a service |
 | Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
 | Satellite orbits on the server | KV, one entry |

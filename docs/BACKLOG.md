@@ -102,6 +102,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | G-05 | Comets on the sky map | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-23. The five that will be brightest within a year, with their way for 60 days. Checked against JPL Horizons. None is bright now, and the text says so. |
 | G-06 | Sunspot groups and strong flares | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-24. Numbered circles on the picture of the Sun, and a panel on the main page for three days after a flare of M5 or stronger. |
 | G-07 | The solar system from above | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-20, at `/explore/planets`. SVG instead of three.js: DEC-24. |
+| G-08 | Switches for what a globe shows | 🟠 P2 | ✅ Done | 2026-12-27. Asked for by the owner. Under the zoom buttons, as on ordinary maps. |
 
 ## Ideas
 

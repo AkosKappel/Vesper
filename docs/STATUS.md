@@ -2,17 +2,16 @@
 
 *Updated 2026-12-27*
 
-**Phase:** 7, the explorer ([backlog](BACKLOG.md#phase-7-explorer)). The globes are live. G-03 to G-07 are built and tested, not yet deployed. Live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
+**Phase:** 7, the explorer ([backlog](BACKLOG.md#phase-7-explorer)). Built and live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
 
 ## Next step
 
-Deployment after the owner's OK. Then the case study (L-04) and a choice from the [ideas](BACKLOG.md#ideas).
+The case study (L-04) and a choice from the [ideas](BACKLOG.md#ideas).
 
 ## Waiting for the owner
 
 | What | Needed for |
 | --- | --- |
-| OK to push and deploy the rest of phase 7 | G-03 to G-07 |
 | Opening the live app on a real phone: speed, "Add to home screen", "Find it with your phone" and "Follow my phone" on the sky map | F-06, L-03, L-18, W-02 |
 
 ## Done so far

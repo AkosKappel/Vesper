@@ -13,7 +13,7 @@
 
     <!-- The searchable list below is the way in for those who cannot see the globe. -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-      @for (mark of marks(); track mark.id) {
+      @for (mark of drawnMarks(); track mark.id) {
         <button
           #label
           type="button"
@@ -52,6 +52,37 @@
       >
         <app-icon name="minus" />
       </button>
+      <button
+        type="button"
+        class="round-button"
+        popovertarget="layers"
+        [attr.aria-label]="text().layers"
+        [title]="text().layers"
+      >
+        <app-icon name="layers" />
+      </button>
+      <div id="layers" popover role="group" aria-labelledby="layers-title" class="menu">
+        <h2 id="layers-title" class="px-3 pt-2 pb-1 text-sm font-semibold">{{ text().layers }}</h2>
+        @for (layer of layers(); track layer.name) {
+          <label
+            class="menu-item cursor-pointer has-disabled:cursor-default has-disabled:opacity-50"
+          >
+            <input
+              type="checkbox"
+              class="size-5 accent-ember"
+              [checked]="layer.shown"
+              [disabled]="!layer.possible"
+              (change)="toggle(layer.name)"
+            />
+            {{ text().layerNames[layer.name] }}
+          </label>
+        }
+        @if (world() === 'Earth' && !sunlit()) {
+          <p class="max-w-60 px-3 pt-1 pb-2 text-sm text-pretty text-mist">
+            {{ text().needsSun }}
+          </p>
+        }
+      </div>
     </div>
   </div>
 
@@ -68,7 +99,7 @@
         </h2>
         <p class="text-pretty text-mist">{{ mark.about }}</p>
       } @else {
-        <p class="text-pretty text-mist">{{ text().hints[world()] }}</p>
+        <p class="text-pretty text-mist">{{ hint() }}</p>
       }
     </div>
     <div class="flex items-center gap-2">

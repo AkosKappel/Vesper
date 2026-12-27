@@ -172,6 +172,7 @@ test.describe('online', () => {
   });
 
   test('a pass is explained on the globe', async ({ page }) => {
+    test.slow();
     await page.goto(BRATISLAVA);
     await page.getByRole('link', { name: 'On the globe' }).click();
     await expect(page.locator('main')).toContainText('It is night at your place', {
@@ -182,6 +183,25 @@ test.describe('online', () => {
     await expectAccessible(page);
     await page.getByRole('combobox', { name: 'Find a place' }).click();
     await expect(page.getByRole('listbox')).toContainText('Tonight in your sky');
+  });
+
+  test('layers of the globe are switched off and stay off', async ({ page }) => {
+    // Two globes, drawn without a graphics card.
+    test.slow();
+    await page.goto('/explore?world=Earth');
+    const cities = page.getByRole('checkbox', { name: 'City lights' });
+    await expect(page.locator('main')).toContainText('The dots of light are towns.');
+    await page.getByRole('button', { name: 'What to show' }).click();
+    await expectAccessible(page);
+    await cities.uncheck();
+    await page.getByRole('checkbox', { name: 'Places worth knowing' }).uncheck();
+    await expect(page.locator('main')).not.toContainText('The dots of light are towns.');
+    await expect(page.locator('.globe-mark', { hasText: 'Baikonur' })).toHaveCount(0);
+
+    await page.reload();
+    await page.getByRole('button', { name: 'What to show' }).click();
+    await expect(cities).not.toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Polar lights' })).toBeChecked();
   });
 
   test('the solar system runs through time', async ({ page }) => {

@@ -32,6 +32,7 @@ import { clock as clockText, isHighlight, passName } from '../sky/words';
 import { groundPointAt } from '../sky/world';
 import type { Globe } from './globe';
 import { KINDS, LANDMARKS, World, WORLDS } from './landmarks';
+import { hiddenLayers, Layer, rememberHidden } from './layers';
 import { WorldSwitch } from './world-switch';
 
 const EARTH_RADIUS = 6371;
@@ -89,6 +90,27 @@ export class Explore {
     computation: () => null,
   });
   protected readonly sunlit = computed(() => this.wantsSun() ?? this.world() === 'Earth');
+
+  private readonly hidden = signal(hiddenLayers());
+  /** Those that make sense now. Polar lights are not known hours ahead, for the time of a pass. */
+  protected readonly layers = computed(() => {
+    const names: Layer[] =
+      this.world() !== 'Earth'
+        ? ['places']
+        : ['places', 'cities', this.pass() ? 'shadow' : 'polarLights', 'path'];
+    return names.map((name) => {
+      const possible = this.sunlit() || name === 'places' || name === 'path';
+      return { name, possible, shown: possible && !this.hidden().includes(name) };
+    });
+  });
+  private readonly shows = (name: Layer) =>
+    this.layers().some((layer) => layer.name === name && layer.shown);
+  /** Only what can be seen is explained. */
+  protected readonly hint = computed(() => {
+    const { hints, layerHints } = this.text();
+    const parts = (['cities', 'polarLights', 'path'] as const).filter(this.shows);
+    return [hints[this.world()], ...parts.map((name) => layerHints[name])].join(' ');
+  });
 
   private readonly satellites = satelliteResource(() => this.world() === 'Earth');
   private readonly station = stationTrack(
@@ -148,7 +170,7 @@ export class Explore {
     if (!this.pass()) return this.station.ahead();
     return this.passTrack.hasValue() ? this.passTrack.value() : [];
   });
-  private readonly aurora = auroraOvalResource(() => this.world() === 'Earth');
+  private readonly aurora = auroraOvalResource(() => this.shows('polarLights'));
 
   /** The place of the visitor and the space station come first: their names are never left out. */
   protected readonly marks = computed<Mark[]>(() => {
@@ -163,6 +185,12 @@ export class Explore {
     return this.world() === 'Earth'
       ? [...this.flyingMark(), ...this.homeMark(), ...places]
       : places;
+  });
+  /** Without the places, the visitor, what flies and what was chosen stay. */
+  protected readonly drawnMarks = computed(() => {
+    if (this.shows('places')) return this.marks();
+    const kept = ['home', this.flyingMark()[0]?.id, this.selectedId()];
+    return this.marks().filter(({ id }) => kept.includes(id));
   });
   private readonly homeMark = computed<Mark[]>(() =>
     this.home
@@ -278,21 +306,24 @@ export class Explore {
     effect(() =>
       this.globe()?.light(this.sunlit() ? underTheSun(this.world(), this.time()) : null),
     );
-    effect(() => this.globe()?.showShadow(this.sunlit() && !!this.pass()));
+    effect(() => this.globe()?.showShadow(this.shows('shadow')));
+    effect(() => this.globe()?.showCities(this.shows('cities')));
     effect(() => {
-      // Nobody knows them hours ahead.
-      const shown = this.world() === 'Earth' && this.sunlit() && !this.pass();
+      const shown = this.shows('polarLights');
       this.globe()?.showPolarLights(shown && this.aurora.hasValue() ? this.aurora.value() : null);
     });
     effect(() =>
       this.globe()?.draw(
-        this.track().map((point) => ({ ...point, radius: 1 + point.height / EARTH_RADIUS })),
+        (this.shows('path') ? this.track() : []).map((point) => ({
+          ...point,
+          radius: 1 + point.height / EARTH_RADIUS,
+        })),
       ),
     );
     // Labels that are new or have moved find their place with the next picture.
     effect(() => {
       this.labels();
-      this.marks();
+      this.drawnMarks();
       this.selectedId();
       this.state();
       this.globe()?.touch();
@@ -324,6 +355,13 @@ export class Explore {
     this.wantsSun.set(!this.sunlit());
   }
 
+  protected toggle(layer: Layer): void {
+    this.hidden.update((hidden) =>
+      hidden.includes(layer) ? hidden.filter((each) => each !== layer) : [...hidden, layer],
+    );
+    rememberHidden(this.hidden());
+  }
+
   protected zoom(factor: number): void {
     this.globe()?.zoom(factor);
   }
@@ -350,7 +388,7 @@ export class Explore {
     const globe = this.globe();
     if (!globe) return;
     const taken: { x: number; y: number; width: number }[] = [];
-    const marks = this.marks();
+    const marks = this.drawnMarks();
     const labels = this.labels();
     const across = labels[0]?.nativeElement.parentElement?.clientWidth ?? 0;
     const order = marks.map((_, index) => index);

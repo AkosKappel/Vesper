@@ -249,9 +249,22 @@ export const SK: Messages = {
     hints: {
       Moon: 'Ťahaním otočíš Mesiac. Na oblohe vidíš stále tú istú stranu, tu si pozrieš aj druhú.',
       Mars: 'Ťahaním otočíš Mars. Na oblohe je to iba červenkastá bodka, aj v dobrom ďalekohľade malý kotúč.',
-      Earth:
-        'Zem práve teraz, so svetlami miest a zeleným svitom tam, kde je polárna žiara. Čiara ukazuje najbližší oblet vesmírnej stanice, v tieni Zeme je modrá.',
+      Earth: 'Zem práve teraz, deň aj noc.',
     },
+    layers: 'Čo zobraziť',
+    layerNames: {
+      places: 'Zaujímavé miesta',
+      cities: 'Svetlá miest',
+      polarLights: 'Polárna žiara',
+      path: 'Dráha letu',
+      shadow: 'Tieň Zeme',
+    },
+    layerHints: {
+      cities: 'Svetelné body sú mestá.',
+      polarLights: 'Polárna žiara svieti nazeleno.',
+      path: 'Čiara ukazuje najbližší oblet vesmírnej stanice, v tieni Zeme je modrá.',
+    },
+    needsSun: 'Svetlá a tieň uvidíš, keď zapneš svetlo Slnka.',
     find: 'Nájsť miesto',
     nothing: 'Miesto s týmto názvom tu nie je.',
     across: (size) => `priemer ${size} km`,

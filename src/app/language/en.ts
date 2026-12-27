@@ -236,9 +236,22 @@ export const EN = {
     hints: {
       Moon: 'Drag to turn the Moon. In the sky you always see the same side: here is the other one too.',
       Mars: 'Drag to turn Mars. In the sky it is only a reddish dot, even in a good telescope a small disc.',
-      Earth:
-        'The Earth right now, with the lights of its towns and a green glow where polar lights are. The line is the next flight of the space station, blue in the shadow of the Earth.',
+      Earth: 'The Earth right now, day and night.',
     },
+    layers: 'What to show',
+    layerNames: {
+      places: 'Places worth knowing',
+      cities: 'City lights',
+      polarLights: 'Polar lights',
+      path: 'Flight path',
+      shadow: 'Shadow of the Earth',
+    },
+    layerHints: {
+      cities: 'The dots of light are towns.',
+      polarLights: 'Polar lights glow green.',
+      path: 'The line is the next flight of the space station, blue in the shadow of the Earth.',
+    },
+    needsSun: 'Lights and shadow appear when sunlight is on.',
     find: 'Find a place',
     nothing: 'No place with this name.',
     across: (size: string) => `${size} km across`,

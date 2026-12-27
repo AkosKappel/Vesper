@@ -118,6 +118,7 @@ export class Globe {
   private changed = true;
   private wanted = '';
   private sunlit = false;
+  private cities = true;
 
   /** Throws where the browser has no WebGL. */
   constructor(
@@ -183,6 +184,13 @@ export class Globe {
     const away = this.sun.position.clone().normalize().negate();
     this.shadow.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), away);
     this.shadow.position.copy(away).multiplyScalar(SHADOW / 2);
+    this.changed = true;
+  }
+
+  /** The lights of towns, where it is night. */
+  showCities(shown: boolean): void {
+    this.cities = shown;
+    this.lightCities();
     this.changed = true;
   }
 
@@ -290,7 +298,9 @@ export class Globe {
   }
 
   private lightCities(): void {
-    this.surface.emissive.set(this.sunlit && this.surface.emissiveMap ? CITY_LIGHTS : 'black');
+    this.surface.emissive.set(
+      this.cities && this.sunlit && this.surface.emissiveMap ? CITY_LIGHTS : 'black',
+    );
   }
 
   private wholeWorld(): number {
