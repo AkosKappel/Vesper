@@ -119,7 +119,8 @@
   }
 
   .list-panel {
-    @apply absolute inset-x-0 bottom-full z-20 mb-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl bg-raised p-1.5 shadow-2xl ring-1 shadow-black/50 ring-paper/15;
+    /* Chromium leaves a hole in a WebGL canvas above a box that covers it completely. */
+    @apply opacity-99 absolute inset-x-0 bottom-full z-20 mb-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl bg-raised p-1.5 shadow-2xl ring-1 shadow-black/50 ring-paper/15;
   }
 
   .field {

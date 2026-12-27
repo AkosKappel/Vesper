@@ -175,7 +175,8 @@ What Vesper does, how it works, whose data it uses, what happens with the visito
 The Moon, Mars and the Earth to turn, at `/explore`, with seas, craters, volcanoes, landings, observatories and dark skies.
 
 - Drag, pinch, wheel, buttons or keys move the globe. The searchable list leads to every place and is the way in for those who cannot see it.
-- It can be lit as the Sun does right now. The Earth starts that way and shows the space station with its next flight, and the visitor's place.
+- It can be lit as the Sun does right now. The Earth starts that way, with the lights of towns and the polar lights on its night side, the space station with its next flight, and the visitor's place.
+- Up to twelve of tonight's passes can be chosen, also from the main page. The globe then turns to that time and shows the shadow of the Earth: the path is orange in sunlight and blue in the shadow, which is why a satellite lights up or fades.
 - Names that would cover each other are left out until there is room.
 - A link can name the world and the place (`world`, `show`).
 - Without WebGL the page says so, and the list still tells about every place.

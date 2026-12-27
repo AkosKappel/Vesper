@@ -222,7 +222,8 @@ export const EN = {
     hints: {
       Moon: 'Drag to turn the Moon. In the sky you always see the same side: here is the other one too.',
       Mars: 'Drag to turn Mars. In the sky it is only a reddish dot, even in a good telescope a small disc.',
-      Earth: 'Drag to turn the Earth. The line is the next flight of the space station around it.',
+      Earth:
+        'The Earth right now, with the lights of its towns and a green glow where polar lights are. The line is the next flight of the space station, blue in the shadow of the Earth.',
     },
     find: 'Find a place',
     nothing: 'No place with this name.',
@@ -233,6 +234,15 @@ export const EN = {
     home: 'Your sky starts here.',
     station: 'The space station right now. It flies around the Earth in about an hour and a half.',
     moving: 'Right now',
+    passes: 'Tonight in your sky',
+    passAbout: {
+      high: (time: string, height: string) =>
+        `At ${time} it flies ${height} km up. It is night at your place, but the Sun reaches it up there.`,
+      lightsUp: (time: string) => `It leaves the shadow of the Earth at ${time} and lights up.`,
+      fades: (time: string) => `At ${time} it dives into the shadow of the Earth and fades.`,
+      stays: 'It stays in sunlight for the whole pass.',
+    },
+    onGlobe: 'On the globe',
     kinds: {
       plain: 'Plains and ice',
       crater: 'Craters',

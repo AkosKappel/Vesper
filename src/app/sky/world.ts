@@ -26,6 +26,7 @@ export function groundPointAt(track: GroundPoint[], time: Date): GroundPoint | n
     latitude: between(from.latitude, to.latitude),
     longitude: wrap(from.longitude + wrap(to.longitude - from.longitude) * part),
     height: between(from.height, to.height),
+    lit: from.lit,
   };
 }
 

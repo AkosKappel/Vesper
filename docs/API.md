@@ -44,6 +44,10 @@ While developing, work with a saved file, not with the live address.
 
 The Kp index in spans of three hours for the past week and the next three days, times in UTC without saying so. How far the lights reach follows NOAA's [table of latitudes](https://www.swpc.noaa.gov/content/tips-viewing-aurora). In the public domain.
 
+`https://services.swpc.noaa.gov/json/ovation_aurora_latest.json`
+
+Strength of the polar lights from 0 to 100 for every degree, about an hour ahead (900 kB, 90 kB compressed). Asked for only when the globe of the Earth is open. Values up to 4 are left out as noise.
+
 ### NASA JPL
 
 `https://ssd-api.jpl.nasa.gov/cad.api` with `dist-max`, `date-min`, `date-max` ([documentation](https://ssd-api.jpl.nasa.gov/doc/cad.html))
@@ -71,6 +75,7 @@ Surfaces of the globes in `public/globes`, 4096 x 2048 pixels, longitude 0 in th
 | --- | --- |
 | `moon.webp` | [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio |
 | `mars.webp` | Viking colour mosaic (MDIM 2.1, USGS) from [NASA Trek](https://trek.nasa.gov/mars/), 128 tiles joined, less blue |
+| `lights.webp` | Black Marble from NASA GIBS, only its lights: the red part above 19% |
 | `earth.webp` | Blue Marble from [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/) |
 
 ### USGS

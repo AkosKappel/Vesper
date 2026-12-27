@@ -154,6 +154,16 @@ test.describe('online', () => {
     await expect(page.locator('.globe-mark-chosen span')).toBeVisible({ timeout: 20_000 });
   });
 
+  test('a pass is explained on the globe', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await page.getByRole('link', { name: 'On the globe' }).click();
+    await expect(page.locator('main')).toContainText('It is night at your place');
+    await expect(page.locator('.globe-mark-chosen span')).toBeVisible({ timeout: 20_000 });
+    await expectAccessible(page);
+    await page.getByRole('combobox', { name: 'Find a place' }).click();
+    await expect(page.getByRole('listbox')).toContainText('Tonight in your sky');
+  });
+
   test('the pages are reached with the keyboard', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.keyboard.press('Tab');

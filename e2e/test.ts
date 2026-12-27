@@ -50,6 +50,9 @@ export const test = base.extend<{ cloudCover: number }>({
     await context.route('https://services.swpc.noaa.gov/**', (route) =>
       route.fulfill({ json: [{ time_tag: '2026-12-27T18:00:00', kp: 8 }] }),
     );
+    await context.route('**/ovation_aurora_latest.json', (route) =>
+      route.fulfill({ json: { coordinates: [[20, 68, 60]] } }),
+    );
     await context.route('https://sdo.gsfc.nasa.gov/**', (route) =>
       route.fulfill({ path: 'public/icons/192.png' }),
     );

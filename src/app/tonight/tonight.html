@@ -55,6 +55,13 @@
               [title]="passName(pass, messages())"
               [text]="instruction() ?? ''"
             />
+            <a
+              routerLink="/explore"
+              [queryParams]="{ world: 'Earth', show: pass.id }"
+              class="button-quiet"
+            >
+              <app-icon class="size-4" name="globe" />{{ messages().explore.onGlobe }}
+            </a>
           </div>
           <app-pass-finder class="mt-3 block empty:hidden" [pass]="pass" />
         </section>

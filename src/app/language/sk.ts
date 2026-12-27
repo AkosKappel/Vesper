@@ -236,7 +236,8 @@ export const SK: Messages = {
     hints: {
       Moon: 'Ťahaním otočíš Mesiac. Na oblohe vidíš stále tú istú stranu, tu si pozrieš aj druhú.',
       Mars: 'Ťahaním otočíš Mars. Na oblohe je to iba červenkastá bodka, aj v dobrom ďalekohľade malý kotúč.',
-      Earth: 'Ťahaním otočíš Zem. Čiara ukazuje najbližší oblet vesmírnej stanice.',
+      Earth:
+        'Zem práve teraz, so svetlami miest a zeleným svitom tam, kde je polárna žiara. Čiara ukazuje najbližší oblet vesmírnej stanice, v tieni Zeme je modrá.',
     },
     find: 'Nájsť miesto',
     nothing: 'Miesto s týmto názvom tu nie je.',
@@ -247,6 +248,15 @@ export const SK: Messages = {
     home: 'Tu sa začína tvoja obloha.',
     station: 'Vesmírna stanica práve teraz. Zem obletí asi za hodinu a pol.',
     moving: 'Práve teraz',
+    passes: 'Dnes v noci na tvojej oblohe',
+    passAbout: {
+      high: (time, height) =>
+        `O ${time} letí vo výške ${height} km. U teba je noc, ale tam hore svieti Slnko.`,
+      lightsUp: (time) => `O ${time} vyjde z tieňa Zeme a rozsvieti sa.`,
+      fades: (time) => `O ${time} sa ponorí do tieňa Zeme a zhasne.`,
+      stays: 'Počas celého preletu zostáva na slnku.',
+    },
+    onGlobe: 'Na glóbuse',
     kinds: {
       plain: 'Roviny a ľad',
       crater: 'Krátery',
