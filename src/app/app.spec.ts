@@ -26,7 +26,6 @@ describe('app', () => {
 
   beforeEach(() => {
     localStorage.clear();
-    document.documentElement.removeAttribute('data-night-vision');
     Element.prototype.scrollIntoView = () => undefined;
     const over = testPass({ at: '2026-12-27T15:45:00Z' });
     TestBed.configureTestingModule({
@@ -152,15 +151,5 @@ describe('app', () => {
     expect(document.documentElement.lang).toBe('sk');
     expect(document.title).toBe('Dnes v noci | Vesper');
     expect(localStorage.getItem('language')).toBe('sk');
-  });
-
-  it('remembers night vision', async () => {
-    const { button, settle } = await open('/place');
-
-    button('Night vision')?.click();
-    await settle();
-
-    expect(document.documentElement.hasAttribute('data-night-vision')).toBe(true);
-    expect(localStorage.getItem('night-vision')).toBe('on');
   });
 });

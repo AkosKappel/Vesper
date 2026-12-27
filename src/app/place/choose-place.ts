@@ -4,11 +4,10 @@ import { Router, RouterLink } from '@angular/router';
 import { placeSearchResource } from '../data/places';
 import { Language } from '../language/language';
 import { LanguageSwitch } from '../language/language-switch';
-import { NightVisionToggle } from '../night-vision-toggle';
 import { toParams } from './place';
 
 @Component({
-  imports: [LanguageSwitch, NightVisionToggle, RouterLink],
+  imports: [LanguageSwitch, RouterLink],
   selector: 'app-choose-place',
   templateUrl: './choose-place.html',
 })

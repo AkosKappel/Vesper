@@ -5,7 +5,7 @@ Each phase ends with a deployed, tested app. Accessibility, tests and performanc
 | Phase | Goal | Finished when |
 | --- | --- | --- |
 | **1. Foundation** | Correct passes for one place, live on the internet | A place can be chosen, tonight's visible passes are listed and match an independent source, the app is deployed, CI is green, RISK-1 is settled |
-| **2. First version** | The question is answered at a glance | Visual direction chosen; verdict, clouds, sky chart and night vision work; the app speaks its languages |
+| **2. First version** | The question is answered at a glance | Visual direction chosen; verdict, clouds and sky chart work; the app speaks its languages |
 | **3. The rest of the sky** | More than satellites | Moon, planets, darkness and asteroids are on the night's timeline |
 | **4. Planning and launch** | A reason to come back, ready for the portfolio | The coming nights and calendar export work; the app can be installed and opens without a connection; README has screenshots; the case study is published |
 

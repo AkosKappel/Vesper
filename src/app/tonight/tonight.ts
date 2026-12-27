@@ -20,7 +20,6 @@ import { clearestCover, cloudCoverAt, cloudResource } from '../data/clouds';
 import { satelliteResource } from '../data/satellites';
 import { Language } from '../language/language';
 import { LanguageSwitch } from '../language/language-switch';
-import { NightVisionToggle } from '../night-vision-toggle';
 import { fromParams, Place } from '../place/place';
 import { moonDuring, planetsDuring } from '../sky/bodies';
 import { Night, nightAt, NoNight } from '../sky/night';
@@ -51,7 +50,6 @@ const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
     SkyEvents,
     LanguageSwitch,
     NightTimeline,
-    NightVisionToggle,
     PassList,
     RouterLink,
     SkyView,

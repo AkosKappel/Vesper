@@ -211,8 +211,6 @@ export const EN = {
     locating: 'Finding you…',
     locationFailed: 'Your location is not available. Search for a town instead.',
   },
-
-  nightVision: 'Night vision',
 };
 
 function later(minutes: number): string {

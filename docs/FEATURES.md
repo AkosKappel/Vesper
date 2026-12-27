@@ -11,7 +11,6 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Clouds](#clouds) | 2 | Shipped | V-02 |
 | [Sky chart](#sky-chart) | 2 | Shipped | V-03, S-05 |
 | [Verdict](#verdict) | 2 | Shipped | V-04 |
-| [Night vision](#night-vision) | 2 | Shipped | V-06 |
 | [Moon and planets](#moon-and-planets) | 3 | Shipped | S-01, S-02 |
 | [Timeline](#timeline) | 3 | Shipped | S-03 |
 | [Asteroids](#asteroids) | 3 | Shipped | S-04 |
@@ -58,12 +57,6 @@ The headline: whether to go outside and when, for example "Step outside at 18:42
 
 - The rules are written by hand and unit tested, so every verdict can be explained.
 - It never promises more than the data: uncertain clouds lead to a cautious sentence.
-
-## Night vision
-
-Everything in dim red, so the eyes stay used to the dark. One tap turns it on, and it is remembered.
-
-- No white or blue light remains, images and form controls included.
 
 ## Moon and planets
 

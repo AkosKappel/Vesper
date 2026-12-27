@@ -35,7 +35,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | V-03 | Sky chart | 🔴 P1 | ✅ Done | 2026-12-27. Panorama with path, times and a text equivalent. Shows passes that begin or end in the shadow. |
 | V-04 | Verdict | 🔴 P1 | ✅ Done | 2026-12-27. A space station is preferred to fainter satellites, then height against clouds. |
 | V-05 | Brightness | 🟠 P2 | ⛔ Blocked | 2026-12-27: no source of standard magnitudes with a clear licence was found, and values for single satellites differ between websites. The page shows none instead of guessing ([RISK-2](ARCHITECTURE.md#risks)). Waits for a source. |
-| V-06 | Night vision | 🟠 P2 | ✅ Done | 2026-12-27. All colours turn red, remembered in the browser. |
+| V-06 | Night vision | 🟠 P2 | ⛔ Removed | 2026-12-27. Built, then removed: the owner did not like it (DEC-16). |
 | V-07 | Languages | 🔴 P1 | ✅ Done | 2026-12-27. English and Slovak in typed message files (DEC-13). Follows the browser, can be changed on every page and is remembered. |
 | V-08 | End-to-end tests and Lighthouse in CI | 🟠 P2 | ✅ Done | 2026-12-27. Seven journeys on a desktop and a phone size, axe on every page, Lighthouse with at least 95 for speed and 100 for the rest. Saved satellites instead of live data. |
 

@@ -14,18 +14,6 @@
   --color-mist: #c3b2cf;
 }
 
-/* Only red light remains, so the eyes stay used to the dark. */
-:root[data-night-vision] {
-  --color-night: #080000;
-  --color-dusk: #2b0400;
-  --color-ember: #ff5a44;
-  --color-glow: #2e0500;
-  --color-horizon: #a81c08;
-  --color-ground: #050000;
-  --color-paper: #ff5a44;
-  --color-mist: #ee4c38;
-}
-
 @layer base {
   body {
     @apply bg-ground text-paper antialiased;

@@ -11,7 +11,7 @@ Chosen 2026-12-27 ([DEC-11](DECISIONS.md#dec-11-dusk)). The page is the view fro
 
 ## Colours
 
-Tokens in `src/styles.css`. Night vision replaces all of them.
+Tokens in `src/styles.css`.
 
 | Token | Dusk | For |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Bricolage Grotesque for everything, served by the app itself. It has a warm char
 
 - **The answer comes first.** The verdict is the largest thing on the page and is understood within seconds.
 - **Dark by nature.** There is one dark theme, no light one. White areas would blind at night.
-- **Night vision** turns everything dim red. Colour therefore never carries meaning alone.
+- **Colour** never carries meaning alone.
 - **One hand, outside, in the cold:** large targets, the main action within reach of the thumb.
 - **Directions in words** and on the chart, with degrees as a detail.
 - **Calm.** A sky at dusk, not a cockpit: no neon, no glowing panels, no invented instruments.

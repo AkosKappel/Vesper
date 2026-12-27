@@ -45,18 +45,13 @@ test.describe('online', () => {
     expect((await download).suggestedFilename()).toMatch(/\.ics$/);
   });
 
-  test('Slovak and night vision stay after a reload', async ({ page }) => {
+  test('Slovak stays after a reload', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.getByRole('button', { name: 'Slovenčina' }).click();
-    await page.getByRole('button', { name: /Nočné/ }).click();
     await page.reload();
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'sk');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/dnes|von/i);
-    await expect(page.getByRole('button', { name: /Nočné/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
     await expect(page.locator('app-sky-events li').first()).toBeVisible();
     await expectAccessible(page);
   });

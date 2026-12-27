@@ -20,7 +20,7 @@ As a portfolio project it also shows modern Angular, real calculations with test
 2. **Made for the naked eye.** Only what can be seen without equipment is recommended.
 3. **Plain words.** "High in the south-west", not "azimuth 225°". The numbers are there on request.
 4. **Honest about certainty.** Brightness is an estimate, a forecast can be wrong and orbit data ages. The app says so.
-5. **Usable in the dark.** Outside, at night, with one hand, without ruining night vision.
+5. **Usable in the dark.** Outside, at night, with one hand, on a dark screen.
 6. **No account.** The place stays in the browser.
 
 ## First version

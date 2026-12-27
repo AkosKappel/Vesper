@@ -220,8 +220,6 @@ export const SK: Messages = {
     locating: 'Hľadám ťa…',
     locationFailed: 'Tvoja poloha nie je dostupná. Vyhľadaj radšej mesto.',
   },
-
-  nightVision: 'Nočné videnie',
 };
 
 function after(minutes: number): string {

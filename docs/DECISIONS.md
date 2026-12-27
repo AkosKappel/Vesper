@@ -67,3 +67,7 @@ Addresses carry no language: a shared link opens in the reader's own.
 ## DEC-15: Service worker by hand
 
 2026-12-27. `public/sw.js` has three rules in under a hundred lines: hashed files from the cache, pages and data from the network first, and the last answer after four seconds. Angular's own service worker needs a dependency and a configuration file, and serves the previous version on the first visit after a release. Look again when offline use needs more, such as background updates.
+
+## DEC-16: No night vision mode
+
+2026-12-27, owner. A mode in dim red was built and removed again: it looked bad, and the app is dark enough without it.
