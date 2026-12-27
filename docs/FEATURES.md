@@ -25,8 +25,9 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Weather by the hour](#weather-by-the-hour) | 5 | Shipped | W-01 |
 | [Sky map](#sky-map) | 5 | Shipped | W-02 |
 | [Binoculars and camera](#binoculars-and-camera) | 5 | Shipped | W-03 |
-| [Moon and Sun](#moon-and-sun) | 6 | In progress | R-05 |
-| [About](#about) | 6 | In progress | R-03 |
+| [Moon and Sun](#moon-and-sun) | 6 | Shipped | R-05 |
+| [About](#about) | 6 | Shipped | R-03 |
+| [Globes](#globes) | 7 | In progress | G-01, G-02 |
 
 ## Place
 
@@ -159,6 +160,7 @@ For those who want more than the naked eye: the hours without Sun and Moon, the 
 
 Its own page at `/moon`. The Moon is drawn as it hangs in the sky of the place, with the right side lit and the right tilt, for tonight or any of the next 30 days.
 
+- About thirty places on it can be tapped. Each says what it is and how the Sun stands there. Craters and mountains in low light are recommended, because they stand out then.
 - Phase in words, lit part, rise, highest point, set, distance and the next four phases.
 - The Sun: length of the day and its change, sunrise and sunset, golden and blue hour, the next solstice or equinox, and today's picture by NASA.
 - Polar day and polar night are said in words.
@@ -167,3 +169,13 @@ Its own page at `/moon`. The Moon is drawn as it hangs in the sky of the place, 
 ## About
 
 What Vesper does, how it works, whose data it uses, what happens with the visitor's place, how exact it is and who made it.
+
+## Globes
+
+The Moon, Mars and the Earth to turn, at `/explore`, with seas, craters, volcanoes, landings, observatories and dark skies.
+
+- Drag, pinch, wheel, buttons or keys move the globe. The searchable list leads to every place and is the way in for those who cannot see it.
+- It can be lit as the Sun does right now. The Earth starts that way and shows the space station with its next flight, and the visitor's place.
+- Names that would cover each other are left out until there is room.
+- A link can name the world and the place (`world`, `show`).
+- Without WebGL the page says so, and the list still tells about every place.

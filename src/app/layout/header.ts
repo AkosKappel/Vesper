@@ -18,11 +18,19 @@ export class Header {
   protected readonly text = computed(() => this.messages().layout);
 
   /** Without a place in the address, these pages open for the last one. */
-  protected readonly links = computed<{ path: string; icon: IconName; label: string }[]>(() => [
-    { path: '/', icon: 'star', label: this.text().tonight },
-    { path: '/sky', icon: 'compass', label: this.text().sky },
-    { path: '/moon', icon: 'moon', label: this.text().moon },
-    { path: '/about', icon: 'about', label: this.text().about },
+  protected readonly links = computed<
+    { path: string; icon: IconName; label: string; short: string }[]
+  >(() => [
+    { path: '/', icon: 'star', label: this.text().tonight, short: this.text().short.tonight },
+    { path: '/sky', icon: 'compass', label: this.text().sky, short: this.text().short.sky },
+    { path: '/moon', icon: 'moon', label: this.text().moon, short: this.text().short.moon },
+    {
+      path: '/explore',
+      icon: 'globe',
+      label: this.text().explore,
+      short: this.text().short.explore,
+    },
+    { path: '/about', icon: 'about', label: this.text().about, short: this.text().short.about },
   ]);
 
   /** The route's guard has just put the current place first. */

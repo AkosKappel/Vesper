@@ -56,6 +56,7 @@ export const SK: Messages = {
   },
 
   bodies: {
+    Earth: 'Zem',
     Moon: 'Mesiac',
     Mercury: 'Merkúr',
     Venus: 'Venuša',
@@ -107,7 +108,9 @@ export const SK: Messages = {
     tonight: 'Dnes v noci',
     sky: 'Mapa oblohy',
     moon: 'Mesiac a Slnko',
+    explore: 'Glóbusy',
     about: 'O aplikácii',
+    short: { tonight: 'Dnes', sky: 'Mapa', moon: 'Mesiac', explore: 'Glóbusy', about: 'O appke' },
     choosePlace: 'Vyber miesto',
     changePlace: 'zmeniť miesto',
     tagline: 'Povie ti, kedy sa oplatí pozrieť hore a kam.',
@@ -180,6 +183,17 @@ export const SK: Messages = {
     close: 'bližšie než zvyčajne',
     far: 'ďalej než zvyčajne',
     never: 'v tento deň nie',
+    guide: {
+      title: 'Miesta na Mesiaci',
+      hint: 'Ťukni na bodku a zistíš, čo vidíš. Mesiac je nakreslený tak, ako visí na tvojej oblohe.',
+      best: 'V ďalekohľade vyniknú, svetlo je tam nízko:',
+      light: {
+        dark: 'V tomto čase je v tme.',
+        low: 'Slnko je tam nízko a tiene sú dlhé: práve vtedy vyzerá najlepšie.',
+        high: 'Slnko je tam teraz vysoko.',
+      },
+      globe: 'Otoč si Mesiac',
+    },
     month: 'Najbližších 30 dní',
     monthHint: 'Vyber deň a uvidíš, ako bude Mesiac vyzerať.',
     next: 'Najbližšie fázy',
@@ -210,6 +224,40 @@ export const SK: Messages = {
       'Slnko v posledných hodinách očami družice SDO agentúry NASA. Tmavé bodky sú slnečné škvrny, mnohé väčšie než Zem. Do samotného Slnka sa nikdy nepozeraj.',
   },
 
+  explore: {
+    title: 'Glóbusy Mesiaca, Marsu a Zeme',
+    label: (world) =>
+      `Glóbus: ${world}. Šípkami sa otáča, plus a mínus menia veľkosť. Zoznam nižšie vedie ku každému miestu.`,
+    worlds: 'Svet',
+    loading: 'Načítava sa povrch…',
+    failed:
+      'Tento glóbus sa na tvojom zariadení nedá zobraziť. Zoznam aj tak povie o každom mieste.',
+    hints: {
+      Moon: 'Ťahaním otočíš Mesiac. Na oblohe vidíš stále tú istú stranu, tu si pozrieš aj druhú.',
+      Mars: 'Ťahaním otočíš Mars. Na oblohe je to iba červenkastá bodka, aj v dobrom ďalekohľade malý kotúč.',
+      Earth: 'Ťahaním otočíš Zem. Čiara ukazuje najbližší oblet vesmírnej stanice.',
+    },
+    find: 'Nájsť miesto',
+    nothing: 'Miesto s týmto názvom tu nie je.',
+    across: (size) => `priemer ${size} km`,
+    sunlight: 'Svetlo Slnka',
+    sunlightHint: 'Osvetliť tak, ako práve svieti Slnko',
+    inTheSky: 'Na oblohe',
+    home: 'Tu sa začína tvoja obloha.',
+    station: 'Vesmírna stanica práve teraz. Zem obletí asi za hodinu a pol.',
+    moving: 'Práve teraz',
+    kinds: {
+      plain: 'Roviny a ľad',
+      crater: 'Krátery',
+      height: 'Hory a sopky',
+      valley: 'Údolia',
+      landing: 'Pristátia',
+      launch: 'Kozmodrómy',
+      observatory: 'Observatóriá',
+      darkness: 'Tmavá obloha',
+    },
+  },
+
   aboutPage: {
     heading: 'Takmer každý jasný večer sa oplatí pozrieť hore.',
     intro:
@@ -234,10 +282,11 @@ export const SK: Messages = {
     sources: [
       'Dráhy družíc, niekoľkokrát denne.',
       'Predpoveď počasia a vyhľadávanie miest.',
-      'Asteroidy, snímky Mesiaca a planét a dnešné Slnko.',
+      'Asteroidy, snímky planét, povrchy glóbusov a dnešné Slnko.',
       'Predpoveď polárnej žiary.',
       'Hviezdy a čiary súhvezdí.',
       'Mapa sveta.',
+      'Názvy a polohy miest na Mesiaci a Marse.',
     ],
     privacy: 'Tvoje miesto ostáva u teba',
     privacyText:

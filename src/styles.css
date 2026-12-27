@@ -24,7 +24,7 @@
   --tabs: 4rem;
 }
 
-@media (width >= 48rem) {
+@media (width >= 64rem) {
   :root {
     --tabs: 0px;
   }
@@ -120,6 +120,59 @@
 
   .list-panel {
     @apply absolute inset-x-0 bottom-full z-20 mb-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl bg-raised p-1.5 shadow-2xl ring-1 shadow-black/50 ring-paper/15;
+  }
+
+  .chip {
+    @apply min-h-9 rounded-full bg-ground/50 px-3.5 text-sm font-medium ring-1 ring-mist/40 transition hover:ring-ember;
+  }
+
+  /* A place on the drawn Moon: a small dot in a target that is easier to hit. */
+  .moon-mark {
+    @apply absolute grid size-6 -translate-1/2 place-items-center rounded-full before:size-1.5 before:rounded-full before:bg-ember before:ring-2 before:ring-ground/50 before:transition hover:before:scale-175 aria-pressed:before:size-4 aria-pressed:before:bg-transparent aria-pressed:before:ring-3 aria-pressed:before:ring-ember;
+  }
+
+  .globe-sky {
+    background: radial-gradient(circle at 50% 45%, var(--color-night), var(--color-ground) 75%);
+  }
+
+  /* Moved to its place on the globe after every picture. */
+  .globe-mark {
+    @apply pointer-events-auto invisible absolute top-0 left-0 size-0 cursor-pointer text-xs font-medium;
+
+    &::before {
+      @apply absolute size-2 -translate-1/2 rounded-full bg-paper ring-2 ring-ground/60;
+      content: '';
+    }
+
+    /* The target for a finger. */
+    &::after {
+      @apply absolute size-7 -translate-1/2 rounded-full;
+      content: '';
+    }
+
+    & span {
+      @apply absolute top-1.5 -translate-x-1/2 px-1 whitespace-nowrap;
+      text-shadow:
+        0 0 3px var(--color-ground),
+        0 0 6px var(--color-ground),
+        0 1px 2px var(--color-ground);
+    }
+
+    &.nameless span {
+      display: none;
+    }
+  }
+
+  .globe-mark-human::before {
+    @apply bg-ember;
+  }
+
+  .globe-mark-chosen {
+    @apply z-10 text-ember;
+
+    &::before {
+      @apply size-4 bg-transparent ring-3 ring-ember;
+    }
   }
 
   .round-button {

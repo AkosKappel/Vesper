@@ -31,6 +31,9 @@ import { Icon } from './icon';
               <a class="footer-link" routerLink="/moon">{{ text().moon }}</a>
             </li>
             <li>
+              <a class="footer-link" routerLink="/explore">{{ text().explore }}</a>
+            </li>
+            <li>
               <a class="footer-link" routerLink="/about">{{ text().about }}</a>
             </li>
           </ul>

@@ -13,7 +13,9 @@ const placeGuard: CanActivateFn = ({ queryParams, routeConfig }) => {
   }
   const last = 'lat' in queryParams ? null : recentPlaces()[0];
   return last
-    ? router.createUrlTree([`/${routeConfig!.path}`], { queryParams: toParams(last) })
+    ? router.createUrlTree([`/${routeConfig!.path}`], {
+        queryParams: { ...queryParams, ...toParams(last) },
+      })
     : router.createUrlTree(['/place']);
 };
 
@@ -34,6 +36,10 @@ export const routes: Routes = [
     path: 'moon',
     loadComponent: () => import('./moon/moon').then(({ Moon }) => Moon),
     canActivate: [placeGuard],
+  },
+  {
+    path: 'explore',
+    loadComponent: () => import('./explore/explore').then(({ Explore }) => Explore),
   },
   { path: 'about', loadComponent: () => import('./about/about').then(({ About }) => About) },
   {

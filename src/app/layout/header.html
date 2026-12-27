@@ -1,7 +1,7 @@
 <header
   class="fixed inset-x-0 top-0 z-30 h-(--header) border-b border-paper/10 bg-night/85 backdrop-blur-md"
 >
-  <div class="mx-auto flex h-full max-w-7xl items-center gap-2 px-4 sm:px-8 md:gap-6">
+  <div class="mx-auto flex h-full max-w-7xl items-center gap-2 px-4 sm:px-8 lg:gap-6">
     <a
       routerLink="/"
       class="group flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight"
@@ -16,7 +16,7 @@
       <span class="max-[22rem]:sr-only">Vesper</span>
     </a>
 
-    <nav [attr.aria-label]="text().navigation" class="hidden md:block">
+    <nav [attr.aria-label]="text().navigation" class="hidden lg:block">
       <ul class="flex">
         @for (link of links(); track link.path) {
           <li>
@@ -52,9 +52,9 @@
 
 <nav
   [attr.aria-label]="text().navigation"
-  class="fixed inset-x-0 bottom-0 z-30 h-(--tabs) border-t border-paper/10 bg-ground/90 backdrop-blur-md md:hidden"
+  class="fixed inset-x-0 bottom-0 z-30 h-(--tabs) border-t border-paper/10 bg-ground/90 backdrop-blur-md lg:hidden"
 >
-  <ul class="grid h-full grid-cols-4">
+  <ul class="grid h-full grid-cols-5 mx-auto max-w-xl">
     @for (link of links(); track link.path) {
       <li>
         <a
@@ -75,7 +75,7 @@
             class="transition-transform duration-300"
             [class.-translate-y-0.5]="active.isActive"
             [name]="link.icon"
-          />{{ link.label }}
+          />{{ link.short }}
         </a>
       </li>
     }

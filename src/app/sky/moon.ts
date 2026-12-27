@@ -66,8 +66,14 @@ export interface MoonView {
   /** Where the sunlight comes from: to the right, up and towards the viewer. */
   light: Vector;
   /** Degrees on the Moon for a point of the visible ball, in the same directions. */
-  toMap: (x: number, y: number, z: number) => { latitude: number; longitude: number };
+  toMap: (x: number, y: number, z: number) => Coordinates;
+  /** The other way around: right, up and towards the viewer. Behind the edge the last is negative. */
+  toDisc: (place: Coordinates) => Vector;
 }
+
+/** Degrees of the Sun above the horizon at a point of the Moon. */
+export const sunHeight = (point: Vector, light: Vector) =>
+  Math.asin(Math.min(1, Math.max(-1, dot(point, light)))) / RADIANS;
 
 /** How the Moon hangs in the sky of a place: which side is lit, and how far it is tilted. */
 export function moonView(time: Date, place: Coordinates): MoonView {
@@ -102,6 +108,17 @@ export function moonView(time: Date, place: Coordinates): MoonView {
         latitude: Math.asin(Math.min(1, Math.max(-1, dot(point, north)))) / RADIANS,
         longitude: Math.atan2(dot(point, east), dot(point, front)) / RADIANS,
       };
+    },
+    toDisc: ({ latitude, longitude }) => {
+      const flat = Math.cos(latitude * RADIANS);
+      const parts = [
+        Math.sin(latitude * RADIANS),
+        flat * Math.cos(longitude * RADIANS),
+        flat * Math.sin(longitude * RADIANS),
+      ];
+      return [0, 1, 2].map(
+        (axis) => north[axis] * parts[0] + front[axis] * parts[1] + east[axis] * parts[2],
+      ) as unknown as Vector;
     },
   };
 }

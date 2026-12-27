@@ -109,6 +109,7 @@ export class About {
     { name: 'NOAA', url: 'https://www.swpc.noaa.gov' },
     { name: 'd3-celestial', url: 'https://github.com/ofrohn/d3-celestial' },
     { name: 'Natural Earth', url: 'https://www.naturalearthdata.com' },
+    { name: 'USGS', url: 'https://planetarynames.wr.usgs.gov' },
   ];
   protected readonly parts = computed<{ icon: IconName; title: string; text: string }[]>(() => [
     { icon: 'shield', title: this.text().privacy, text: this.text().privacyText },

@@ -57,7 +57,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-02 | Calendar export | 🟠 P2 | ✅ Done | 2026-12-27. An `.ics` file with a reminder ten minutes before, for tonight's chosen pass and the coming nights. |
 | L-03 | Install and offline use | 🟠 P2 | ✅ Done | 2026-12-27. Manifest, icons and a hand-written service worker of three rules (DEC-15). Checked without a connection: the whole night is still calculated. Not yet installed on a real phone. |
 | L-04 | README with screenshots, case study | 🔴 P1 | 🚧 In progress | 2026-12-27: README with a screenshot. The case study follows the owner's feedback. |
-| L-05 | Monitoring | 🟠 P2 | 🚧 In progress | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner added a monitor in UptimeRobot. It asks with HEAD, which was refused with 405: fixed, works after the next deployment. |
+| L-05 | Monitoring | 🟠 P2 | 🚧 In progress | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner added a monitor in UptimeRobot. It asks with HEAD, which was refused with 405: fixed and deployed. |
 | L-06 | Search engines and sharing | 🟠 P2 | ✅ Done | 2026-12-27. Description, share image, canonical address, sitemap and `robots.txt`. The share texts are English only, because crawlers do not run the app. |
 | L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
 | L-08 | Live mode | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-09. Countdown to the chosen pass, then a dot on the path and where to look at that second. |
@@ -91,6 +91,13 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | R-05 | Moon and Sun page | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-02 as well: NASA's pictures of the planets stand in the timeline and on the sky map. |
 | R-06 | Motion and accessibility | 🟠 P2 | ✅ Done | 2026-12-27. Page transitions, sections that rise, twinkling stars; skip link, focus on the new page, high contrast modes, axe on every page. |
 
+## Phase 7: Explorer
+
+| ID | Task | Priority | Status | Notes |
+| --- | --- | --- | --- | --- |
+| G-01 | Names on the Moon | 🔴 P1 | ✅ Done | 2026-12-27. From idea I-18. On the drawn Moon, with the height of the Sun at each place. |
+| G-02 | Globes of the Moon, Mars and the Earth | 🔴 P1 | ✅ Done | 2026-12-27. From idea I-18. three.js, on its own page only (DEC-22). |
+
 ## Ideas
 
 Not decided. The owner picks what moves into a phase. Sources marked "checked" answered on 2026-12-27 without a key and allow calls from the browser.
@@ -101,9 +108,16 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | I-08 | Rocket launches | Medium | Medium | Launch Library 2 (checked). Few requests per hour are allowed, so through the scheduled job |
 | **During the pass** | | | | |
 | I-01 | Notification before a pass | High | Large | Web push needs stored subscriptions and a schedule per place. Calendar export (L-02) covers most of it |
+| I-23 | Comets | High | Medium | Bright comets with their path on the sky map. JPL's database (checked, no CORS, so through the Worker) |
+| I-24 | Sunspots and flares | Medium | Small | Numbered groups on the picture of the Sun, and a warning after a strong flare. NOAA (checked) |
+| I-25 | Polar lights on the globe | Medium | Small | NOAA's oval (checked, 900 kB, so made smaller in the Worker) |
 | **Planning** | | | | |
+| I-26 | Subscribed calendar | High | Medium | One address for a calendar app that always holds the coming passes. The Worker would calculate them, which may not fit into 10 ms |
 | I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
 | **Learning and sharing** | | | | |
-| I-18 | Explorer for the Moon and planets | High | Large | A globe to turn, with named craters, seas and landing sites. Surfaces from NASA Trek and GIBS, names from the USGS Gazetteer (all checked). Needs a 3D library, see DEC-20. A smaller first step: names on the Moon that is already drawn |
+| I-19 | The sky at your birth | High | Small | The sky map for any date and place, to share. The calculations exist, the map only needs a date |
+| I-20 | The solar system from above | Medium | Medium | Where the planets are now and why Mars is bright or faint. three.js is there |
+| I-21 | Tonight's satellites on the globe | High | Medium | Only those of tonight's passes, with the shadow of the Earth: shows why they light up and fade |
+| I-22 | City lights on the globe | Medium | Small | The night side of the Earth with NASA's Black Marble (GIBS, checked). Also shows where it is dark |
 
 The others moved into phase 4.

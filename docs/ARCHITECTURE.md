@@ -49,6 +49,7 @@ src/app/
   sky/       calculations: night, passes, visibility, verdict, events. No Angular, no network.
              calculations.worker.ts runs the slow ones in the Web Worker
   moon/      the Moon and Sun page, and the drawn Moon
+  explore/   globes: landmarks.ts (places and texts), globe.ts (all of three.js), the page
   about/     what the app is and where its data comes from
   layout/    header, footer, icons and the searchable list
   language/  English and Slovak texts, and the switch between them
@@ -83,6 +84,7 @@ Agreed, added when first needed:
 | --- | --- | --- |
 | `satellite.js` | Satellite orbits, sunlight and shadow | 1 |
 | `astronomy-engine` | Sunset, twilight, Moon, planets, stars and eclipses | 1 |
+| `three` | The globes, loaded only on their page ([DEC-22](DECISIONS.md#dec-22-threejs-for-the-globes-only)) | 7 |
 | `@fontsource-variable/bricolage-grotesque` | The typeface | In use |
 | `@playwright/test`, `@axe-core/playwright` | Journeys in a browser, accessibility | 4, only for tests |
 

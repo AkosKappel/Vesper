@@ -91,3 +91,15 @@ Addresses carry no language: a shared link opens in the reader's own.
 ## DEC-21: Pictures by NASA, without its key
 
 2026-12-27. Planets and the Moon's surface are small files in the app, so they work offline. Only the picture of today's Sun comes from NASA directly. The "Astronomy Picture of the Day" was left out: it needs a key, many of its pictures belong to others, and it does not help to see anything tonight ([DEC-17](#dec-17-one-rule-for-what-belongs-in-vesper)).
+
+## DEC-22: three.js for the globes only
+
+2026-12-27, owner. The globes of the Moon, Mars and the Earth have to turn and zoom under the finger with 4096 x 2048 pixel surfaces, which needs the graphics card. three.js (119 kB compressed) is loaded when the globe page is opened and never before.
+
+The other pictures stay as they are, although replacing them was considered. The sky map draws a frame in about 2 ms on its canvas, and its lines and names would be harder in three.js. The Moon on its page is drawn once per day chosen, in about 50 ms, without waiting for a library. [DEC-18](#dec-18-the-sky-map-is-drawn-on-a-canvas) and [DEC-20](#dec-20-the-moon-without-a-3d-library) stay.
+
+The surfaces are files in the app instead of map tiles from NASA: three requests less to trust, no change to the security policy, and a globe seen once also works offline.
+
+## DEC-23: No Redis
+
+2026-12-27, asked by the owner. The server keeps one entry that changes four times a day, and Workers KV serves it from near the visitor in 30 to 50 ms. Cloudflare has no Redis of its own. An outside one such as Upstash would add an account, a secret and a trip to another network for the same answer. If Vesper ever stores something per visitor, D1 or Durable Objects come first.

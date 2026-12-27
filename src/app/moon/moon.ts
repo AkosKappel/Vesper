@@ -11,7 +11,7 @@ import { moonDay, moonLook, nextPhases } from '../sky/moon';
 import { gainedDaylight, nextSeason, Stretch, sunDay } from '../sky/sun';
 import { calendarDay, clock, fullDay, height } from '../sky/words';
 import { MoonPhase } from './moon-phase';
-import { MoonPicture } from './moon-picture';
+import { MoonGuide } from './moon-guide';
 
 const DAY = 86_400_000;
 const HOUR = 3_600_000;
@@ -23,7 +23,7 @@ const FAR = 400_000;
 
 /** The Moon and the Sun at a place: today, and the Moon on each of the next days. */
 @Component({
-  imports: [Footer, Icon, MoonPhase, MoonPicture],
+  imports: [Footer, Icon, MoonPhase, MoonGuide],
   selector: 'app-moon',
   templateUrl: './moon.html',
 })

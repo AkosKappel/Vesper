@@ -112,6 +112,25 @@ test.describe('online', () => {
     await expect(page.getByRole('heading', { name: 'New moon' })).toBeVisible();
   });
 
+  test('a place on the Moon leads to its globe', async ({ page }) => {
+    await page.goto(BRATISLAVA.replace('/?', '/moon?'));
+    await page.getByRole('button', { name: 'Tycho' }).click();
+    await expect(page.locator('app-moon-guide')).toContainText('A young crater');
+    await page.getByRole('link', { name: 'Turn the Moon yourself' }).click();
+
+    const globe = page.getByRole('application');
+    await expect(globe).toHaveAccessibleName(/Moon/);
+    await expect(page.getByRole('heading', { name: /Tycho 85 km across/ })).toBeVisible();
+    await expect(page.locator('.globe-mark-chosen span')).toBeVisible({ timeout: 20_000 });
+    await expectAccessible(page);
+
+    await page.getByRole('button', { name: 'Mars' }).click();
+    await page.getByRole('combobox', { name: 'Find a place' }).fill('olimpus');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toContainText('The tallest volcano known');
+    await expect(page.locator('.globe-mark-chosen span')).toBeVisible({ timeout: 20_000 });
+  });
+
   test('the pages are reached with the keyboard', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.keyboard.press('Tab');
@@ -180,7 +199,7 @@ test.describe('online', () => {
 
   test('nothing is wider than a small phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    for (const path of ['/?', '/sky?', '/moon?', '/about?', '/place?']) {
+    for (const path of ['/?', '/sky?', '/moon?', '/explore?', '/about?', '/place?']) {
       await page.goto(BRATISLAVA.replace('/?', path));
       await expect(page.locator('main')).toBeVisible();
       await page.waitForLoadState('networkidle');

@@ -44,6 +44,7 @@ export const EN = {
   },
 
   bodies: {
+    Earth: 'Earth',
     Moon: 'Moon',
     Mercury: 'Mercury',
     Venus: 'Venus',
@@ -97,7 +98,9 @@ export const EN = {
     tonight: 'Tonight',
     sky: 'Sky map',
     moon: 'Moon and Sun',
+    explore: 'Globes',
     about: 'About',
+    short: { tonight: 'Tonight', sky: 'Map', moon: 'Moon', explore: 'Globes', about: 'About' },
     choosePlace: 'Choose a place',
     changePlace: 'change place',
     tagline: 'Tells you when it is worth looking up, and where.',
@@ -167,6 +170,17 @@ export const EN = {
     close: 'closer than usual',
     far: 'farther than usual',
     never: 'not on this day',
+    guide: {
+      title: 'Places on the Moon',
+      hint: 'Tap a dot to learn what you see. The Moon is drawn as it hangs in your sky.',
+      best: 'Stand out through binoculars, in low light:',
+      light: {
+        dark: 'It lies in the dark at this time.',
+        low: 'The Sun is low there and shadows are long: this is when it looks best.',
+        high: 'The Sun is high there now.',
+      },
+      globe: 'Turn the Moon yourself',
+    },
     month: 'The next 30 days',
     monthHint: 'Choose a day to see how the Moon will look.',
     next: 'Next phases',
@@ -197,6 +211,39 @@ export const EN = {
       "The Sun in the last hours, seen by NASA's SDO satellite. Dark dots are sunspots, many of them larger than the Earth. Never look at the Sun itself.",
   },
 
+  explore: {
+    title: 'Globes of the Moon, Mars and the Earth',
+    label: (world: string) =>
+      `Globe: ${world}. Arrow keys turn it, plus and minus change the size. The list below leads to every place.`,
+    worlds: 'World',
+    loading: 'Loading the surface…',
+    failed: 'This globe cannot be shown on your device. The list still tells about every place.',
+    hints: {
+      Moon: 'Drag to turn the Moon. In the sky you always see the same side: here is the other one too.',
+      Mars: 'Drag to turn Mars. In the sky it is only a reddish dot, even in a good telescope a small disc.',
+      Earth: 'Drag to turn the Earth. The line is the next flight of the space station around it.',
+    },
+    find: 'Find a place',
+    nothing: 'No place with this name.',
+    across: (size: string) => `${size} km across`,
+    sunlight: 'Sunlight',
+    sunlightHint: 'Light it as the Sun does right now',
+    inTheSky: 'In the sky',
+    home: 'Your sky starts here.',
+    station: 'The space station right now. It flies around the Earth in about an hour and a half.',
+    moving: 'Right now',
+    kinds: {
+      plain: 'Plains and ice',
+      crater: 'Craters',
+      height: 'Mountains and volcanoes',
+      valley: 'Valleys',
+      landing: 'Landings',
+      launch: 'Spaceports',
+      observatory: 'Observatories',
+      darkness: 'Dark skies',
+    },
+  },
+
   aboutPage: {
     heading: 'Most clear evenings have something worth seeing.',
     intro:
@@ -221,10 +268,11 @@ export const EN = {
     sources: [
       'Orbits of satellites, several times a day.',
       'Weather forecast and the search for places.',
-      'Asteroids, pictures of the Moon and planets, and the Sun of today.',
+      'Asteroids, pictures of planets, the surfaces of the globes, and the Sun of today.',
       'Forecast of the northern and southern lights.',
       'Stars and the lines of the constellations.',
       'The map of the world.',
+      'Names and positions of places on the Moon and Mars.',
     ],
     privacy: 'Your place stays with you',
     privacyText:

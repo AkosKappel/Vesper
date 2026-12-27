@@ -33,10 +33,12 @@ Tokens in `src/styles.css`.
 
 | Part | For |
 | --- | --- |
-| `app-header`, `app-footer` | On every page. On a phone the four pages are a bar at the bottom, within reach of the thumb |
+| `app-header`, `app-footer` | On every page. Below 64rem the five pages are a bar at the bottom, within reach of the thumb |
 | `panel`, `title`, `summary` | A section, its heading with an icon, a part that folds out |
 | `button-main`, `button-quiet`, `round-button` | The one main action, all others, icon only |
 | `menu` | A choice below a button, with the browser's `popover` |
+| `chip` | A short suggestion to tap |
+| `moon-mark`, `globe-mark` | A place on the drawn Moon and on a globe: pale for nature, orange for what people built, a ring for the chosen one |
 | `app-combobox` | A long list, searched by typing. Forgives accents and small typing errors |
 
 ## Type
@@ -52,7 +54,7 @@ Bricolage Grotesque for everything, served by the app itself. It has a warm char
 - **Directions in words** and on the chart, with degrees as a detail.
 - **Calm.** A sky at dusk, not a cockpit: no neon, no glowing panels, no invented instruments.
 
-It should not look like a satellite tracker (a globe covered in dots) or a space dashboard.
+It should not look like a satellite tracker (a globe covered in dots) or a space dashboard. The globes show a few places worth knowing, never every satellite.
 
 ## The name
 

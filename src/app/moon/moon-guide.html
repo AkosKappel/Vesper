@@ -1,0 +1,50 @@
+<div class="relative mx-auto aspect-square w-full max-w-80 md:max-w-96">
+  <app-moon-picture class="size-full" [time]="time()" [place]="place()" />
+  <ul [attr.aria-label]="text().title">
+    @for (mark of marks(); track mark.id) {
+      <li class="absolute size-0" [style.left.%]="mark.x" [style.top.%]="mark.y">
+        <button
+          type="button"
+          class="moon-mark"
+          [attr.aria-pressed]="mark.id === chosen()?.id"
+          [title]="mark.name"
+          (click)="choose(mark.id)"
+        >
+          <span class="sr-only">{{ mark.name }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</div>
+
+<div class="mx-auto mt-4 max-w-96">
+  <div aria-live="polite" class="min-h-26">
+    @if (chosen(); as mark) {
+      <h3 class="font-semibold">{{ mark.name }}</h3>
+      <p class="text-sm text-pretty text-paper/90">
+        {{ mark.about }} {{ text().light[mark.light] }}
+      </p>
+    } @else {
+      <p class="text-sm text-pretty text-paper/90">{{ text().hint }}</p>
+      @if (best().length) {
+        <p class="mt-2 text-sm font-medium">{{ text().best }}</p>
+      }
+    }
+    @if (!chosen() && best().length) {
+      <ul class="mt-1.5 flex flex-wrap gap-2">
+        @for (mark of best(); track mark.id) {
+          <li>
+            <button type="button" class="chip" (click)="choose(mark.id)">{{ mark.name }}</button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+  <a
+    routerLink="/explore"
+    [queryParams]="{ world: 'Moon', show: chosen()?.id }"
+    class="button-quiet mt-3 w-fit"
+  >
+    <app-icon class="size-4 text-ember" name="globe" />{{ text().globe }}
+  </a>
+</div>

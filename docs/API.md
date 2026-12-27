@@ -65,6 +65,18 @@ Stored in the app, all free to use with credit:
 | `public/planets/jupiter.webp` | PIA22946, NASA/JPL-Caltech/SwRI/MSSS |
 | `public/planets/saturn.webp` | PIA11141, NASA/JPL/Space Science Institute |
 
+Surfaces of the globes in `public/globes`, 4096 x 2048 pixels, longitude 0 in the middle:
+
+| File | Source |
+| --- | --- |
+| `moon.webp` | [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio |
+| `mars.webp` | Viking colour mosaic (MDIM 2.1, USGS) from [NASA Trek](https://trek.nasa.gov/mars/), 128 tiles joined, less blue |
+| `earth.webp` | Blue Marble from [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/) |
+
+### USGS
+
+Names, positions and sizes of places on the Moon and Mars are from the [Gazetteer of Planetary Nomenclature](https://planetarynames.wr.usgs.gov) (in the public domain), downloaded once on 2026-12-27. The texts are our own, in `src/app/explore/landmarks.ts`.
+
 ### Calendars
 
 Google, Outlook, Microsoft 365 and Yahoo take an entry from a link (`src/app/calendar/calendar-links.ts`). Nothing is sent until the visitor chooses one. Their links are not an official interface and can change.

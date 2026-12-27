@@ -1,4 +1,4 @@
-import { moonDay, moonLook, moonView, nextPhases } from './moon';
+import { moonDay, moonLook, moonView, nextPhases, sunHeight } from './moon';
 import { gainedDaylight, nextSeason, sunDay } from './sun';
 
 const BRATISLAVA = { latitude: 48.148, longitude: 17.107 };
@@ -77,6 +77,27 @@ describe('moonView', () => {
       expect(Math.abs(latitude)).toBeLessThan(9);
       expect(Math.abs(longitude)).toBeLessThan(9);
     }
+  });
+
+  it('puts a place on the disc and finds it there again', () => {
+    const view = moonView(NOW, BRATISLAVA);
+    const tycho = { latitude: -43.3, longitude: -11.2 };
+    const [x, y, z] = view.toDisc(tycho);
+
+    expect(Math.hypot(x, y, z)).toBeCloseTo(1, 6);
+    expect(z).toBeGreaterThan(0.5);
+    const back = view.toMap(x, y, z);
+    expect(back.latitude).toBeCloseTo(tycho.latitude, 6);
+    expect(back.longitude).toBeCloseTo(tycho.longitude, 6);
+  });
+
+  it('knows how high the Sun stands there', () => {
+    // A waning Moon: the west of its near side still has day, the east already night.
+    const view = moonView(NOW, BRATISLAVA);
+    const height = (longitude: number) =>
+      sunHeight(view.toDisc({ latitude: 0, longitude }), view.light);
+    expect(height(-60)).toBeGreaterThan(40);
+    expect(height(60)).toBeLessThan(0);
   });
 
   it('is lit from the front when full and turned upside down in the south', () => {

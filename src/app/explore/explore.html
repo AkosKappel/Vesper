@@ -1,0 +1,115 @@
+<main id="content" tabindex="-1" class="sky-page">
+  <h1 class="sr-only">{{ text().title }}</h1>
+  <div class="globe-sky relative min-h-40 grow overflow-hidden">
+    <canvas
+      #canvas
+      role="application"
+      tabindex="0"
+      class="absolute inset-0 size-full cursor-grab -outline-offset-2 transition-opacity duration-500 active:cursor-grabbing"
+      [class.opacity-0]="state() !== 'ready'"
+      [attr.aria-label]="text().label(messages().bodies[world()])"
+      (keydown)="key($event)"
+    ></canvas>
+
+    <!-- The searchable list below is the way in for those who cannot see the globe. -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+      @for (mark of marks(); track mark.id) {
+        <button
+          #label
+          type="button"
+          tabindex="-1"
+          class="globe-mark"
+          [class.globe-mark-human]="mark.human"
+          [class.globe-mark-chosen]="mark.id === selectedId()"
+          (click)="choose(mark.id)"
+        >
+          <span>{{ mark.name }}</span>
+        </button>
+      }
+    </div>
+
+    @if (state() !== 'ready') {
+      <p role="status" class="absolute inset-0 grid place-items-center px-8 text-center text-mist">
+        {{ state() === 'failed' ? text().failed : text().loading }}
+      </p>
+    }
+
+    <div
+      role="group"
+      class="absolute top-3 left-3 flex rounded-full bg-ground/80 p-1 ring-1 ring-mist/40 sm:left-6"
+      [attr.aria-label]="text().worlds"
+    >
+      @for (each of worlds; track each) {
+        <button
+          type="button"
+          class="min-h-11 rounded-full px-4 text-sm font-medium transition-colors hover:text-ember aria-pressed:bg-ember aria-pressed:text-ground"
+          [attr.aria-pressed]="each === world()"
+          (click)="open(each)"
+        >
+          {{ messages().bodies[each] }}
+        </button>
+      }
+    </div>
+    <div class="absolute top-3 right-3 grid gap-2 sm:right-6">
+      <button
+        type="button"
+        class="round-button"
+        [attr.aria-label]="messages().skyMap.zoomIn"
+        (click)="zoom(0.8)"
+      >
+        <app-icon name="plus" />
+      </button>
+      <button
+        type="button"
+        class="round-button"
+        [attr.aria-label]="messages().skyMap.zoomOut"
+        (click)="zoom(1.25)"
+      >
+        <app-icon name="minus" />
+      </button>
+    </div>
+  </div>
+
+  <div class="grid gap-3 px-5 pt-3 pb-5 sm:px-8 md:grid-cols-2 md:items-center lg:gap-10">
+    <div aria-live="polite" class="min-h-22">
+      @if (selected(); as mark) {
+        <h2 class="text-lg font-semibold">
+          {{ mark.name }}
+          @if (mark.across) {
+            <span class="ml-1 text-sm font-normal whitespace-nowrap text-mist">{{
+              mark.across
+            }}</span>
+          }
+        </h2>
+        <p class="text-pretty text-mist">{{ mark.about }}</p>
+      } @else {
+        <p class="text-pretty text-mist">{{ text().hints[world()] }}</p>
+      }
+    </div>
+    <div class="flex items-center gap-2">
+      <app-combobox
+        class="min-w-0 grow"
+        [label]="text().find"
+        [placeholder]="text().find"
+        [nothing]="text().nothing"
+        [groups]="groups()"
+        [value]="selected()?.id ?? null"
+        (choose)="choose($event)"
+      />
+      <button
+        type="button"
+        class="button-quiet aria-pressed:text-ember aria-pressed:ring-ember"
+        [attr.aria-pressed]="sunlit()"
+        [title]="text().sunlightHint"
+        (click)="toggleSun()"
+      >
+        <app-icon class="size-4" name="sun" />{{ text().sunlight }}
+      </button>
+      @if (world() !== 'Earth') {
+        <a routerLink="/sky" [queryParams]="{ show: world() }" class="button-quiet max-sm:hidden">
+          <app-icon class="size-4" name="compass" />{{ text().inTheSky }}
+        </a>
+      }
+    </div>
+  </div>
+</main>
