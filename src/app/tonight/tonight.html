@@ -12,7 +12,8 @@
   <app-night-vision-toggle />
 </header>
 
-<main>
+<!-- Keeps the footer out of sight while loading, so that it does not jump. -->
+<main class="min-h-dvh">
   <div class="relative isolate overflow-hidden">
     <div class="dusk absolute inset-0 -z-10"></div>
     <div class="afterglow absolute inset-x-0 top-0 bottom-9 -z-10" [style.opacity]="glow()"></div>

@@ -78,7 +78,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse
-          path: lighthouse-report/
+          path: .lighthouseci/
+          include-hidden-files: true
 
   # Pull requests have another ref, so they are never deployed.
   deploy:

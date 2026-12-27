@@ -53,4 +53,3 @@ worker-configuration.d.ts
 /test-results
 /playwright-report
 /.lighthouseci
-/lighthouse-report
