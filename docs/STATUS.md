@@ -2,7 +2,7 @@
 
 *Updated 2026-12-27*
 
-**Phase:** 7, the explorer ([backlog](BACKLOG.md#phase-7-explorer)). Built and tested, not yet deployed. Everything before it is live. Live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
+**Phase:** 7, the explorer ([backlog](BACKLOG.md#phase-7-explorer)). The globes are live. G-03 to G-07 are built and tested, not yet deployed. Live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
 
 ## Next step
 
@@ -12,9 +12,8 @@ Deployment after the owner's OK. Then the case study (L-04) and a choice from th
 
 | What | Needed for |
 | --- | --- |
-| OK to push and deploy phase 7 | G-01, G-02 |
+| OK to push and deploy the rest of phase 7 | G-03 to G-07 |
 | Opening the live app on a real phone: speed, "Add to home screen", "Find it with your phone" and "Follow my phone" on the sky map | F-06, L-03, L-18, W-02 |
-| Resuming the paused monitor: HEAD works since 2026-12-27 | L-05 |
 
 ## Done so far
 
@@ -27,4 +26,5 @@ Deployment after the owner's OK. Then the case study (L-04) and a choice from th
 - 2026-12-27: night vision removed; northern lights, Starlink trains, world map, best night, felt temperature, sharing, sightings, recent places and the phone finder added.
 - 2026-12-27: scope widened (DEC-17); weather by the hour, sky map, binoculars and camera.
 - 2026-12-27: first feedback round: logo, colours, icons, header and footer, About, Moon and Sun, web calendars, searchable list, motion, accessibility.
-- 2026-12-27: names on the Moon, globes of the Moon, Mars and the Earth.
+- 2026-12-27: names on the Moon, globes of the Moon, Mars and the Earth; monitoring.
+- 2026-12-27: sky of any day, comets, city lights, polar lights and passes on the globe, sunspots and flares, solar system.

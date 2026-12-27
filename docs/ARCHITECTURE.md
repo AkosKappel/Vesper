@@ -15,7 +15,7 @@ flowchart LR
   cron --> celestrak["CelesTrak"]
   worker -->|cached for a day| jpl["NASA JPL"]
   app -->|weather, place search| meteo["Open-Meteo"]
-  app -->|polar lights| noaa["NOAA"]
+  app -->|polar lights, Sun| noaa["NOAA"]
 ```
 
 One Cloudflare Worker serves the app as static files and answers `/api/*`. The browser does the calculations.
@@ -32,7 +32,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 | --- | --- |
 | Place with its time zone | URL |
 | Recent places, sightings, language | `localStorage` |
-| Satellite data, clouds, asteroids | `httpResource` in a service |
+| Satellite data, clouds, asteroids, comets, news of the Sun | `httpResource` in a service |
 | Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
 | Satellite orbits on the server | KV, one entry |
 
@@ -49,7 +49,8 @@ src/app/
   sky/       calculations: night, passes, visibility, verdict, events. No Angular, no network.
              calculations.worker.ts runs the slow ones in the Web Worker
   moon/      the Moon and Sun page, and the drawn Moon
-  explore/   globes: landmarks.ts (places and texts), globe.ts (all of three.js), the page
+  explore/   globes: landmarks.ts (places and texts), globe.ts (all of three.js), the page,
+             and the solar system (planets.ts)
   about/     what the app is and where its data comes from
   layout/    header, footer, icons and the searchable list
   language/  English and Slovak texts, and the switch between them
@@ -114,6 +115,6 @@ Tests never call the network.
 
 - No accounts, cookies or secrets. None of the sources needs a key.
 - The rounded coordinates go to Open-Meteo for the forecast and nowhere else. A calendar on the web gets them with the entry, when the visitor chooses it.
-- NASA sees that a visitor opened the Moon and Sun page, because the picture of the Sun comes from there.
+- NASA sees that a visitor opened the Moon and Sun page, because the picture of the Sun comes from there. NOAA sees that a visitor opened the app, not where.
 - Sightings and recent places stay in the browser. The phone's orientation is read only after a tap and never leaves the page.
 - The Worker calls fixed addresses only and never takes one from a request.

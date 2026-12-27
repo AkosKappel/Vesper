@@ -8,8 +8,8 @@ Checked 2026-12-27 with live requests. No source needs a key.
 | --- | --- | --- | --- |
 | [CelesTrak](#celestrak) | Satellite orbits | Scheduled job | 6 hours |
 | [Open-Meteo](#open-meteo) | Clouds, place search | Browser | The visit |
-| [NOAA](#noaa) | Northern lights | Browser | The visit |
-| [NASA JPL](#nasa-jpl) | Asteroids | Worker | 1 day |
+| [NOAA](#noaa) | Polar lights, sunspots, flares | Browser | The visit |
+| [NASA JPL](#nasa-jpl) | Asteroids, comets | Worker | 1 day |
 | [NASA SDO](#nasa-pictures) | Picture of today's Sun | Browser | The hour |
 
 ### CelesTrak
@@ -48,11 +48,19 @@ The Kp index in spans of three hours for the past week and the next three days, 
 
 Strength of the polar lights from 0 to 100 for every degree, about an hour ahead (900 kB, 90 kB compressed). Asked for only when the globe of the Earth is open. Values up to 4 are left out as noise.
 
+`https://services.swpc.noaa.gov/json/solar_regions.json` lists the groups of sunspots of about a month. Only the last day counts, and only rows with a number of spots. The positions hold for the end of that day in UTC, so they are turned by 13.2 degrees a day. East is positive, which is left in the picture. 42 millionths of the visible half are as large as the Earth.
+
+`https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json` lists the flares of the last seven days. The class is a letter and a number, `max_xrlong` the same in watts per square metre.
+
 ### NASA JPL
 
 `https://ssd-api.jpl.nasa.gov/cad.api` with `dist-max`, `date-min`, `date-max` ([documentation](https://ssd-api.jpl.nasa.gov/doc/cad.html))
 
 Close approaches of asteroids. Values arrive as text in arrays, with the column names in `fields`. It sends no CORS header, so the Worker asks for it, and Cloudflare keeps the answer for a day. The diameter is estimated from the brightness `h`, for a light (25%) and a dark (5%) surface.
+
+`https://ssd-api.jpl.nasa.gov/sbdb_query.api` with `sb-kind=c` ([documentation](https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html))
+
+Orbits and brightness (`M1`, `K1`) of comets whose orbit was determined in the last four years or so. The Worker drops broken off pieces and comets that are far from the Sun these years. The browser finds the brightest.
 
 ### NASA pictures
 
@@ -96,6 +104,7 @@ Google, Outlook, Microsoft 365 and Yahoo take an entry from a link (`src/app/cal
 | --- | --- | --- |
 | `GET /api/satellites` | Works | `{ "updated", "satellites" }`: time of the download and the orbits for `satellite.js`. Cached for 30 minutes. 503 before the first download |
 | `GET /api/asteroids` | Works | The five closest approaches of the next 7 days: name, time, distance in km, limits of the estimated diameter in m. 502 when JPL does not answer |
+| `GET /api/comets` | Works | Comets near the Sun these years: name, orbit and brightness. 502 when JPL does not answer |
 | `GET /api/health` | Works | `{ "ok", "updated" }`. 503 when the satellites are missing or older than a day, for monitoring |
 | `HEAD` on any of them | Works | The same without content, for monitors |
 | Anything else under `/api/` | Works | 404 with `{ "error": "Not found" }` |

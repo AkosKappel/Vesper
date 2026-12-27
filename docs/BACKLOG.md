@@ -57,7 +57,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-02 | Calendar export | 🟠 P2 | ✅ Done | 2026-12-27. An `.ics` file with a reminder ten minutes before, for tonight's chosen pass and the coming nights. |
 | L-03 | Install and offline use | 🟠 P2 | ✅ Done | 2026-12-27. Manifest, icons and a hand-written service worker of three rules (DEC-15). Checked without a connection: the whole night is still calculated. Not yet installed on a real phone. |
 | L-04 | README with screenshots, case study | 🔴 P1 | 🚧 In progress | 2026-12-27: README with a screenshot. The case study follows the owner's feedback. |
-| L-05 | Monitoring | 🟠 P2 | 🚧 In progress | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner added a monitor in UptimeRobot. It asks with HEAD, which was refused with 405: fixed and deployed. |
+| L-05 | Monitoring | 🟠 P2 | ✅ Done | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner added a monitor in UptimeRobot. It asks with HEAD, which was refused with 405: fixed, deployed, and the monitor runs. |
 | L-06 | Search engines and sharing | 🟠 P2 | ✅ Done | 2026-12-27. Description, share image, canonical address, sitemap and `robots.txt`. The share texts are English only, because crawlers do not run the app. |
 | L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
 | L-08 | Live mode | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-09. Countdown to the chosen pass, then a dot on the path and where to look at that second. |
@@ -101,6 +101,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | G-04 | City lights, polar lights and tonight's satellites on the globe | 🔴 P1 | ✅ Done | 2026-12-27. From ideas I-21, I-22 and I-25. A chosen pass sets the globe to its time and shows the shadow of the Earth. |
 | G-05 | Comets on the sky map | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-23. The five that will be brightest within a year, with their way for 60 days. Checked against JPL Horizons. None is bright now, and the text says so. |
 | G-06 | Sunspot groups and strong flares | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-24. Numbered circles on the picture of the Sun, and a panel on the main page for three days after a flare of M5 or stronger. |
+| G-07 | The solar system from above | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-20, at `/explore/planets`. SVG instead of three.js: DEC-24. |
 
 ## Ideas
 
@@ -116,6 +117,5 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | I-26 | Subscribed calendar | High | Medium | One address for a calendar app that always holds the coming passes. The Worker would calculate them, which may not fit into 10 ms |
 | I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
 | **Learning and sharing** | | | | |
-| I-20 | The solar system from above | Medium | Medium | Where the planets are now and why Mars is bright or faint. three.js is there |
 
 The others moved into phase 4.

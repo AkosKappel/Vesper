@@ -112,6 +112,7 @@ test.describe('online', () => {
       '12:47',
     );
     await page.getByRole('combobox', { name: 'Find' }).fill('sun');
+    await expect(page.getByRole('option', { name: 'Sun' })).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(page.locator('main')).toContainText('Our star.');
   });
@@ -163,7 +164,7 @@ test.describe('online', () => {
     await expect(page.locator('.globe-mark-chosen span')).toBeVisible({ timeout: 20_000 });
     await expectAccessible(page);
 
-    await page.getByRole('button', { name: 'Mars' }).click();
+    await page.getByRole('link', { name: 'Mars' }).click();
     await page.getByRole('combobox', { name: 'Find a place' }).fill('olimpus');
     await page.keyboard.press('Enter');
     await expect(page.locator('main')).toContainText('The tallest volcano known');
@@ -173,11 +174,32 @@ test.describe('online', () => {
   test('a pass is explained on the globe', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.getByRole('link', { name: 'On the globe' }).click();
-    await expect(page.locator('main')).toContainText('It is night at your place');
+    await expect(page.locator('main')).toContainText('It is night at your place', {
+      // The passes are calculated while the globe is drawn, slowly without a graphics card.
+      timeout: 20_000,
+    });
     await expect(page.locator('.globe-mark-chosen span')).toBeVisible({ timeout: 20_000 });
     await expectAccessible(page);
     await page.getByRole('combobox', { name: 'Find a place' }).click();
     await expect(page.getByRole('listbox')).toContainText('Tonight in your sky');
+  });
+
+  test('the solar system runs through time', async ({ page }) => {
+    await page.goto('/explore');
+    await page.getByRole('link', { name: 'Planets' }).click();
+    await page.getByRole('button', { name: 'Jupiter' }).click();
+    await expect(page.locator('main')).toContainText('million km away');
+    const drawing = await page.locator('app-planets polygon').last().boundingBox();
+    expect(drawing!.width).toBeGreaterThan(200);
+    const day = page.getByRole('slider', { name: 'Day' });
+    await day.fill('365');
+    await expect(page.locator('main')).toContainText('2027');
+    await page.getByRole('button', { name: 'Let time run' }).click();
+    await expect(day).not.toHaveValue('365');
+    await page.getByRole('button', { name: 'Stop time' }).click();
+    await page.getByRole('button', { name: 'Today' }).click();
+    await expect(day).toHaveValue('0');
+    await expectAccessible(page);
   });
 
   test('the pages are reached with the keyboard', async ({ page }) => {

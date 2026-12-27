@@ -4,15 +4,23 @@
 
 Author: **Ákos Kappel**
 
-See what is worth looking up for tonight. Pick a place and Vesper shows when the space station crosses your sky, which planets are up, where to look, and whether the clouds will let you see them. A map of the whole sky helps to find the rest. In English and Slovak, and without a connection too.
+See what is worth looking up for tonight. Pick a place and Vesper shows when the space station crosses your sky, which planets are up, where to look, and whether the clouds will let you see them. In English and Slovak, and without a connection too.
+
+- **Tonight:** a clear answer, the path of each pass, planets, weather by the hour and the best of the coming nights
+- **Sky map:** stars, planets and comets, for tonight or any day since 1900, such as a birthday
+- **Moon and Sun:** what to look at on the Moon, golden hour, and the sunspots of today
+- **Globes:** the Moon, Mars and the Earth to turn, with city lights, polar lights and the shadow that makes satellites fade
+- **Solar system:** where the planets are and when each is at its best
 
 ![The path of the space station over the horizon, with the Moon, Venus and bright stars](docs/images/tonight.png)
+
+![The Earth at night with city lights, polar lights and the path of the space station](docs/images/globe.png)
 
 **Live:** [vesper.akoskappel.dev](https://vesper.akoskappel.dev)
 
 ## Stack
 
-Angular with signals and no zone.js, TypeScript and Tailwind CSS. A small Cloudflare Worker serves the app and its API. The orbits are calculated in the browser.
+Angular with signals and no zone.js, TypeScript and Tailwind CSS. A small Cloudflare Worker serves the app and its API. The orbits are calculated in the browser, in a Web Worker. three.js draws the globes and is loaded only for them.
 
 ## Run it
 
@@ -41,8 +49,9 @@ Everything about the project is in [docs](docs/README.md): specification, roadma
 
 - Satellite orbits: [CelesTrak](https://celestrak.org)
 - Weather and place names: [Open-Meteo](https://open-meteo.com)
-- Asteroids: [NASA JPL](https://ssd-api.jpl.nasa.gov)
-- Northern lights: [NOAA](https://www.swpc.noaa.gov)
+- Asteroids and comets: [NASA JPL](https://ssd-api.jpl.nasa.gov)
+- Polar lights, sunspots and flares: [NOAA](https://www.swpc.noaa.gov)
+- The Moon, Mars, the Earth, planets and today's Sun: [NASA](https://www.nasa.gov) and [USGS](https://planetarynames.wr.usgs.gov)
 - World map: [Natural Earth](https://www.naturalearthdata.com)
 - Stars and constellations: [d3-celestial](https://github.com/ofrohn/d3-celestial) ([licence](public/sky-data-license.txt))
 

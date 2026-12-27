@@ -227,6 +227,7 @@ export const EN = {
 
   explore: {
     title: 'Globes of the Moon, Mars and the Earth',
+    planets: 'Planets',
     label: (world: string) =>
       `Globe: ${world}. Arrow keys turn it, plus and minus change the size. The list below leads to every place.`,
     worlds: 'World',
@@ -268,6 +269,28 @@ export const EN = {
     },
   },
 
+  planets: {
+    title: 'The solar system from above',
+    hint: 'The planets seen from above the north pole of the Sun. Distances are drawn closer than they are, or Saturn would not fit. Choose a planet to learn when to look for it.',
+    choose: 'Planet',
+    date: 'Day',
+    today: 'Today',
+    play: 'Let time run',
+    pause: 'Stop time',
+    distance: (km: string, minutes: string) =>
+      `${km} million km away: you see it as it was ${minutes} minutes ago.`,
+    seen: {
+      hidden: 'From here it stands close to the Sun and cannot be seen.',
+      morning: 'Look for it in the morning, before sunrise.',
+      evening: 'Look for it in the evening, after sunset.',
+      allNight: 'It is opposite the Sun: up all night, close and bright.',
+    },
+    best: {
+      inner: (day: string) => `Next time farthest from the Sun in the sky: ${day}.`,
+      outer: (day: string) => `Next time closest and brightest: around ${day}.`,
+    },
+  },
+
   aboutPage: {
     heading: 'Most clear evenings have something worth seeing.',
     intro:
@@ -292,8 +315,8 @@ export const EN = {
     sources: [
       'Orbits of satellites, several times a day.',
       'Weather forecast and the search for places.',
-      'Asteroids, pictures of planets, the surfaces of the globes, and the Sun of today.',
-      'Forecast of the northern and southern lights.',
+      'Asteroids, comets, pictures of planets, the surfaces of the globes, and the Sun of today.',
+      'Polar lights, sunspots and flares of the Sun.',
       'Stars and the lines of the constellations.',
       'The map of the world.',
       'Names and positions of places on the Moon and Mars.',

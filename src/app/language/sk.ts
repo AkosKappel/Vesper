@@ -238,6 +238,7 @@ export const SK: Messages = {
   },
 
   explore: {
+    planets: 'Planéty',
     title: 'Glóbusy Mesiaca, Marsu a Zeme',
     label: (world) =>
       `Glóbus: ${world}. Šípkami sa otáča, plus a mínus menia veľkosť. Zoznam nižšie vedie ku každému miestu.`,
@@ -281,6 +282,28 @@ export const SK: Messages = {
     },
   },
 
+  planets: {
+    title: 'Slnečná sústava zhora',
+    hint: 'Planéty pri pohľade zhora, spoza severného pólu Slnka. Vzdialenosti sú nakreslené menšie, inak by sa Saturn nezmestil. Vyber planétu a zistíš, kedy ju hľadať.',
+    choose: 'Planéta',
+    date: 'Deň',
+    today: 'Dnes',
+    play: 'Spustiť čas',
+    pause: 'Zastaviť čas',
+    distance: (km, minutes) =>
+      `Vzdialenosť ${km} mil. km: vidíš ju takú, aká bola pred ${minutes} min.`,
+    seen: {
+      hidden: 'Od nás je blízko Slnka a nevidno ju.',
+      morning: 'Hľadaj ju ráno pred východom Slnka.',
+      evening: 'Hľadaj ju večer po západe Slnka.',
+      allNight: 'Je oproti Slnku: svieti celú noc, je blízko a jasná.',
+    },
+    best: {
+      inner: (day) => `Najďalej od Slnka na oblohe bude ${day}.`,
+      outer: (day) => `Najbližšie a najjasnejšia bude okolo ${day}.`,
+    },
+  },
+
   aboutPage: {
     heading: 'Takmer každý jasný večer sa oplatí pozrieť hore.',
     intro:
@@ -305,8 +328,8 @@ export const SK: Messages = {
     sources: [
       'Dráhy družíc, niekoľkokrát denne.',
       'Predpoveď počasia a vyhľadávanie miest.',
-      'Asteroidy, snímky planét, povrchy glóbusov a dnešné Slnko.',
-      'Predpoveď polárnej žiary.',
+      'Asteroidy, kométy, snímky planét, povrchy glóbusov a dnešné Slnko.',
+      'Polárna žiara, slnečné škvrny a erupcie na Slnku.',
       'Hviezdy a čiary súhvezdí.',
       'Mapa sveta.',
       'Názvy a polohy miest na Mesiaci a Marse.',

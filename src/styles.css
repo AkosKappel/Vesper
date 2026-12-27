@@ -184,8 +184,13 @@
     @apply grid size-11 place-items-center rounded-full bg-ground/80 ring-1 ring-mist/40 transition hover:bg-raised active:scale-95;
   }
 
+  .world-link {
+    @apply grid min-h-11 place-items-center rounded-full px-3 text-sm font-medium transition-colors hover:text-ember aria-[current=page]:bg-ember aria-[current=page]:text-ground sm:px-4;
+  }
+
   .sky-page {
-    @apply flex h-[calc(100dvh-var(--header)-var(--tabs))] flex-col;
+    /* The height is needed for what is measured by it. It grows where the words need more room. */
+    @apply flex h-[calc(100dvh-var(--header)-var(--tabs))] min-h-max flex-col;
   }
 
   .nav-link {

@@ -1,0 +1,120 @@
+<main id="content" tabindex="-1" class="sky-page">
+  <h1 class="sr-only">{{ text().title }}</h1>
+  <div
+    class="globe-sky relative grid min-h-80 grow place-items-center max-lg:pt-16 [container-type:size]"
+  >
+    <!-- The buttons and the text below say the same. -->
+    <div aria-hidden="true" class="relative size-[min(100cqw,100cqh)]">
+      <svg viewBox="-100 -100 200 200" class="absolute inset-0 size-full">
+        @for (orbit of orbits(); track $index) {
+          <polygon
+            class="fill-none stroke-mist/35"
+            vector-effect="non-scaling-stroke"
+            [attr.points]="orbit"
+          />
+        }
+        @if (sight(); as line) {
+          <line
+            class="stroke-ember"
+            stroke-width="1.5"
+            stroke-dasharray="4 4"
+            vector-effect="non-scaling-stroke"
+            [attr.x1]="line.from.x"
+            [attr.y1]="line.from.y"
+            [attr.x2]="line.to.x"
+            [attr.y2]="line.to.y"
+          />
+        }
+      </svg>
+      <span
+        class="absolute top-1/2 left-1/2 size-5 -translate-1/2 rounded-full bg-ember shadow-[0_0_2rem_.5rem] shadow-ember/50"
+      ></span>
+      @for (each of bodies(); track each.body) {
+        <button
+          type="button"
+          tabindex="-1"
+          class="absolute grid size-8 -translate-1/2 place-items-center"
+          [style.left.%]="each.left"
+          [style.top.%]="each.top"
+          (click)="choose(each.body)"
+        >
+          <span
+            class="rounded-full"
+            [style.width.px]="each.size"
+            [style.height.px]="each.size"
+            [style.background]="each.color"
+            [class.ring-2]="each.body === chosen()"
+            [class.ring-ember]="each.body === chosen()"
+            [class.ring-offset-4]="each.body === chosen()"
+            [class.ring-offset-ground]="each.body === chosen()"
+          ></span>
+          <span
+            class="absolute top-full -mt-1 text-xs font-medium text-shadow-sm text-shadow-ground"
+            [class.text-ember]="each.body === chosen()"
+            >{{ messages().bodies[each.body] }}</span
+          >
+        </button>
+      }
+    </div>
+    <app-world-switch />
+  </div>
+
+  <div class="grid gap-3 px-5 pt-3 pb-5 sm:px-8 md:grid-cols-2 md:items-center lg:gap-10">
+    <!-- Not read out while time runs. -->
+    <div class="min-h-28 md:min-h-22" [attr.aria-live]="running() ? 'off' : 'polite'">
+      @if (about(); as text) {
+        <h2 class="text-lg font-semibold">{{ messages().bodies[chosen()!] }}</h2>
+        <p class="text-pretty text-mist">{{ text }}</p>
+      } @else {
+        <p class="text-pretty text-mist">{{ text().hint }}</p>
+      }
+    </div>
+    <div class="grid gap-2">
+      <div role="group" class="flex flex-wrap gap-2" [attr.aria-label]="text().choose">
+        @for (planet of planets; track planet) {
+          <button
+            type="button"
+            class="button-quiet px-3 aria-pressed:text-ember aria-pressed:ring-ember"
+            [attr.aria-pressed]="planet === chosen()"
+            (click)="choose(planet)"
+          >
+            {{ messages().bodies[planet] }}
+          </button>
+        }
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          class="round-button shrink-0"
+          [attr.aria-label]="running() ? text().pause : text().play"
+          (click)="toggle()"
+        >
+          <app-icon [name]="running() ? 'pause' : 'play'" />
+        </button>
+        <div class="min-w-0 grow">
+          <label for="day" class="sr-only">{{ text().date }}</label>
+          <p aria-hidden="true" class="text-sm font-medium text-ember tabular-nums">{{ date() }}</p>
+          <input
+            #slider
+            id="day"
+            type="range"
+            min="0"
+            class="h-8 w-full accent-ember"
+            [max]="range"
+            [value]="day()"
+            [attr.aria-valuetext]="date()"
+            (input)="move(slider.valueAsNumber)"
+          />
+        </div>
+        <button
+          type="button"
+          class="button-quiet disabled:opacity-50"
+          [disabled]="day() === 0"
+          (click)="move(0)"
+        >
+          {{ text().today }}
+        </button>
+      </div>
+    </div>
+  </div>
+</main>

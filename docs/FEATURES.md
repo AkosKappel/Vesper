@@ -23,11 +23,12 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Space station now](#space-station-now) | 4 | Shipped | L-13 |
 | [Share, find and remember a pass](#share-find-and-remember-a-pass) | 4 | Shipped | L-16 to L-18 |
 | [Weather by the hour](#weather-by-the-hour) | 5 | Shipped | W-01 |
-| [Sky map](#sky-map) | 5 | Shipped | W-02 |
+| [Sky map](#sky-map) | 5 | Shipped | W-02, G-03, G-05 |
 | [Binoculars and camera](#binoculars-and-camera) | 5 | Shipped | W-03 |
-| [Moon and Sun](#moon-and-sun) | 6 | Shipped | R-05 |
+| [Moon and Sun](#moon-and-sun) | 6 | Shipped | R-05, G-06 |
 | [About](#about) | 6 | Shipped | R-03 |
-| [Globes](#globes) | 7 | In progress | G-01, G-02 |
+| [Globes](#globes) | 7 | Shipped | G-01, G-02, G-04 |
+| [Solar system](#solar-system) | 7 | In progress | G-07 |
 
 ## Place
 
@@ -147,6 +148,8 @@ The whole sky of the place on its own page: stars, constellations, Moon, planets
 - A tap or the list tells what a light is and where it stands. The list holds only what is up and is the way in for those who cannot see the map.
 - On a phone, the map can follow where the camera points.
 - Stars down to magnitude 4.6, about what the eye sees outside a town. Twilight hides the faint ones.
+- **Another day:** the sky of any day from 1900 to 2100, such as a birthday, with its own link to share.
+- **Comets:** the five that will be brightest within a year, also below the horizon, because few are up. Each says whether it can be seen now by eye or with binoculars, when it should be best, and shows its way for the next 60 days. The brightness of comets is hard to predict, and the words stay careful.
 - A link can name what to show and when (`show`, `at`).
 
 ## Binoculars and camera
@@ -164,6 +167,8 @@ Its own page at `/moon`. The Moon is drawn as it hangs in the sky of the place, 
 - Phase in words, lit part, rise, highest point, set, distance and the next four phases.
 - The Sun: length of the day and its change, sunrise and sunset, golden and blue hour, the next solstice or equinox, and today's picture by NASA.
 - Polar day and polar night are said in words.
+- Groups of sunspots are numbered on the picture and listed with their size next to the Earth. The strongest flare of the week stands below.
+- After a flare of class M5 or stronger, a panel on the main page says for three days that polar lights may follow.
 - The picture of the Sun carries a warning not to look at the Sun itself.
 
 ## About
@@ -180,3 +185,11 @@ The Moon, Mars and the Earth to turn, at `/explore`, with seas, craters, volcano
 - Names that would cover each other are left out until there is room.
 - A link can name the world and the place (`world`, `show`).
 - Without WebGL the page says so, and the list still tells about every place.
+
+## Solar system
+
+The planets on their ways around the Sun, seen from above, at `/explore/planets`.
+
+- A slider or the play button goes through the next two years, about the time Mars needs to come close again.
+- A chosen planet is joined to the Earth by a line. The text says whether it stands in the evening or morning sky, how far away it is, how old its light is and when it can be seen best.
+- Distances are drawn as square roots, and the page says that they are not true.

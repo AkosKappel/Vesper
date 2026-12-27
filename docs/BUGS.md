@@ -12,6 +12,7 @@ None.
 
 | Date | Severity | Bug | What it teaches |
 | --- | --- | --- | --- |
+| 2026-12-27 | S3 | Part of a globe vanished beside the open list. Chromium skips what lies behind an opaque box, and with a WebGL canvas it skipped too much | `list-panel` is 99% opaque. Look at a globe with everything open above it |
 | 2026-12-27 | S3 | The sky map showed more stars in bright twilight instead of fewer: a sign was wrong | A rule about what is hidden needs a look at a bright and a dark moment |
 | 2026-12-27 | S3 | The service worker did not know the hashed name of the sky map's file, because names of lazy files also have lowercase letters. Old versions stayed in the cache | Look at the real file names of a build after adding a lazy page |
 | 2026-12-27 | S3 | The sky map had no stars offline when it was not opened before | Files that are not part of the first page belong in the list in `offline.ts` |

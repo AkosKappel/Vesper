@@ -25,7 +25,7 @@
               routerLinkActive="text-paper after:scale-x-100"
               #active="routerLinkActive"
               [routerLinkActiveOptions]="{
-                paths: 'exact',
+                paths: link.path === '/' ? 'exact' : 'subset',
                 queryParams: 'ignored',
                 fragment: 'ignored',
                 matrixParams: 'ignored',
@@ -62,7 +62,7 @@
           #active="routerLinkActive"
           routerLinkActive="text-ember"
           [routerLinkActiveOptions]="{
-            paths: 'exact',
+            paths: link.path === '/' ? 'exact' : 'subset',
             queryParams: 'ignored',
             fragment: 'ignored',
             matrixParams: 'ignored',

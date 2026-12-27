@@ -41,6 +41,10 @@ export const routes: Routes = [
     path: 'explore',
     loadComponent: () => import('./explore/explore').then(({ Explore }) => Explore),
   },
+  {
+    path: 'explore/planets',
+    loadComponent: () => import('./explore/planets').then(({ Planets }) => Planets),
+  },
   { path: 'about', loadComponent: () => import('./about/about').then(({ About }) => About) },
   {
     path: 'place',

@@ -103,3 +103,11 @@ The surfaces are files in the app instead of map tiles from NASA: three requests
 ## DEC-23: No Redis
 
 2026-12-27, asked by the owner. The server keeps one entry that changes four times a day, and Workers KV serves it from near the visitor in 30 to 50 ms. Cloudflare has no Redis of its own. An outside one such as Upstash would add an account, a secret and a trip to another network for the same answer. If Vesper ever stores something per visitor, D1 or Durable Objects come first.
+
+## DEC-24: The solar system is a flat drawing
+
+2026-12-27. Six orbits and six dots seen from above need no graphics card. As SVG the page is small, works without WebGL and stays sharp. True distances would squeeze four planets into the Sun, so their square roots are drawn. Uranus and Neptune are left out: they cannot be seen by eye.
+
+## DEC-25: Comets are listed even when none can be seen
+
+2026-12-27. Most of the time no comet is bright. Hiding the list would look like a missing feature, so the five best of the coming year stay in it, and each says that it is too faint now and when it should be best. Nothing on the main page mentions them.

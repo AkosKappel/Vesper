@@ -5,6 +5,7 @@ import {
   effect,
   ElementRef,
   inject,
+  linkedSignal,
   resource,
   signal,
   untracked,
@@ -31,6 +32,7 @@ import { clock as clockText, isHighlight, passName } from '../sky/words';
 import { groundPointAt } from '../sky/world';
 import type { Globe } from './globe';
 import { KINDS, LANDMARKS, World, WORLDS } from './landmarks';
+import { WorldSwitch } from './world-switch';
 
 const EARTH_RADIUS = 6371;
 const MINUTE = 60_000;
@@ -58,7 +60,7 @@ interface Mark extends Coordinates {
 
 /** The Moon, Mars and the Earth to turn, with the places worth knowing. */
 @Component({
-  imports: [Combobox, Icon, RouterLink],
+  imports: [Combobox, Icon, RouterLink, WorldSwitch],
   selector: 'app-explore',
   templateUrl: './explore.html',
 })
@@ -70,7 +72,6 @@ export class Explore {
   protected readonly messages = this.language.messages;
   protected readonly text = computed(() => this.messages().explore);
 
-  protected readonly worlds = WORLDS;
   protected readonly world = computed<World>(
     () => WORLDS.find((world) => world === this.params()['world']) ?? 'Moon',
   );
@@ -83,7 +84,10 @@ export class Explore {
   private readonly globe = signal<Globe | null>(null);
   protected readonly state = signal<'loading' | 'ready' | 'failed'>('loading');
   /** Null follows the world: the Earth is worth seeing with its night. */
-  private readonly wantsSun = signal<boolean | null>(null);
+  private readonly wantsSun = linkedSignal<World, boolean | null>({
+    source: this.world,
+    computation: () => null,
+  });
   protected readonly sunlit = computed(() => this.wantsSun() ?? this.world() === 'Earth');
 
   private readonly satellites = satelliteResource(() => this.world() === 'Earth');
@@ -293,11 +297,6 @@ export class Explore {
       this.state();
       this.globe()?.touch();
     });
-  }
-
-  protected open(world: World): void {
-    this.wantsSun.set(null);
-    void this.router.navigate([], { queryParams: { world }, replaceUrl: true });
   }
 
   protected choose(id: string): void {
