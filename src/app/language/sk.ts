@@ -101,6 +101,27 @@ export const SK: Messages = {
     noPlanets: 'Dnes v noci nevidno žiadnu planétu.',
   },
 
+  weather: {
+    title: 'Počasie v noci',
+    unknown: 'Predpoveď práve chýba.',
+    covered: 'Celú noc bude zamračené.',
+    open: 'Obloha bude celú noc prevažne otvorená.',
+    clearest: (from, to) => `Najjasnejšie bude od ${from} do ${to}.`,
+    thin: 'Len tenké vysoké mraky: jasné svetlá cez ne presvitnú.',
+    rain: (percent) => `Môže pršať alebo snežiť (${percent} %).`,
+    fog: 'Môže byť hmla.',
+    cold: (degrees, wind) =>
+      `Najchladnejšie bude pocitovo ${degrees}\u00a0°C, vietor do ${wind}\u00a0km/h.`,
+    byHour: 'Po hodinách',
+    time: 'Čas',
+    clouds: 'Mraky',
+    layers: (low, middle, high) => `nízke ${low} %, stredné ${middle} %, vysoké ${high} %`,
+    legend: 'Prúžky zdola nahor: nízke, stredné a vysoké mraky. Najviac zakryjú nízke.',
+    feelsLike: 'Pocitovo',
+    wind: 'Vietor (km/h)',
+    rainShort: 'Dážď',
+  },
+
   aurora: {
     name: { north: 'Polárna žiara', south: 'Polárna žiara' },
     chance: { north: 'Môže sa objaviť polárna žiara.', south: 'Môže sa objaviť polárna žiara.' },

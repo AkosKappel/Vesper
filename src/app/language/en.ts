@@ -89,6 +89,28 @@ export const EN = {
     noPlanets: 'No planet can be seen tonight.',
   },
 
+  weather: {
+    title: "The night's weather",
+    unknown: 'There is no forecast at the moment.',
+    covered: 'Clouds cover the sky all night.',
+    open: 'The sky stays mostly open all night.',
+    clearest: (from: string, to: string) => `The clearest hours are from ${from} to ${to}.`,
+    thin: 'Only thin, high clouds: bright lights shine through them.',
+    rain: (percent: number) => `Rain or snow is possible (${percent}%).`,
+    fog: 'There may be fog.',
+    cold: (degrees: number, wind: number) =>
+      `It feels like ${degrees}\u00a0°C at the coldest, with wind up to ${wind}\u00a0km/h.`,
+    byHour: 'Hour by hour',
+    time: 'Time',
+    clouds: 'Clouds',
+    layers: (low: number, middle: number, high: number) =>
+      `low ${low}%, middle ${middle}%, high ${high}%`,
+    legend: 'Cloud bars from bottom to top: low, middle and high. Low clouds hide the most.',
+    feelsLike: 'Feels like',
+    wind: 'Wind (km/h)',
+    rainShort: 'Rain',
+  },
+
   aurora: {
     name: { north: 'Northern lights', south: 'Southern lights' },
     chance: { north: 'Northern lights are possible.', south: 'Southern lights are possible.' },

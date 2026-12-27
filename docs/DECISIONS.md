@@ -71,3 +71,7 @@ Addresses carry no language: a shared link opens in the reader's own.
 ## DEC-16: No night vision mode
 
 2026-12-27, owner. A mode in dim red was built and removed again: it looked bad, and the app is dark enough without it.
+
+## DEC-17: One rule for what belongs in Vesper
+
+2026-12-27, owner. The specification excluded a star map, weather and telescopes because other apps have them. The owner did not agree. Now a feature belongs here if it helps someone see something in the sky. The sky map got its own page, so that the answer for tonight stays short.

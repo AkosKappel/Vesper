@@ -118,6 +118,13 @@
         [clouds]="clouds()"
         [aurora]="aurora()"
       />
+      <app-night-weather
+        class="block px-5 pt-14 sm:px-8"
+        [night]="night"
+        [now]="now()"
+        [timeZone]="place().timeZone"
+        [weather]="forecast()"
+      />
 
       <div class="grid gap-14 px-5 pt-14 sm:px-8 lg:grid-cols-2 lg:gap-10">
         @if (satellites.hasValue()) {

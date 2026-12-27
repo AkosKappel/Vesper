@@ -72,6 +72,14 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-17 | My sightings | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-17. After a bright pass the page asks whether it was seen and keeps a list, in the browser only. Only for the space stations and Starlink trains. |
 | L-18 | Point the phone at the sky | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-04. An arrow leads to the satellite, or to where it will appear. Phones only. Tested with made-up sensor values; a real iPhone and Android phone still have to confirm it. |
 
+## Phase 5: The whole sky
+
+| ID | Task | Priority | Status | Notes |
+| --- | --- | --- | --- | --- |
+| W-01 | The night's weather by the hour | 🔴 P1 | ✅ Done | 2026-12-27. A few sentences, and a table of clouds in three layers, felt temperature, wind and rain folded away below. |
+| W-02 | Sky map | 🔴 P1 | ⬜ To do | Own page at `/sky`: drag, zoom, time slider, constellations, names on tap, compass of the phone. |
+| W-03 | With binoculars or a camera | 🟠 P2 | ⬜ To do | Jupiter's moons, darkest hours, Milky Way, easy targets. |
+
 ## Ideas
 
 Not decided. The owner picks what moves into a phase. Sources marked "checked" answered on 2026-12-27 without a key and allow calls from the browser.

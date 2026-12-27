@@ -1,5 +1,6 @@
 import { Messages } from '../language/en';
 import { Aurora } from './aurora';
+import { clearestHours, WeatherHour } from './weather-hours';
 import { isBright, Moon, PlanetShowing } from './bodies';
 import { SkyEvent } from './events';
 import { Span } from './night';
@@ -163,6 +164,39 @@ export function auroraText(
 ): string {
   const [from, to] = [clock(start, timeZone), clock(end, timeZone)];
   return overhead ? aurora.overhead(from, to) : aurora.low(from, to, inThe(southern ? 4 : 0));
+}
+
+/** What the weather means for someone outside: when to go, what to wear. */
+export function weatherText(
+  hours: WeatherHour[],
+  timeZone: string,
+  { weather: say }: Messages,
+): string {
+  if (!hours.length) return say.unknown;
+  const sentences = [];
+
+  const best = clearestHours(hours);
+  if (!best) sentences.push(say.covered);
+  else if (best.length === hours.length) sentences.push(say.open);
+  else {
+    const end = new Date(best[best.length - 1].time.getTime() + 3_600_000);
+    sentences.push(say.clearest(clock(best[0].time, timeZone), clock(end, timeZone)));
+  }
+  const largest = (name: 'low' | 'middle' | 'high' | 'rain' | 'wind') =>
+    Math.max(...hours.map((hour) => hour[name] ?? 0));
+  if (largest('high') >= 50 && largest('low') < 30 && largest('middle') < 30) {
+    sentences.push(say.thin);
+  }
+  if (largest('rain') >= 40) sentences.push(say.rain(largest('rain')));
+  if (hours.some(({ visibility }) => visibility !== null && visibility < 1000)) {
+    sentences.push(say.fog);
+  }
+  const temperatures = hours.flatMap(({ feelsLike }) => feelsLike ?? []);
+  if (temperatures.length) {
+    const coldest = Math.round(Math.min(...temperatures)) || 0;
+    sentences.push(say.cold(coldest, Math.round(largest('wind'))));
+  }
+  return sentences.join(' ');
 }
 
 export function eventText(

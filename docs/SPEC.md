@@ -17,7 +17,7 @@ As a portfolio project it also shows modern Angular, real calculations with test
 ## Principles
 
 1. **An answer first.** One sentence says whether tonight is worth it. Details follow for those who want them.
-2. **Made for the naked eye.** Only what can be seen without equipment is recommended.
+2. **Naked eye first.** The headline recommends only what can be seen without equipment. Binoculars and cameras have their own section below.
 3. **Plain words.** "High in the south-west", not "azimuth 225°". The numbers are there on request.
 4. **Honest about certainty.** Brightness is an estimate, a forecast can be wrong and orbit data ages. The app says so.
 5. **Usable in the dark.** Outside, at night, with one hand, on a dark screen.
@@ -41,13 +41,17 @@ The Moon, planets and asteroids follow in phase 3. What each feature does: [FEAT
 - All times are in the place's own time zone, also when the visitor is elsewhere.
 - Where the Sun does not set, the app says there is no night and names the next one. Where it does not rise, the night is the 24 hours from local noon.
 
+## What belongs in Vesper
+
+A feature belongs here if it helps someone see something in the sky, and the answer for tonight stays at the top. That another app does it too is no reason against it (DEC-17).
+
 ## Out of scope
 
 | Not building | Why |
 | --- | --- |
-| A full star map or planetarium | Stellarium does it well; we recommend instead |
-| Telescope and photography planning | Another audience with other needs |
-| General weather | [SkySense](https://skysense.akoskappel.dev) does that |
+| Millions of stars and catalogues of faint objects | The sky map shows what the eye and binoculars can find |
+| Equipment settings and exposure calculators | They do not help to decide about tonight |
+| Weather by day and for two weeks | It does not help anyone to look up |
 | Every satellite in orbit | Most cannot be seen, and the data source asks for restraint |
 | Accounts and sync | One place in the browser is enough |
 

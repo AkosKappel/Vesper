@@ -38,6 +38,7 @@ import { PassList } from './pass-list';
 import { ShareButton } from './share-button';
 import { Sightings } from './sightings';
 import { SkyEvents } from './sky-events';
+import { NightWeather } from './night-weather';
 import { StationMap } from './station-map';
 import { SkyView } from './sky-view';
 
@@ -57,6 +58,7 @@ const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
     SkyEvents,
     LanguageSwitch,
     NightTimeline,
+    NightWeather,
     PassList,
     RouterLink,
     ShareButton,
@@ -87,9 +89,10 @@ export class Tonight {
 
   protected readonly satellites = satelliteResource();
   private readonly weather = weatherResource(this.place);
-  protected readonly clouds = computed(() =>
-    this.weather.hasValue() ? this.weather.value().clouds : undefined,
+  protected readonly forecast = computed(() =>
+    this.weather.hasValue() ? this.weather.value() : undefined,
   );
+  protected readonly clouds = computed(() => this.forecast()?.clouds);
 
   private readonly night = computed(() => nightAt(this.now(), this.place()), { equal: sameNight });
   /** Null where the Sun stays up. */
@@ -186,11 +189,8 @@ export class Tonight {
     const pass = this.selected();
     if (!pass) return null;
     const text = instruction(pass, this.place().timeZone, this.messages());
-    const degrees =
-      this.weather.hasValue() && valueAt(this.weather.value().feelsLike, pass.start.time);
-    return typeof degrees === 'number'
-      ? `${text} ${this.text().feelsLike(Math.round(degrees) || 0)}`
-      : text;
+    const degrees = valueAt(this.forecast()?.feelsLike, pass.start.time);
+    return degrees !== null ? `${text} ${this.text().feelsLike(Math.round(degrees) || 0)}` : text;
   });
 
   /** The afterglow is strongest at dusk and dawn and never quite gone. */
