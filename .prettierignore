@@ -1,0 +1,5 @@
+# Prettier would pad every table in the docs.
+*.md
+pnpm-lock.yaml
+pnpm-workspace.yaml
+worker-configuration.d.ts

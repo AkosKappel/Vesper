@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Placeholder colours until the visual direction is chosen (docs/DESIGN.md). */
+@theme {
+  --color-night: #0b1026;
+  --color-star: #f6d9a4;
+}
+
+@layer base {
+  body {
+    @apply bg-night text-slate-100;
+  }
+}
