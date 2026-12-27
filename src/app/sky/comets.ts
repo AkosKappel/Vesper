@@ -34,6 +34,36 @@ export interface CometPosition {
   /** Astronomical units from the Earth and from the Sun. */
   distance: number;
   sunDistance: number;
+  /** Degrees between the comet and the Sun in the sky. */
+  elongation: number;
+}
+
+/** A comet and its best days of the coming year. */
+export interface CometOutlook {
+  comet: Comet;
+  peak: Date;
+  peakMagnitude: number;
+}
+
+const DAY = 86_400_000;
+const MOST = 5;
+/** Closer to the Sun than this, a comet drowns in the twilight. */
+const TOO_CLOSE = 30;
+
+/** The comets that will be brightest within a year, whether or not one can be seen today. */
+export function brightestComets({ comets, from }: { comets: Comet[]; from: Date }): CometOutlook[] {
+  const days = Array.from({ length: 74 }, (_, index) => new Date(from.getTime() + index * 5 * DAY));
+  return comets
+    .flatMap((comet) => {
+      const seen = days
+        .map((peak) => ({ peak, ...cometAt(comet, peak) }))
+        .filter(({ elongation }) => elongation > TOO_CLOSE);
+      if (!seen.length) return [];
+      const best = seen.reduce((a, b) => (b.magnitude < a.magnitude ? b : a));
+      return [{ comet, peak: best.peak, peakMagnitude: best.magnitude }];
+    })
+    .sort((a, b) => a.peakMagnitude - b.peakMagnitude)
+    .slice(0, MOST);
 }
 
 type Triple = [number, number, number];
@@ -50,11 +80,13 @@ export function cometAt(comet: Comet, time: Date): CometPosition {
   const [x, y, z] = [place[0] - earth.x, place[1] - earth.y, place[2] - earth.z];
   const distance = Math.hypot(x, y, z);
   const sunDistance = Math.hypot(...place);
+  const towardsSun = -(x * earth.x + y * earth.y + z * earth.z) / distance / earth.Length();
   return {
     position: [(Math.atan2(y, x) / RADIANS + 360) % 360, Math.asin(z / distance) / RADIANS],
     magnitude: comet.magnitude + 5 * Math.log10(distance) + comet.slope * Math.log10(sunDistance),
     distance,
     sunDistance,
+    elongation: Math.acos(Math.min(1, Math.max(-1, towardsSun))) / RADIANS,
   };
 }
 

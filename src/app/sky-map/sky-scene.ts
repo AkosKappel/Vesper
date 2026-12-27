@@ -4,6 +4,7 @@ import { LanguageCode } from '../language/language';
 import { Messages } from '../language/en';
 import { Light, PLANETS, positionOf } from '../sky/bodies';
 import { Target, TARGETS } from '../sky/binoculars';
+import { cometAt, CometOutlook } from '../sky/comets';
 import { Direction, skyAt, toDirection, toVector, Vector } from '../sky/dome';
 import { Coordinates, sunAltitude } from '../sky/night';
 import { direction, height } from '../sky/words';
@@ -11,9 +12,14 @@ import { direction, height } from '../sky/words';
 /** Fainter than any star of the catalogue. */
 export const ALL_STARS = 5;
 
+const DAY = 86_400_000;
+/** Of a comet's way ahead. */
+const PATH_DAYS = 60;
+const PATH_STEP = 3;
+
 export interface SkyObject {
   id: string;
-  kind: 'sun' | 'moon' | 'planet' | 'star' | 'constellation' | 'target';
+  kind: 'sun' | 'moon' | 'planet' | 'star' | 'constellation' | 'target' | 'comet';
   name: string;
   /** What it is, for someone who has just tapped it. */
   detail: string;
@@ -21,6 +27,8 @@ export interface SkyObject {
   magnitude: number;
   color: number;
   at: Vector;
+  /** Where it moves among the stars, with the day at some points. */
+  path?: { at: Vector; day?: string }[];
 }
 
 export interface SkyScene {
@@ -42,6 +50,7 @@ export function sceneAt(
   { stars, constellations }: StarCatalogue,
   messages: Messages,
   language: LanguageCode,
+  comets: CometOutlook[] = [],
 ): SkyScene {
   const { skyMap: say, bodies } = messages;
   const locate = skyAt(time, place);
@@ -99,8 +108,28 @@ export function sceneAt(
     const [ra, dec] = TARGETS[id];
     return { id, kind: 'target', name, detail, magnitude: 3, color: 0, at: locate(ra, dec) };
   });
+  const visitors = comets.map((outlook): SkyObject => {
+    const { magnitude, position } = cometAt(outlook.comet, time);
+    const path = Array.from({ length: PATH_DAYS / PATH_STEP + 1 }, (_, index) => {
+      const later = new Date(time.getTime() + index * PATH_STEP * DAY);
+      return {
+        at: locate(...cometAt(outlook.comet, later).position),
+        day: index && index % 5 === 0 ? shortDay(later, messages) : undefined,
+      };
+    });
+    return {
+      id: outlook.comet.name,
+      kind: 'comet',
+      name: outlook.comet.name,
+      detail: cometText(magnitude, outlook, time, messages),
+      magnitude,
+      color: 0,
+      at: locate(...position),
+      path,
+    };
+  });
   return {
-    objects: [sun, ...near, ...named, ...figures, ...targets],
+    objects: [sun, ...near, ...named, ...figures, ...targets, ...visitors],
     stars: placed.filter(({ name }) => !name),
     lines: constellations.flatMap(({ id, lines }) =>
       lines.map((line) => ({
@@ -111,6 +140,26 @@ export function sceneAt(
     sun: sunHeight,
     faintest: sunHeight > -12 ? 4.6 - (sunHeight + 12) * 0.4 : ALL_STARS,
   };
+}
+
+const shortDay = (time: Date, { locale }: Messages) =>
+  new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(
+    time,
+  );
+
+/** By eye, with binoculars, or only with a telescope, from a dark place. */
+const reach = (magnitude: number) => (magnitude < 5.5 ? 0 : magnitude < 9.5 ? 1 : 2);
+
+function cometText(
+  magnitude: number,
+  { peak, peakMagnitude }: CometOutlook,
+  time: Date,
+  { skyMap: { comet }, locale }: Messages,
+): string {
+  const now = comet.now[reach(magnitude)];
+  if (peak.getTime() - time.getTime() < 10 * DAY) return now;
+  const month = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(peak);
+  return `${now} ${comet.best(month)} ${comet.then[reach(peakMagnitude)]}`;
 }
 
 export const isUp = ({ at }: Pick<SkyObject, 'at'>) => at[2] > 0;

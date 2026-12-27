@@ -309,6 +309,20 @@ export const EN = {
     constellations: 'Constellations',
     stars: 'Bright stars',
     targets: 'For binoculars',
+    comets: 'Comets',
+    comet: {
+      now: [
+        'A comet, visible by eye from a dark place.',
+        'A comet for binoculars and a dark place.',
+        'A comet. It is too faint now, even for binoculars.',
+      ],
+      best: (month: string) => `It should be brightest in ${month},`,
+      then: [
+        'perhaps visible by eye.',
+        'perhaps bright enough for binoculars.',
+        'but only telescopes will show it.',
+      ],
+    },
     time: 'Time',
     now: 'Now',
     zoomIn: 'Zoom in',

@@ -1,5 +1,6 @@
 import type { SatelliteData } from '../src/app/sky/satellite';
 import { fetchAsteroids } from './asteroids';
+import { fetchComets } from './comets';
 import { fetchSatellites } from './celestrak';
 
 const KEY = 'satellites';
@@ -30,7 +31,9 @@ async function answer(request: Request, env: Env): Promise<Response> {
     case '/api/satellites':
       return satellites(env);
     case '/api/asteroids':
-      return asteroids();
+      return fromJpl(fetchAsteroids);
+    case '/api/comets':
+      return fromJpl(fetchComets);
     case '/api/health':
       return health(env);
     default:
@@ -47,9 +50,9 @@ async function satellites(env: Env): Promise<Response> {
   });
 }
 
-async function asteroids(): Promise<Response> {
+async function fromJpl(download: () => Promise<unknown>): Promise<Response> {
   try {
-    return Response.json(await fetchAsteroids(), {
+    return Response.json(await download(), {
       headers: { 'Cache-Control': 'public, max-age=21600' },
     });
   } catch (error) {

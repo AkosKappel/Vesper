@@ -1,3 +1,4 @@
+import { brightestComets } from './comets';
 import { findEvents } from './events';
 import { groundTrack } from './ground-track';
 import { findPasses } from './passes';
@@ -8,6 +9,7 @@ const CALCULATIONS = {
   nights: findNights,
   events: findEvents,
   ground: groundTrack,
+  comets: brightestComets,
 };
 export type Calculations = typeof CALCULATIONS;
 

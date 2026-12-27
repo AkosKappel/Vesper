@@ -13,7 +13,12 @@ const starColor = (index: number) =>
   index < 0.2 ? '#d5e0ff' : index < 0.9 ? '#fff8ef' : index < 1.3 ? '#ffe2bd' : '#ffc896';
 
 /** How the lights that are not stars look. */
-const LIGHTS = { sun: [11, 'horizon'], moon: [9, 'mist'], planet: [4, 'paper'] } as const;
+const LIGHTS = {
+  sun: [11, 'horizon'],
+  moon: [9, 'mist'],
+  planet: [4, 'paper'],
+  comet: [3, 'aurora'],
+} as const;
 
 const starRadius = (magnitude: number, zoom: number) =>
   Math.max(0.6, (5.1 - magnitude) * 0.6) * zoom;
@@ -80,7 +85,7 @@ export function drawSky(
   }
 
   context.globalAlpha = 1;
-  const dot = (point: Point, radius: number, fill: string) => {
+  const dot = (point: Point, radius: number, fill: string | CanvasGradient) => {
     context.fillStyle = fill;
     context.beginPath();
     context.arc(point.x, point.y, radius, 0, 2 * Math.PI);
@@ -110,8 +115,30 @@ export function drawSky(
       context.stroke();
     } else if (object.kind !== 'constellation') {
       const [radius, fill] = LIGHTS[object.kind];
+      if (object.kind === 'comet') {
+        const haze = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, 12);
+        haze.addColorStop(0, color('aurora'));
+        haze.addColorStop(1, 'transparent');
+        context.globalAlpha = 0.6;
+        dot(point, 12, haze);
+        context.globalAlpha = 1;
+      }
       dot(point, radius, color(fill));
     }
+  }
+
+  const path = scene.objects.find(({ id }) => id === selected)?.path ?? [];
+  const steps = path.flatMap(({ at, day }) => {
+    const point = project(at);
+    return point ? [{ ...point, day }] : [];
+  });
+  if (steps.length) {
+    context.strokeStyle = color('ember');
+    context.lineWidth = 1.5;
+    context.beginPath();
+    for (const { x, y } of steps) context.lineTo(x, y);
+    context.stroke();
+    for (const step of steps) if (step.day) dot(step, 2.5, color('ember'));
   }
 
   context.fillStyle = color('ground');
@@ -142,10 +169,14 @@ export function drawSky(
     if (point) label(name, point.x, point.y + 16, color('paper'), `600 14px ${FONT}`);
   });
 
+  for (const { x, y, day } of steps) {
+    if (day) label(day, x, y - 13, color('ember'), `500 12px ${FONT}`);
+  }
+
   const faintestName = view.field > 100 ? 1 : view.field > 60 ? 2 : 3.2;
   const faintestFigure = view.field > 100 ? 1 : view.field > 60 ? 2 : 3;
   const isNamed = ({ kind, magnitude }: SkyObject) =>
-    kind === 'star' ? magnitude <= faintestName : kind !== 'target' || view.field <= 100;
+    kind === 'star' ? magnitude <= faintestName : !/target|comet/.test(kind) || view.field <= 100;
   const importance = ({ object }: Spot) => (object.id === selected ? -99 : 0);
   for (const spot of [...spots].sort((a, b) => importance(a) - importance(b))) {
     const { object, x, y } = spot;

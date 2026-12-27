@@ -323,6 +323,20 @@ export const SK: Messages = {
     constellations: 'Súhvezdia',
     stars: 'Jasné hviezdy',
     targets: 'Pre ďalekohľad',
+    comets: 'Kométy',
+    comet: {
+      now: [
+        'Kométa viditeľná z tmavého miesta aj voľným okom.',
+        'Kométa pre malý ďalekohľad a tmavé miesto.',
+        'Kométa. Teraz je príliš slabá aj pre malý ďalekohľad.',
+      ],
+      best: (month) => `Najjasnejšia má byť v mesiaci ${month},`,
+      then: [
+        'možno ju uvidíš voľným okom.',
+        'možno bude stačiť malý ďalekohľad.',
+        'ale ukážu ju len väčšie ďalekohľady.',
+      ],
+    },
     time: 'Čas',
     now: 'Teraz',
     zoomIn: 'Priblížiť',

@@ -7,6 +7,7 @@ import {
   ElementRef,
   inject,
   linkedSignal,
+  resource,
   signal,
   untracked,
   viewChild,
@@ -15,6 +16,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Clock } from '../clock';
+import { cometResource } from '../data/comets';
 import { starResource } from '../data/stars';
 import { Language } from '../language/language';
 import { Combobox } from '../layout/combobox';
@@ -22,6 +24,7 @@ import { Icon } from '../layout/icon';
 import { ShareButton } from '../layout/share-button';
 import { PhoneAim } from '../phone-aim';
 import { fromParams, Place, toParams } from '../place/place';
+import { Calculator } from '../sky/calculator';
 import { scaleOf, Size, toDirection, View } from '../sky/dome';
 import { localDay, nextDay, timeAt } from '../sky/local-time';
 import { nightAt, sameNight } from '../sky/night';
@@ -30,6 +33,7 @@ import { drawSky, Spot } from './draw-sky';
 import { ALL_STARS, isUp, sceneAt, whereText } from './sky-scene';
 
 const MINUTE = 60_000;
+const YEAR = 365 * 1440 * MINUTE;
 /** The horizon has to stay a circle below the view, and the zenith has no left and right. */
 const LOWEST = 8;
 const HIGHEST = 88;
@@ -118,6 +122,15 @@ export class SkyMap {
     at: this.time().toISOString(),
   }));
 
+  private readonly calculator = inject(Calculator);
+  private readonly allComets = cometResource();
+  private readonly comets = resource({
+    params: () =>
+      this.allComets.hasValue()
+        ? { comets: this.allComets.value(), from: new Date(this.tonight().start) }
+        : undefined,
+    loader: ({ params, abortSignal }) => this.calculator.run('comets', params, abortSignal),
+  });
   protected readonly stars = starResource();
   private readonly scene = computed(() => {
     if (!this.stars.hasValue()) return null;
@@ -127,13 +140,18 @@ export class SkyMap {
       this.stars.value(),
       this.messages(),
       this.language.code(),
+      // The orbits are those of today.
+      Math.abs(this.time().getTime() - this.now().getTime()) < YEAR && this.comets.hasValue()
+        ? this.comets.value()
+        : [],
     );
     // On another day the question is what stood in the sky, not what could be seen.
     return this.day() ? { ...scene, faintest: ALL_STARS } : scene;
   });
   protected readonly daylight = computed(() => !!this.day() && (this.scene()?.sun ?? -90) > -6);
   protected readonly groups = computed(() => {
-    const up = this.scene()?.objects.filter(isUp) ?? [];
+    const all = this.scene()?.objects ?? [];
+    const up = all.filter(isUp);
     const byName = up
       .filter(({ kind }) => kind === 'constellation')
       .sort((a, b) => a.name.localeCompare(b.name, this.language.code()));
@@ -141,6 +159,8 @@ export class SkyMap {
     return [
       { title: text.solarSystem, options: up.filter(({ kind }) => /sun|moon|planet/.test(kind)) },
       { title: text.constellations, options: byName },
+      // Few and rarely up, so that those below the horizon are worth a name too.
+      { title: text.comets, options: all.filter(({ kind }) => kind === 'comet') },
       { title: text.targets, options: up.filter(({ kind }) => kind === 'target') },
       { title: text.stars, options: up.filter(({ kind }) => kind === 'star') },
     ].filter(({ options }) => options.length);
