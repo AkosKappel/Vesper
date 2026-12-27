@@ -57,7 +57,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-02 | Calendar export | 🟠 P2 | ✅ Done | 2026-12-27. An `.ics` file with a reminder ten minutes before, for tonight's chosen pass and the coming nights. |
 | L-03 | Install and offline use | 🟠 P2 | ✅ Done | 2026-12-27. Manifest, icons and a hand-written service worker of three rules (DEC-15). Checked without a connection: the whole night is still calculated. Not yet installed on a real phone. |
 | L-04 | README with screenshots, case study | 🔴 P1 | 🚧 In progress | 2026-12-27: README with a screenshot. The case study follows the owner's feedback. |
-| L-05 | Monitoring | 🟠 P2 | 🚧 In progress | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner adds the monitor that asks for it. |
+| L-05 | Monitoring | 🟠 P2 | 🚧 In progress | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner added a monitor in UptimeRobot. It asks with HEAD, which was refused with 405: fixed, works after the next deployment. |
 | L-06 | Search engines and sharing | 🟠 P2 | ✅ Done | 2026-12-27. Description, share image, canonical address, sitemap and `robots.txt`. The share texts are English only, because crawlers do not run the app. |
 | L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
 | L-08 | Live mode | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-09. Countdown to the chosen pass, then a dot on the path and where to look at that second. |
@@ -80,6 +80,17 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | W-02 | Sky map | 🔴 P1 | ✅ Done | 2026-12-27. Own page at `/sky`: drag, zoom, time slider, constellations with Slovak names, a list to find things, names on tap, the phone's compass. Drawn on a canvas, because more than a thousand lights move with the finger (DEC-18). |
 | W-03 | With binoculars or a camera | 🟠 P2 | ✅ Done | 2026-12-27. Jupiter's moons (agree with Horizons), the hours without the Moon, the centre of the Milky Way, and up to four easy targets that open on the sky map. |
 
+## Phase 6: After the owner's feedback
+
+| ID | Task | Priority | Status | Notes |
+| --- | --- | --- | --- | --- |
+| R-01 | Logo, colours and icons | 🔴 P1 | ✅ Done | 2026-12-27. Evening star above the horizon; a richer dusk with panels (DEC-19); own icons. |
+| R-02 | Header, navigation and footer | 🔴 P1 | ✅ Done | 2026-12-27. The same on every page, with a bar at the bottom on phones. |
+| R-03 | About page | 🟠 P2 | ✅ Done | 2026-12-27. |
+| R-04 | Place page, searchable list, calendars | 🟠 P2 | ✅ Done | 2026-12-27. World map with cities, own accessible combobox, links to four web calendars. |
+| R-05 | Moon and Sun page | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-02 as well: NASA's pictures of the planets stand in the timeline and on the sky map. |
+| R-06 | Motion and accessibility | 🟠 P2 | ✅ Done | 2026-12-27. Page transitions, sections that rise, twinkling stars; skip link, focus on the new page, high contrast modes, axe on every page. |
+
 ## Ideas
 
 Not decided. The owner picks what moves into a phase. Sources marked "checked" answered on 2026-12-27 without a key and allow calls from the browser.
@@ -93,6 +104,6 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | **Planning** | | | | |
 | I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
 | **Learning and sharing** | | | | |
-| I-02 | Photos of tonight's planets | Medium | Small | NASA's image library (checked) |
+| I-18 | Explorer for the Moon and planets | High | Large | A globe to turn, with named craters, seas and landing sites. Surfaces from NASA Trek and GIBS, names from the USGS Gazetteer (all checked). Needs a 3D library, see DEC-20. A smaller first step: names on the Moon that is already drawn |
 
 The others moved into phase 4.

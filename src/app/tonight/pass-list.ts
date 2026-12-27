@@ -6,12 +6,12 @@ import { clock, passName, summary } from '../sky/words';
 @Component({
   selector: 'app-pass-list',
   template: `
-    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+    <ul class="grid gap-1">
       @for (pass of passes(); track pass.id) {
         <li>
           <button
             type="button"
-            class="flex h-full w-full items-baseline gap-4 rounded-2xl px-4 py-3 text-left transition-colors hover:bg-dusk/60 aria-pressed:bg-dusk xl:flex-col xl:gap-1"
+            class="flex h-full w-full items-baseline gap-4 rounded-2xl px-4 py-3 text-left transition-colors hover:bg-raised aria-pressed:bg-raised aria-pressed:ring-1 aria-pressed:ring-ember/50"
             [attr.aria-pressed]="pass.id === selected()"
             (click)="choose.emit(pass)"
           >

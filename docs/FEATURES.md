@@ -25,11 +25,14 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Weather by the hour](#weather-by-the-hour) | 5 | Shipped | W-01 |
 | [Sky map](#sky-map) | 5 | Shipped | W-02 |
 | [Binoculars and camera](#binoculars-and-camera) | 5 | Shipped | W-03 |
+| [Moon and Sun](#moon-and-sun) | 6 | In progress | R-05 |
+| [About](#about) | 6 | In progress | R-03 |
 
 ## Place
 
 Search by name, or use the device's location after a click. The place is in the URL, so a night can be shared, and it is remembered for the next visit.
 
+- A world map with the night side offers nine cities to start from.
 - The last six places are listed on the search page and can be removed.
 - The location is asked for only after a click. Refusing it leads back to the search.
 - Coordinates are rounded to two decimals (about a kilometre) before they enter the URL or leave the browser.
@@ -83,7 +86,7 @@ The five closest of the next 7 days, with distance in Moon distances and an esti
 
 ## Coming nights and calendar
 
-The best space station pass of each of the next five nights with its clouds, and an `.ics` file for any of them, with a reminder ten minutes before.
+The best space station pass of each of the next five nights with its clouds, and any of them can go into Google, Outlook, Microsoft 365 or Yahoo Calendar, or into any other as an `.ics` file with a reminder ten minutes before.
 
 - Predictions become less exact with every day, and the page says so.
 - The best of these nights is marked, by height and clouds. None is marked when all are covered.
@@ -139,6 +142,7 @@ What the night is like outside, in a few sentences: the clearest hours, thin clo
 The whole sky of the place on its own page: stars, constellations, Moon, planets and targets for binoculars.
 
 - Drag, pinch, wheel, buttons or keys move it. A slider goes through the night, and "Now" follows the clock.
+- The list is searched by typing, and forgives missing accents and small errors.
 - A tap or the list tells what a light is and where it stands. The list holds only what is up and is the way in for those who cannot see the map.
 - On a phone, the map can follow where the camera points.
 - Stars down to magnitude 4.6, about what the eye sees outside a town. Twilight hides the faint ones.
@@ -150,3 +154,16 @@ For those who want more than the naked eye: the hours without Sun and Moon, the 
 
 - The headline never recommends these.
 - Jupiter's moons are drawn along one line. In truth they stand up to two radii of Jupiter above or below it.
+
+## Moon and Sun
+
+Its own page at `/moon`. The Moon is drawn as it hangs in the sky of the place, with the right side lit and the right tilt, for tonight or any of the next 30 days.
+
+- Phase in words, lit part, rise, highest point, set, distance and the next four phases.
+- The Sun: length of the day and its change, sunrise and sunset, golden and blue hour, the next solstice or equinox, and today's picture by NASA.
+- Polar day and polar night are said in words.
+- The picture of the Sun carries a warning not to look at the Sun itself.
+
+## About
+
+What Vesper does, how it works, whose data it uses, what happens with the visitor's place, how exact it is and who made it.

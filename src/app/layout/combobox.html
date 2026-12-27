@@ -1,0 +1,64 @@
+<app-icon class="pointer-events-none absolute top-3 left-3.5 text-mist" name="search" />
+<input
+  #field
+  type="text"
+  role="combobox"
+  autocomplete="off"
+  spellcheck="false"
+  aria-autocomplete="list"
+  aria-controls="options"
+  class="h-11 w-full rounded-full bg-raised/60 pr-10 pl-11 text-sm ring-1 ring-mist/30 transition placeholder:text-mist hover:ring-mist/60"
+  [attr.aria-label]="label()"
+  [attr.aria-expanded]="open()"
+  [attr.aria-activedescendant]="open() ? 'option-' + active() : null"
+  [placeholder]="placeholder()"
+  [value]="shown()"
+  (focus)="show()"
+  (click)="show()"
+  (blur)="hide()"
+  (input)="type(field.value)"
+  (keydown)="key($event)"
+/>
+<app-icon
+  class="pointer-events-none absolute top-3.5 right-4 size-4 text-mist transition-transform"
+  [class.rotate-180]="open()"
+  name="chevron"
+/>
+
+@if (open()) {
+  <!-- Pressing the mouse here must not take the focus from the field. -->
+  <div
+    #list
+    id="options"
+    role="listbox"
+    class="list-panel"
+    [attr.aria-label]="label()"
+    (mousedown)="$event.preventDefault()"
+  >
+    @for (group of found(); track group.title) {
+      <div role="group" [attr.aria-label]="group.title">
+        <p aria-hidden="true" class="px-3 pt-3 pb-1 text-xs font-semibold text-ember">
+          {{ group.title }}
+        </p>
+        @for (option of group.options; track option.id) {
+          <div
+            role="option"
+            tabindex="-1"
+            class="flex min-h-10 cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-sm hover:bg-paper/10 aria-selected:bg-paper/15"
+            [id]="'option-' + option.index"
+            [attr.aria-selected]="option.index === active()"
+            (click)="take(option.id)"
+            (keydown.enter)="take(option.id)"
+          >
+            {{ option.name }}
+            @if (option.id === value()) {
+              <app-icon class="size-4 text-ember" name="check" />
+            }
+          </div>
+        }
+      </div>
+    } @empty {
+      <p class="p-3 text-sm text-mist">{{ nothing() }}</p>
+    }
+  </div>
+}

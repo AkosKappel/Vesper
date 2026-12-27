@@ -10,6 +10,7 @@ Checked 2026-12-27 with live requests. No source needs a key.
 | [Open-Meteo](#open-meteo) | Clouds, place search | Browser | The visit |
 | [NOAA](#noaa) | Northern lights | Browser | The visit |
 | [NASA JPL](#nasa-jpl) | Asteroids | Worker | 1 day |
+| [NASA SDO](#nasa-pictures) | Picture of today's Sun | Browser | The hour |
 
 ### CelesTrak
 
@@ -49,6 +50,25 @@ The Kp index in spans of three hours for the past week and the next three days, 
 
 Close approaches of asteroids. Values arrive as text in arrays, with the column names in `fields`. It sends no CORS header, so the Worker asks for it, and Cloudflare keeps the answer for a day. The diameter is estimated from the brightness `h`, for a light (25%) and a dark (5%) surface.
 
+### NASA pictures
+
+`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIC.jpg`: the Sun of the last hours, about 50 kB. It sends no CORS header, so it can only be shown. The figure disappears when it does not load.
+
+Stored in the app, all free to use with credit:
+
+| File | Source |
+| --- | --- |
+| `public/moon.webp` | [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio |
+| `public/planets/mercury.webp` | PIA15162, NASA/Johns Hopkins APL/Carnegie Institution |
+| `public/planets/venus.webp` | PIA23791, NASA/JPL-Caltech |
+| `public/planets/mars.webp` | PIA00407, NASA/JPL/USGS |
+| `public/planets/jupiter.webp` | PIA22946, NASA/JPL-Caltech/SwRI/MSSS |
+| `public/planets/saturn.webp` | PIA11141, NASA/JPL/Space Science Institute |
+
+### Calendars
+
+Google, Outlook, Microsoft 365 and Yahoo take an entry from a link (`src/app/calendar/calendar-links.ts`). Nothing is sent until the visitor chooses one. Their links are not an official interface and can change.
+
 ### JPL Horizons
 
 `https://ssd.jpl.nasa.gov/api/horizons.api`, only for creating expected values in tests. The space station is `COMMAND='-125544'`; quantity 4 is direction and height at the place.
@@ -60,4 +80,5 @@ Close approaches of asteroids. Values arrive as text in arrays, with the column 
 | `GET /api/satellites` | Works | `{ "updated", "satellites" }`: time of the download and the orbits for `satellite.js`. Cached for 30 minutes. 503 before the first download |
 | `GET /api/asteroids` | Works | The five closest approaches of the next 7 days: name, time, distance in km, limits of the estimated diameter in m. 502 when JPL does not answer |
 | `GET /api/health` | Works | `{ "ok", "updated" }`. 503 when the satellites are missing or older than a day, for monitoring |
+| `HEAD` on any of them | Works | The same without content, for monitors |
 | Anything else under `/api/` | Works | 404 with `{ "error": "Not found" }` |

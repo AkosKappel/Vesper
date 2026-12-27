@@ -1,6 +1,6 @@
 @if (phone.available) {
   @if (phone.state() === 'on') {
-    <div class="flex max-w-md items-center gap-4 rounded-2xl bg-dusk p-4">
+    <div class="flex max-w-md items-center gap-4 rounded-2xl bg-raised p-4">
       <span
         aria-hidden="true"
         class="grid size-14 shrink-0 place-items-center rounded-full"
@@ -27,9 +27,7 @@
     </div>
   } @else {
     <button type="button" class="button-quiet" (click)="phone.start()">
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
-        <path d="M12 2 5 21l7-4.5L19 21z" />
-      </svg>
+      <app-icon class="size-4" name="phone" />
       {{ text().start }}
     </button>
     <p role="alert" class="text-sm text-mist">

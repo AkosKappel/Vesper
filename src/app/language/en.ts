@@ -91,6 +91,22 @@ export const EN = {
     noPlanets: 'No planet can be seen tonight.',
   },
 
+  layout: {
+    skip: 'Skip to content',
+    navigation: 'Main',
+    tonight: 'Tonight',
+    sky: 'Sky map',
+    moon: 'Moon and Sun',
+    about: 'About',
+    choosePlace: 'Choose a place',
+    changePlace: 'change place',
+    tagline: 'Tells you when it is worth looking up, and where.',
+    pages: 'Pages',
+    data: 'Data from',
+    author: 'Made by',
+    source: 'Source code',
+  },
+
   binoculars: {
     title: 'With binoculars or a camera',
     darkest: 'The darkest hours',
@@ -129,14 +145,107 @@ export const EN = {
     } satisfies Record<Target, [string, string]> as Record<Target, [name: string, detail: string]>,
   },
 
+  moonPage: {
+    title: 'Moon and Sun',
+    now: 'Tonight',
+    lit: (percent: number) => `${percent}% of the side we see is lit.`,
+    phases: [
+      'It stands close to the Sun and cannot be seen. The best nights for faint stars.',
+      'It can be seen in the evening after sunset.',
+      'It stands high at sunset and goes down around midnight.',
+      'It is up for most of the evening and night.',
+      'It rises at sunset and shines all night.',
+      'It rises in the evening and shines until morning.',
+      'It rises around midnight and is still up in the morning.',
+      'It can be seen in the morning before sunrise.',
+    ],
+    rises: 'Rises',
+    sets: 'Sets',
+    highest: 'Highest',
+    down: 'stays below the horizon',
+    distance: 'Distance',
+    close: 'closer than usual',
+    far: 'farther than usual',
+    never: 'not on this day',
+    month: 'The next 30 days',
+    monthHint: 'Choose a day to see how the Moon will look.',
+    next: 'Next phases',
+    sun: 'The Sun today',
+    length: (hours: number, minutes: number) => `${hours} h ${minutes} min of daylight`,
+    change: (minutes: number): string => {
+      if (!minutes) return 'About as long as yesterday.';
+      const count = Math.abs(minutes);
+      const amount = count === 1 ? '1 minute' : `${count} minutes`;
+      return `${amount} ${minutes > 0 ? 'longer' : 'shorter'} than yesterday.`;
+    },
+    polarNight: 'The Sun does not rise today.',
+    polarDay: 'The Sun does not set today.',
+    sunrise: 'Sunrise',
+    sunset: 'Sunset',
+    noon: 'Highest',
+    golden: 'Golden hour, warm light for photos',
+    blue: 'Blue hour, before sunrise and after sunset',
+    none: 'not today',
+    seasons: {
+      march: 'March equinox, day and night are equal',
+      june: 'June solstice, longest day in the north',
+      september: 'September equinox, day and night are equal',
+      december: 'December solstice, shortest day in the north',
+    },
+    sunAlt: 'The disc of the Sun, photographed today',
+    sunCaption:
+      "The Sun in the last hours, seen by NASA's SDO satellite. Dark dots are sunspots, many of them larger than the Earth. Never look at the Sun itself.",
+  },
+
+  aboutPage: {
+    heading: 'Most clear evenings have something worth seeing.',
+    intro:
+      'Vesper answers one question: is it worth going outside tonight, when, and where do I look? No telescope and no knowledge of astronomy needed.',
+    start: 'See tonight',
+    how: 'How it works',
+    steps: [
+      {
+        title: 'You choose a place',
+        text: 'The sky looks different from every town. Vesper works anywhere on Earth.',
+      },
+      {
+        title: 'Your browser calculates the sky',
+        text: 'It follows about 150 satellites, the Moon and the planets, and finds out which are lit by the Sun while it is dark where you are.',
+      },
+      {
+        title: 'The forecast has the last word',
+        text: 'A bright pass behind clouds is no reason to go out, and Vesper says so.',
+      },
+    ],
+    data: 'Where the data comes from',
+    sources: [
+      'Orbits of satellites, several times a day.',
+      'Weather forecast and the search for places.',
+      'Asteroids, pictures of the Moon and planets, and the Sun of today.',
+      'Forecast of the northern and southern lights.',
+      'Stars and the lines of the constellations.',
+      'The map of the world.',
+    ],
+    privacy: 'Your place stays with you',
+    privacyText:
+      'There is no account, no cookies and no tracking. Your places and sightings are kept in your browser. Only rounded coordinates go to the weather service.',
+    limits: 'How exact it is',
+    limitsText:
+      'Times of tonight are right to within seconds, checked against calculations by NASA. Further ahead they can shift by minutes, because space stations change their orbit. Clouds are a forecast, and forecasts can be wrong.',
+    author: 'Who made it',
+    authorText: 'Ákos Kappel, a software engineer from Slovakia. The source code is open.',
+    code: 'Source code',
+  },
+
   skyMap: {
     title: 'Sky map',
     open: 'Open the sky map',
-    back: 'Back to tonight',
+    teaser: 'Every star, planet and constellation above you, at any time of the night.',
     label: (where: string, height: string) =>
       `Map of the sky, looking ${where}, ${height}. Arrow keys turn it, plus and minus zoom.`,
     find: 'Find',
-    choose: 'Choose something that is up',
+    choose: 'Search stars and planets',
+    nothing: 'Nothing with this name is up at this time.',
     solarSystem: 'Moon and planets',
     constellations: 'Constellations',
     stars: 'Bright stars',
@@ -241,9 +350,7 @@ export const EN = {
 
   tonight: {
     title: 'Tonight | Vesper',
-    inPlace: (name: string) => `in ${name}`,
-    here: 'where you are',
-    changePlace: 'change place',
+    here: 'Your location',
     loading: 'Looking up…',
     failed: 'No answer from the sky.',
     failedDetail: 'The satellite data could not be loaded.',
@@ -257,15 +364,13 @@ export const EN = {
     updated: (time: string) => `Orbits from ${time}.`,
     offline: 'You are offline. This is the last saved forecast.',
     old: 'They are several days old, so times may be off by minutes.',
-    sources: {
-      satellites: 'Satellites:',
-      weather: 'Clouds and places:',
-      asteroids: 'Asteroids:',
-      aurora: 'Northern lights:',
-    },
   },
 
-  calendar: 'Add to calendar',
+  calendar: {
+    button: 'Add to calendar',
+    where: 'Which calendar?',
+    file: 'Apple and others (file)',
+  },
   share: { button: 'Share', copied: 'Link copied' },
 
   sightings: {
@@ -362,6 +467,19 @@ export const EN = {
     notFound: 'No place with this name. Check the spelling or try a larger town.',
     searchFailed: 'The search does not answer. Try again in a moment.',
     recent: 'Recent places',
+    cities: 'Or start from a city',
+    citiesHint: 'The dark part of the map is where it is night right now.',
+    cityNames: {
+      reykjavik: 'Reykjavík',
+      bratislava: 'Bratislava',
+      newYork: 'New York',
+      santiago: 'Santiago',
+      nairobi: 'Nairobi',
+      capeTown: 'Cape Town',
+      delhi: 'New Delhi',
+      tokyo: 'Tokyo',
+      sydney: 'Sydney',
+    },
     remove: (name: string) => `Remove ${name}`,
     locate: 'Use my location',
     locating: 'Finding you…',

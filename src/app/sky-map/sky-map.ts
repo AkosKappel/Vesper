@@ -13,12 +13,14 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Clock } from '../clock';
 import { starResource } from '../data/stars';
 import { Language } from '../language/language';
+import { Combobox } from '../layout/combobox';
+import { Icon } from '../layout/icon';
 import { PhoneAim } from '../phone-aim';
-import { fromParams, Place, toParams } from '../place/place';
+import { fromParams, Place } from '../place/place';
 import { scaleOf, Size, toDirection, View } from '../sky/dome';
 import { nightAt, sameNight } from '../sky/night';
 import { clock, direction, height } from '../sky/words';
@@ -41,7 +43,7 @@ const clamp = (value: number, least: number, most: number) =>
 
 /** The whole sky of a place on a canvas, to look around at any time of the night. */
 @Component({
-  imports: [RouterLink],
+  imports: [Combobox, Icon],
   providers: [PhoneAim],
   selector: 'app-sky-map',
   templateUrl: './sky-map.html',
@@ -59,7 +61,6 @@ export class SkyMap {
     source: () => fromParams(this.params()),
     computation: (place, previous) => place ?? previous!.value,
   });
-  protected readonly toParams = toParams;
 
   /** Where the Sun stays up, the day ahead can still be looked at. */
   private readonly night = computed(() => nightAt(this.now(), this.place()), { equal: sameNight });
@@ -102,11 +103,11 @@ export class SkyMap {
       .sort((a, b) => a.name.localeCompare(b.name, this.language.code()));
     const text = this.text();
     return [
-      { title: text.solarSystem, objects: up.filter(({ kind }) => /moon|planet/.test(kind)) },
-      { title: text.constellations, objects: byName },
-      { title: text.targets, objects: up.filter(({ kind }) => kind === 'target') },
-      { title: text.stars, objects: up.filter(({ kind }) => kind === 'star') },
-    ].filter(({ objects }) => objects.length);
+      { title: text.solarSystem, options: up.filter(({ kind }) => /moon|planet/.test(kind)) },
+      { title: text.constellations, options: byName },
+      { title: text.targets, options: up.filter(({ kind }) => kind === 'target') },
+      { title: text.stars, options: up.filter(({ kind }) => kind === 'star') },
+    ].filter(({ options }) => options.length);
   });
 
   /** A link can name what to show. */

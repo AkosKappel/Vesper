@@ -12,8 +12,10 @@ export async function enableOffline(): Promise<void> {
     const loaded = performance.getEntriesByType('resource').map(({ name }) => name);
     active?.postMessage([
       location.origin + '/',
-      // The sky map asks for it only when it is opened.
+      // Other pages ask for these only when they are opened.
       location.origin + '/stars.json',
+      location.origin + '/moon.webp',
+      location.origin + '/world.svg',
       ...loaded,
     ]);
   } catch (error) {

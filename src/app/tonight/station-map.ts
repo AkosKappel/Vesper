@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { Clock } from '../clock';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { Place } from '../place/place';
 import { Calculator } from '../sky/calculator';
@@ -13,6 +14,7 @@ const HALF_HOUR = 1_800_000;
 
 /** Where the space station is right now, and where it flies next. */
 @Component({
+  imports: [Icon],
   selector: 'app-station-map',
   templateUrl: './station-map.html',
 })

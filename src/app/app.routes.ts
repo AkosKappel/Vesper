@@ -1,6 +1,5 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router, Routes } from '@angular/router';
-import { ChoosePlace } from './place/choose-place';
 import { fromParams, recentPlaces, rememberPlace, toParams } from './place/place';
 import { Tonight } from './tonight/tonight';
 
@@ -31,6 +30,15 @@ export const routes: Routes = [
     loadComponent: () => import('./sky-map/sky-map').then(({ SkyMap }) => SkyMap),
     canActivate: [placeGuard],
   },
-  { path: 'place', component: ChoosePlace },
+  {
+    path: 'moon',
+    loadComponent: () => import('./moon/moon').then(({ Moon }) => Moon),
+    canActivate: [placeGuard],
+  },
+  { path: 'about', loadComponent: () => import('./about/about').then(({ About }) => About) },
+  {
+    path: 'place',
+    loadComponent: () => import('./place/choose-place').then(({ ChoosePlace }) => ChoosePlace),
+  },
   { path: '**', redirectTo: '' },
 ];

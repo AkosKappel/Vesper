@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Clock } from '../clock';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { PhoneAim } from '../phone-aim';
 import { pointAt } from '../sky/panorama';
@@ -10,6 +11,7 @@ const ARROWS = { right: 0, down: 90, left: 180, up: 270 };
 
 /** Guides a phone to the place where a satellite is, or will appear. */
 @Component({
+  imports: [Icon],
   selector: 'app-pass-finder',
   providers: [PhoneAim],
   templateUrl: './pass-finder.html',

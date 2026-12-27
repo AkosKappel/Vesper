@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { Place, toParams } from '../place/place';
 import { faintSky, JUPITER_MOONS, jupiterMoons } from '../sky/binoculars';
@@ -12,7 +13,7 @@ const WIDTH = 28;
 
 /** For those who have binoculars, a small telescope or a camera on a tripod. */
 @Component({
-  imports: [RouterLink],
+  imports: [Icon, RouterLink],
   selector: 'app-binoculars',
   templateUrl: './binoculars.html',
 })

@@ -9,6 +9,7 @@ import {
   provideRouter,
   withInMemoryScrolling,
   withPreloading,
+  withViewTransitions,
 } from '@angular/router';
 import { enableOffline } from './offline';
 import { routes } from './app.routes';
@@ -23,6 +24,15 @@ export const appConfig: ApplicationConfig = {
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withPreloading(PreloadAllModules),
+      withViewTransitions({
+        skipInitialTransition: true,
+        // Only a change of page fades, not one of the place or the time.
+        onViewTransitionCreated: ({ transition, from, to }) => {
+          if (from.firstChild?.routeConfig === to.firstChild?.routeConfig) {
+            transition.skipTransition();
+          }
+        },
+      }),
     ),
   ],
 };

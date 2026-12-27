@@ -48,11 +48,14 @@ src/app/
   sky-map/   the sky map: what is where (sky-scene.ts), drawing it (draw-sky.ts), moving it
   sky/       calculations: night, passes, visibility, verdict, events. No Angular, no network.
              calculations.worker.ts runs the slow ones in the Web Worker
+  moon/      the Moon and Sun page, and the drawn Moon
+  about/     what the app is and where its data comes from
+  layout/    header, footer, icons and the searchable list
   language/  English and Slovak texts, and the switch between them
   phone-aim.ts where the camera of a phone points
   place/     choosing, checking and remembering a place
   data/      services that fetch and check outside data
-  calendar/  the .ics file and its button
+  calendar/  links to web calendars, the .ics file and the menu for both
 worker/      the Cloudflare Worker: API and scheduled job
 public/sw.js the service worker for offline use
 e2e/         journeys in a browser, with saved satellites
@@ -108,6 +111,7 @@ Tests never call the network.
 ## Security and privacy
 
 - No accounts, cookies or secrets. None of the sources needs a key.
-- The rounded coordinates go to Open-Meteo for the forecast and nowhere else.
+- The rounded coordinates go to Open-Meteo for the forecast and nowhere else. A calendar on the web gets them with the entry, when the visitor chooses it.
+- NASA sees that a visitor opened the Moon and Sun page, because the picture of the Sun comes from there.
 - Sightings and recent places stay in the browser. The phone's orientation is read only after a tap and never leaves the page.
 - The Worker calls fixed addresses only and never takes one from a request.

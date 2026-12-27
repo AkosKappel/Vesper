@@ -1,31 +1,16 @@
-<header class="absolute inset-x-0 top-0 z-10 flex px-5 pt-4 sm:px-8 sm:pt-6">
-  <a routerLink="/place" class="flex min-h-11 min-w-0 items-center gap-1.5 text-lg tracking-tight">
-    <span class="font-semibold">Vesper</span>
-    <span class="truncate text-mist">{{ placeLabel() }}</span>
-    <span class="sr-only">, {{ text().changePlace }}</span>
-    <svg aria-hidden="true" viewBox="0 0 12 12" class="size-3 shrink-0 fill-none stroke-mist">
-      <path d="M2 4.5 6 8.5 10 4.5" stroke-width="1.75" stroke-linecap="round" />
-    </svg>
-  </a>
-</header>
-
 <!-- Keeps the footer out of sight while loading, so that it does not jump. -->
-<main class="min-h-dvh">
+<main id="content" tabindex="-1" class="min-h-dvh">
   <div class="relative isolate overflow-hidden">
     <div class="dusk absolute inset-0 -z-10"></div>
     <div class="afterglow absolute inset-x-0 top-0 bottom-9 -z-10" [style.opacity]="glow()"></div>
 
-    <div class="min-h-80 px-5 pt-28 pb-14 sm:px-8 lg:pt-32" aria-live="polite">
+    <div class="mx-auto min-h-72 max-w-7xl px-5 pt-14 pb-14 sm:px-8 lg:pt-16" aria-live="polite">
       @if (failed()) {
         <h1 class="headline">{{ text().failed }}</h1>
         <p class="mt-5 max-w-md text-lg text-pretty text-paper/85 lg:text-xl">
           {{ text().failedDetail }}
         </p>
-        <button
-          type="button"
-          class="mt-6 min-h-12 rounded-full bg-ember px-6 font-semibold text-ground transition-colors hover:bg-paper"
-          (click)="retry()"
-        >
+        <button type="button" class="button-main mt-6" (click)="retry()">
           {{ text().retry }}
         </button>
       } @else if (loading()) {
@@ -49,150 +34,156 @@
     }
   </div>
 
-  @if (!loading() && selected(); as pass) {
-    <div aria-live="polite" class="px-5 pt-6 sm:px-8 lg:pt-8">
-      <h2 class="text-2xl font-semibold tracking-tight">{{ passName(pass, messages()) }}</h2>
-      <p class="mt-1 max-w-2xl text-pretty text-mist lg:text-lg">{{ instruction() }}</p>
-      @if (about(pass, messages()); as fact) {
-        <p class="mt-2 max-w-2xl text-pretty text-mist lg:text-lg">{{ fact }}</p>
-      }
-    </div>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-3 px-5 pt-4 sm:px-8">
-      <app-calendar-button [pass]="pass" [place]="place()" />
-      <app-share-button [pass]="pass" [place]="place()" />
-      <app-pass-countdown [pass]="pass" />
-    </div>
-    <app-pass-finder class="block px-5 pt-3 empty:hidden sm:px-8" [pass]="pass" />
+  <div class="mx-auto grid max-w-7xl gap-5 px-4 pt-6 sm:px-8">
+    @if (!loading() && selected(); as pass) {
+      <div class="grid gap-5 lg:grid-cols-2">
+        <section aria-labelledby="pass" class="panel">
+          <div aria-live="polite">
+            <h2 id="pass" class="title">
+              <app-icon name="satellite" />{{ passName(pass, messages()) }}
+            </h2>
+            <p class="mt-2 text-pretty lg:text-lg">{{ instruction() }}</p>
+            @if (about(pass, messages()); as fact) {
+              <p class="mt-2 text-pretty text-mist">{{ fact }}</p>
+            }
+          </div>
+          <app-pass-countdown class="mt-4 block text-lg" [pass]="pass" />
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <app-calendar-button [pass]="pass" [place]="place()" />
+            <app-share-button [pass]="pass" [place]="place()" />
+          </div>
+          <app-pass-finder class="mt-3 block empty:hidden" [pass]="pass" />
+        </section>
 
-    <section aria-labelledby="highlights" class="px-5 pt-10 sm:px-8">
-      <h2 id="highlights" class="mb-3 text-lg font-semibold">{{ text().highlights }}</h2>
-      @if (highlights().length) {
-        <app-pass-list
-          class="-mx-4 block sm:mx-0"
-          [passes]="highlights()"
-          [selected]="pass.id"
-          [timeZone]="place().timeZone"
-          (choose)="select($event)"
-        />
-      } @else {
-        <p class="text-mist">{{ text().noHighlights }}</p>
-      }
-    </section>
+        <section aria-labelledby="highlights" class="panel">
+          <h2 id="highlights" class="title"><app-icon name="star" />{{ text().highlights }}</h2>
+          @if (highlights().length) {
+            <app-pass-list
+              class="-mx-2 mt-3 block"
+              [passes]="highlights()"
+              [selected]="pass.id"
+              [timeZone]="place().timeZone"
+              (choose)="select($event)"
+            />
+          } @else {
+            <p class="mt-3 text-mist">{{ text().noHighlights }}</p>
+          }
 
-    @if (others().length) {
-      <details class="group px-5 pt-8 sm:px-8">
-        <summary class="flex min-h-11 cursor-pointer items-center gap-2 text-lg font-semibold">
-          {{ text().fainter }}
-          <span class="font-normal text-mist">{{ others().length }}</span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 12 12"
-            class="size-3 fill-none stroke-mist transition-transform group-open:rotate-180"
-          >
-            <path d="M2 4.5 6 8.5 10 4.5" stroke-width="1.75" stroke-linecap="round" />
-          </svg>
-        </summary>
-        <p class="mt-1 mb-3 max-w-2xl text-mist">
-          {{ text().fainterDetail }}
-        </p>
-        <app-pass-list
-          class="-mx-4 block sm:mx-0"
-          [passes]="others()"
-          [selected]="pass.id"
-          [timeZone]="place().timeZone"
-          (choose)="select($event)"
-        />
-      </details>
-    }
-  }
-
-  @if (!loading()) {
-    @if (realNight(); as night) {
-      <app-night-timeline
-        [night]="night"
-        [now]="now()"
-        [timeZone]="place().timeZone"
-        [moon]="moon()!"
-        [planets]="planets()"
-        [passes]="highlights()"
-        [clouds]="clouds()"
-        [aurora]="aurora()"
-      />
-      <a
-        routerLink="/sky"
-        [queryParams]="toParams(place())"
-        class="button-quiet mx-5 mt-6 w-fit sm:mx-8"
-      >
-        {{ messages().skyMap.open }}
-      </a>
-      <app-night-weather
-        class="block px-5 pt-14 sm:px-8"
-        [night]="night"
-        [now]="now()"
-        [timeZone]="place().timeZone"
-        [weather]="forecast()"
-      />
-
-      @if (night.dark && night.dark.end > now()) {
-        <app-binoculars
-          class="block px-5 pt-14 sm:px-8"
-          [dark]="night.dark"
-          [now]="now()"
-          [place]="place()"
-          [moon]="moon()!"
-          [planets]="planets()"
-        />
-      }
-
-      <div class="grid gap-14 px-5 pt-14 sm:px-8 lg:grid-cols-2 lg:gap-10">
-        @if (satellites.hasValue()) {
-          <app-coming-nights
-            [place]="place()"
-            [tonight]="night.start"
-            [satellites]="satellites.value().satellites"
-            [clouds]="clouds()"
-          />
-        }
-        <app-sky-events [place]="place()" [from]="night.start" />
+          @if (others().length) {
+            <details class="group mt-4">
+              <summary class="summary">
+                {{ text().fainter }}
+                <span class="font-normal text-mist">{{ others().length }}</span>
+                <app-icon
+                  class="size-4 text-mist transition-transform group-open:rotate-180"
+                  name="chevron"
+                />
+              </summary>
+              <p class="mt-1 mb-3 text-mist">{{ text().fainterDetail }}</p>
+              <app-pass-list
+                class="-mx-2 block max-h-96 overflow-y-auto"
+                [passes]="others()"
+                [selected]="pass.id"
+                [timeZone]="place().timeZone"
+                (choose)="select($event)"
+              />
+            </details>
+          }
+        </section>
       </div>
     }
-    @if (satellites.hasValue()) {
-      <app-station-map
-        class="block px-5 pt-14 empty:hidden sm:px-8 lg:max-w-5xl"
-        [satellites]="satellites.value().satellites"
+
+    @if (!loading()) {
+      @if (realNight(); as night) {
+        <app-night-timeline
+          class="reveal"
+          [night]="night"
+          [now]="now()"
+          [timeZone]="place().timeZone"
+          [moon]="moon()!"
+          [planets]="planets()"
+          [passes]="highlights()"
+          [clouds]="clouds()"
+          [aurora]="aurora()"
+        />
+        <a routerLink="/sky" class="map-link reveal group">
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-ground/50">
+            <app-icon
+              class="size-6 text-ember transition-transform duration-500 group-hover:rotate-45"
+              name="compass"
+            />
+          </span>
+          <span class="grow">
+            <span class="block text-lg font-semibold">{{ messages().skyMap.open }}</span>
+            <span class="block text-pretty text-paper/85">{{ messages().skyMap.teaser }}</span>
+          </span>
+          <app-icon class="rotate-180 transition-transform group-hover:translate-x-1" name="back" />
+        </a>
+
+        <div class="grid items-start gap-5 lg:grid-cols-2">
+          <app-night-weather
+            class="panel reveal block"
+            [night]="night"
+            [now]="now()"
+            [timeZone]="place().timeZone"
+            [weather]="forecast()"
+          />
+          @if (satellites.hasValue()) {
+            <app-coming-nights
+              class="panel reveal block"
+              [place]="place()"
+              [tonight]="night.start"
+              [satellites]="satellites.value().satellites"
+              [clouds]="clouds()"
+            />
+          }
+        </div>
+
+        @if (night.dark && night.dark.end > now()) {
+          <app-binoculars
+            class="panel reveal block"
+            [dark]="night.dark"
+            [now]="now()"
+            [place]="place()"
+            [moon]="moon()!"
+            [planets]="planets()"
+          />
+        }
+      }
+
+      <div class="grid items-start gap-5 lg:grid-cols-2">
+        @if (realNight(); as night) {
+          <app-sky-events class="panel reveal block" [place]="place()" [from]="night.start" />
+        }
+        @if (satellites.hasValue()) {
+          <app-station-map
+            class="panel reveal block empty:hidden"
+            [satellites]="satellites.value().satellites"
+            [place]="place()"
+          />
+        }
+      </div>
+      <app-sightings
+        class="panel reveal block empty:hidden"
+        [pass]="recentPass()"
         [place]="place()"
       />
-    }
-    <app-sightings
-      class="block px-5 pt-14 empty:hidden sm:px-8"
-      [pass]="recentPass()"
-      [place]="place()"
-    />
-    <app-asteroids class="block px-5 pt-14 empty:hidden sm:px-8" [timeZone]="place().timeZone" />
-  }
-</main>
+      <app-asteroids class="panel reveal block empty:hidden" [timeZone]="place().timeZone" />
 
-<footer class="px-5 pt-14 pb-10 text-sm text-mist sm:px-8">
-  @if (offline()) {
-    <p class="mb-1 text-ember">{{ text().offline }}</p>
-  }
-  @if (updated(); as data) {
-    <p [class.text-ember]="data.old">
-      {{ text().updated(data.text) }}
-      @if (data.old) {
-        {{ text().old }}
-      }
-    </p>
-  }
-  <p class="mt-1">
-    {{ text().sources.satellites }}
-    <a class="underline" href="https://celestrak.org">CelesTrak</a>.
-    {{ text().sources.weather }}
-    <a class="underline" href="https://open-meteo.com">Open-Meteo</a>.
-    {{ text().sources.asteroids }}
-    <a class="underline" href="https://cneos.jpl.nasa.gov">NASA JPL</a>.
-    {{ text().sources.aurora }}
-    <a class="underline" href="https://www.swpc.noaa.gov">NOAA</a>.
-  </p>
-  <app-language-switch class="mt-4 block" />
-</footer>
+      <div class="px-1 text-sm text-mist">
+        @if (offline()) {
+          <p class="mb-1 text-ember">{{ text().offline }}</p>
+        }
+        @if (updated(); as data) {
+          <p [class.text-ember]="data.old">
+            {{ text().updated(data.text) }}
+            @if (data.old) {
+              {{ text().old }}
+            }
+          </p>
+        }
+      </div>
+    }
+  </div>
+</main>
+<app-footer />

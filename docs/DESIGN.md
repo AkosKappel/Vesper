@@ -7,7 +7,7 @@ Chosen 2026-12-27 ([DEC-11](DECISIONS.md#dec-11-dusk)). The page is the view fro
 - **The panorama** is the signature. It shows the horizon as you see it when you face the pass: compass points along the edge, height upwards. It needs no instructions, unlike the round star charts astronomers use.
 - **The afterglow is real:** it is strong for a pass in early twilight and faint late at night.
 - **The headline is an instruction** with a time: "Step outside at 17:42." On a bad night it is just as direct.
-- Everything else stays quiet: no cards, shadows, stars as decoration or glass effects.
+- **Sections are panels** on the ground, each with an icon and one title ([DEC-19](DECISIONS.md#dec-19-a-richer-dusk)). Only what floats above the page (menus, the lists) has a shadow.
 
 ## Colours
 
@@ -15,13 +15,29 @@ Tokens in `src/styles.css`.
 
 | Token | Dusk | For |
 | --- | --- | --- |
-| `night`, `dusk` | Indigo, plum | Sky from top to bottom; `dusk` also marks the chosen pass |
-| `glow`, `horizon` | Burnt and bright orange | Afterglow. No text on `horizon` |
-| `ember` | Orange | Primary colour: times, focus ring |
-| `ground` | Almost black | Below the horizon |
-| `paper`, `mist` | Warm white, pale violet | Text, secondary text |
+| `night`, `dusk` | Deep blue, violet | Sky from top to bottom |
+| `glow`, `horizon` | Rose, bright orange | Afterglow, daylight and planets in bars. No text on `horizon`, only `paper` on `glow` |
+| `ember` | Orange | Primary colour: buttons, times, icons of titles, focus ring |
+| `moon`, `aurora` | Pale gold, green | The Moon and the polar lights in pictures and bars |
+| `ground`, `surface`, `raised` | Dark indigo, two steps lighter | Below the horizon, panels, buttons and what is chosen |
+| `paper`, `mist` | Warm white, pale blue violet | Text, secondary text |
 
-Text over the sky was measured at 4.5:1 or more on 2026-12-27, in both modes. Measure again after changing a colour.
+`paper` has a contrast of at least 5.3:1 on all dark colours, `mist` and `ember` at least 5.3:1 on all but `glow`. Measured 2026-12-27. Measure again after changing a colour: axe does not check text over gradients.
+
+## Logo and icons
+
+- The logo (`public/favicon.svg`) is the evening star above the horizon with the path of a satellite. The PNG icons are made from it.
+- `app-icon` (`src/app/layout/icon.ts`) holds all icons, drawn for Vesper on a grid of 24 with one line width. They are decorative: words stand beside them, or the button has a label.
+
+## Shared parts
+
+| Part | For |
+| --- | --- |
+| `app-header`, `app-footer` | On every page. On a phone the four pages are a bar at the bottom, within reach of the thumb |
+| `panel`, `title`, `summary` | A section, its heading with an icon, a part that folds out |
+| `button-main`, `button-quiet`, `round-button` | The one main action, all others, icon only |
+| `menu` | A choice below a button, with the browser's `popover` |
+| `app-combobox` | A long list, searched by typing. Forgives accents and small typing errors |
 
 ## Type
 
@@ -45,6 +61,7 @@ Vesper is Latin for evening, and an old name for Venus as the evening star. The 
 ## Motion
 
 - It explains the sky: a satellite moves along its path, the night passes from dusk to dawn.
+- Pages fade into each other, sections rise while they are scrolled in, stars twinkle and planets do not.
 - It goes inside `prefers-reduced-motion: no-preference`, and the content is complete without it.
 
 ## Copy

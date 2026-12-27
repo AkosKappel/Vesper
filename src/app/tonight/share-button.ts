@@ -1,5 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { Place, toParams } from '../place/place';
 import { Pass } from '../sky/pass';
@@ -7,19 +8,11 @@ import { instruction, passName } from '../sky/words';
 
 /** Opens the share menu of the device. Where there is none, the link is copied. */
 @Component({
+  imports: [Icon],
   selector: 'app-share-button',
   template: `
     <button type="button" class="button-quiet" (click)="share()">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        class="size-4 fill-none stroke-current"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8" />
-      </svg>
+      <app-icon class="size-4" [name]="copied() ? 'check' : 'share'" />
       <span aria-live="polite">{{
         copied() ? messages().share.copied : messages().share.button
       }}</span>

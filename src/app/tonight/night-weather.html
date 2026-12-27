@@ -1,21 +1,18 @@
 <section aria-labelledby="weather">
-  <h2 id="weather" class="text-2xl font-semibold tracking-tight">{{ text().title }}</h2>
-  <p class="mt-1 max-w-2xl text-pretty text-mist">{{ summary() }}</p>
+  <h2 id="weather" class="title"><app-icon name="cloud" />{{ text().title }}</h2>
+  <p class="mt-1 text-pretty text-mist">{{ summary() }}</p>
 
   @if (rows().length) {
-    <details class="group mt-2">
-      <summary class="flex min-h-11 cursor-pointer items-center gap-2 font-medium">
+    <details class="group mt-2" [open]="wide">
+      <summary class="summary">
         {{ text().byHour }}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 12 12"
-          class="size-3 fill-none stroke-mist transition-transform group-open:rotate-180"
-        >
-          <path d="M2 4.5 6 8.5 10 4.5" stroke-width="1.75" stroke-linecap="round" />
-        </svg>
+        <app-icon
+          class="size-4 text-mist transition-transform group-open:rotate-180"
+          name="chevron"
+        />
       </summary>
-      <p class="mb-2 max-w-2xl text-sm text-mist">{{ text().legend }}</p>
-      <table class="w-full max-w-2xl text-left text-sm tabular-nums sm:text-base">
+      <p class="mb-2 text-sm text-mist">{{ text().legend }}</p>
+      <table class="w-full text-left text-sm tabular-nums sm:text-base">
         <thead class="text-sm text-mist">
           <tr>
             <th scope="col" class="py-2 font-normal">{{ text().time }}</th>

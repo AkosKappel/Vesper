@@ -4,20 +4,47 @@
 @theme {
   --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-night: #15102b;
-  --color-dusk: #3a2145;
-  --color-ember: #ff8f42;
-  --color-glow: #a8412a;
-  --color-horizon: #ffa14f;
-  --color-ground: #0d0916;
-  --color-paper: #fbf1e7;
-  --color-mist: #c3b2cf;
+  --color-night: #11164a;
+  --color-dusk: #4a2a78;
+  --color-glow: #b23a5e;
+  --color-horizon: #ffb056;
+  --color-ember: #ff9a4d;
+  --color-moon: #f5dca6;
   --color-aurora: #7be0ad;
+  --color-ground: #0b0d1f;
+  --color-surface: #14172f;
+  --color-raised: #232749;
+  --color-paper: #fdf4ea;
+  --color-mist: #b9bad9;
+}
+
+/* Room for the bar on top and, on a phone, the one at the bottom. */
+:root {
+  --header: 3.75rem;
+  --tabs: 4rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --tabs: 0px;
+  }
 }
 
 @layer base {
+  html {
+    scroll-padding-top: calc(var(--header) + 1rem);
+  }
+
   body {
     @apply bg-ground text-paper antialiased;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  app-icon {
+    @apply inline-block size-5 shrink-0;
   }
 
   summary::-webkit-details-marker {
@@ -42,7 +69,7 @@
     /* Bright only below 10 degrees, where no text stands. */
     background: linear-gradient(
       transparent 25%,
-      --alpha(var(--color-glow) / 45%) 70%,
+      --alpha(var(--color-glow) / 50%) 68%,
       var(--color-glow) calc(100% - 1.4rem),
       var(--color-horizon)
     );
@@ -50,7 +77,69 @@
   }
 
   .button-quiet {
-    @apply flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap ring-1 ring-mist/40 transition-colors hover:bg-paper/10;
+    @apply flex min-h-11 items-center gap-2 rounded-full bg-raised/60 px-4 text-sm font-medium whitespace-nowrap ring-1 ring-mist/30 transition hover:bg-raised hover:ring-mist/60 active:scale-97;
+  }
+
+  .button-main {
+    @apply flex min-h-12 items-center gap-2 rounded-full bg-ember px-6 font-semibold text-ground transition hover:bg-paper active:scale-97 disabled:opacity-60;
+  }
+
+  .panel {
+    @apply rounded-3xl bg-surface p-5 ring-1 ring-paper/8 sm:p-7;
+  }
+
+  .title {
+    @apply flex items-center gap-2.5 text-2xl font-semibold tracking-tight;
+  }
+
+  .title app-icon {
+    @apply size-6 text-ember;
+  }
+
+  .summary {
+    @apply flex min-h-11 cursor-pointer items-center gap-2 font-semibold;
+  }
+
+  .map-link {
+    @apply flex items-center gap-4 rounded-3xl bg-linear-to-r from-dusk to-glow/70 p-5 ring-1 ring-paper/10 transition hover:ring-ember/60 sm:p-6;
+  }
+
+  /* Opens below its button, or above where there is no room. */
+  .menu {
+    @apply inset-auto m-0 my-2 min-w-60 rounded-2xl bg-raised p-1.5 text-paper shadow-2xl ring-1 shadow-black/50 ring-paper/15;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+
+  .menu-item {
+    @apply flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors hover:bg-paper/10;
+  }
+
+  .list-panel {
+    @apply absolute inset-x-0 bottom-full z-20 mb-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl bg-raised p-1.5 shadow-2xl ring-1 shadow-black/50 ring-paper/15;
+  }
+
+  .round-button {
+    @apply grid size-11 place-items-center rounded-full bg-ground/80 ring-1 ring-mist/40 transition hover:bg-raised active:scale-95;
+  }
+
+  .sky-page {
+    @apply flex h-[calc(100dvh-var(--header)-var(--tabs))] flex-col;
+  }
+
+  .nav-link {
+    @apply relative flex h-(--header) items-center gap-2 px-3 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-ember after:transition-transform hover:text-paper;
+  }
+
+  .footer-link {
+    @apply inline-flex min-h-9 items-center gap-2 text-mist underline-offset-4 transition-colors hover:text-paper hover:underline;
+  }
+
+  .skip-link {
+    @apply fixed top-2 left-2 z-50 -translate-y-20 rounded-full bg-ember px-5 py-3 font-semibold text-ground focus:translate-y-0;
   }
 
   .timeline-row {
@@ -101,8 +190,62 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .live {
     transition: all 1s linear;
+  }
+
+  /* Real stars twinkle, planets do not. */
+  .light-star::before {
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  .light-star:nth-child(3n)::before {
+    animation-duration: 2.7s;
+    animation-delay: -1s;
+  }
+
+  .light-star:nth-child(3n + 1)::before {
+    animation-duration: 5.3s;
+    animation-delay: -2s;
+  }
+
+  /* Sections rise into place while they are scrolled in. Elsewhere they are simply there. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 9rem;
+    }
+  }
+
+  .menu,
+  .list-panel {
+    animation: rise-little 160ms ease-out;
+  }
+
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 260ms ease-out,
+      content-visibility 260ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
   }
 
   .reveal-left {
@@ -128,6 +271,57 @@
 @keyframes reveal-right {
   from {
     clip-path: inset(-10% 100% -10% 0);
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes rise-little {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 1ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-mist: #dfe0f2;
+    --color-surface: #0b0d1f;
+  }
+}
+
+/* Windows high contrast removes backgrounds, so what is chosen needs an outline. */
+@media (forced-colors: active) {
+  [aria-pressed='true'],
+  [aria-selected='true'],
+  [aria-current='page'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }
 

@@ -1,85 +1,125 @@
-<div class="dusk relative isolate flex min-h-dvh flex-col overflow-hidden">
+<div class="dusk relative isolate overflow-hidden">
   <div class="afterglow absolute inset-0 -z-10 opacity-60"></div>
 
-  <header class="px-5 pt-4 sm:px-8 sm:pt-6">
-    <a routerLink="/" class="text-lg font-semibold tracking-tight">Vesper</a>
-  </header>
+  <main
+    id="content"
+    tabindex="-1"
+    class="mx-auto grid min-h-[calc(100dvh-var(--header)-var(--tabs))] max-w-7xl content-center gap-x-14 gap-y-10 px-5 py-10 sm:px-8 lg:grid-cols-[2fr_3fr]"
+  >
+    <div>
+      <h1 class="text-4xl leading-none font-bold tracking-tight text-balance sm:text-6xl">
+        {{ text().heading }}
+      </h1>
+      <p class="mt-5 text-lg text-pretty text-paper/90">{{ text().intro }}</p>
 
-  <main class="w-full max-w-xl px-5 pt-12 pb-16 sm:px-8 lg:pt-16">
-    <h1 class="text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-6xl">
-      {{ text().heading }}
-    </h1>
-    <p class="mt-5 text-lg text-pretty text-paper/85">
-      {{ text().intro }}
-    </p>
+      <label for="town" class="mt-8 block font-medium">{{ text().label }}</label>
+      <div class="relative mt-2">
+        <app-icon class="pointer-events-none absolute top-4.5 left-4 text-mist" name="search" />
+        <input
+          #town
+          id="town"
+          type="search"
+          autocomplete="off"
+          class="h-14 w-full rounded-2xl bg-ground/80 pr-4 pl-12 text-lg ring-1 ring-mist/50 transition hover:ring-mist"
+          [value]="query()"
+          (input)="query.set(town.value)"
+        />
+      </div>
 
-    <label for="town" class="mt-10 block font-medium">{{ text().label }}</label>
-    <input
-      #town
-      id="town"
-      type="search"
-      autocomplete="off"
-      class="mt-2 h-14 w-full rounded-2xl bg-ground/70 px-4 text-lg ring-1 ring-mist/50"
-      [value]="query()"
-      (input)="query.set(town.value)"
-    />
-
-    <p role="status" class="mt-3 min-h-6 text-paper/85">{{ message() }}</p>
-    @if (results.hasValue() && results.value().length) {
-      <ul class="mt-1 -mx-4">
-        @for (place of results.value(); track place.id) {
-          <li>
-            <a
-              routerLink="/"
-              [queryParams]="toParams(place)"
-              class="block rounded-2xl px-4 py-3 transition-colors hover:bg-ground/50"
-            >
-              <span class="block text-lg font-medium">{{ place.name }}</span>
-              <span class="block text-sm text-paper/85">{{ place.area }}</span>
-            </a>
-          </li>
-        }
-      </ul>
-    } @else {
-      <button
-        type="button"
-        class="mt-1 min-h-12 rounded-full bg-ember px-6 font-semibold text-ground transition-colors hover:bg-paper disabled:opacity-60"
-        [disabled]="locating()"
-        (click)="useLocation()"
-      >
-        {{ locating() ? text().locating : text().locate }}
-      </button>
-      <p role="alert" class="mt-3">{{ locationFailed() ? text().locationFailed : '' }}</p>
-
-      @if (recent().length) {
-        <h2 class="mt-8 font-medium">{{ text().recent }}</h2>
-        <ul class="mt-1 -mx-4">
-          @for (place of recent(); track place) {
-            <li class="flex items-center">
+      <p role="status" class="mt-3 min-h-6 text-paper/90">{{ message() }}</p>
+      @if (results.hasValue() && results.value().length) {
+        <ul class="mt-1 rounded-2xl bg-ground/80 p-1.5 ring-1 ring-paper/10">
+          @for (place of results.value(); track place.id) {
+            <li>
               <a
                 routerLink="/"
                 [queryParams]="toParams(place)"
-                class="grow rounded-2xl px-4 py-3 text-lg font-medium transition-colors first-letter:uppercase hover:bg-ground/50"
-                >{{ nameOf(place) }}</a
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-raised"
               >
-              <button
-                type="button"
-                class="grid size-11 place-items-center rounded-full transition-colors hover:bg-ground/50"
-                [attr.aria-label]="text().remove(nameOf(place))"
-                (click)="forget(place)"
-              >
-                <svg aria-hidden="true" viewBox="0 0 12 12" class="size-3 stroke-paper/85">
-                  <path d="M2 2 10 10M10 2 2 10" stroke-width="1.75" stroke-linecap="round" />
-                </svg>
-              </button>
+                <app-icon class="text-ember" name="pin" />
+                <span>
+                  <span class="block font-medium">{{ place.name }}</span>
+                  <span class="block text-sm text-mist">{{ place.area }}</span>
+                </span>
+              </a>
             </li>
           }
         </ul>
-      }
-    }
-  </main>
+      } @else {
+        <button
+          type="button"
+          class="button-main mt-1"
+          [disabled]="locating()"
+          (click)="useLocation()"
+        >
+          <app-icon name="locate" />{{ locating() ? text().locating : text().locate }}
+        </button>
+        <p role="alert" class="mt-3 empty:hidden">
+          {{ locationFailed() ? text().locationFailed : '' }}
+        </p>
 
-  <footer class="mt-auto px-5 pb-6 text-sm text-paper/85 sm:px-8">
-    <app-language-switch />
-  </footer>
+        @if (recent().length) {
+          <h2 class="mt-7 font-medium">{{ text().recent }}</h2>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            @for (place of recent(); track place) {
+              <li class="flex items-center rounded-full bg-ground/70 ring-1 ring-mist/30">
+                <a
+                  routerLink="/"
+                  [queryParams]="toParams(place)"
+                  class="flex min-h-11 items-center gap-2 rounded-full pr-1 pl-4 font-medium transition-colors hover:text-ember"
+                  ><app-icon class="size-4 text-ember" name="clock" />{{ nameOf(place) }}</a
+                >
+                <button
+                  type="button"
+                  class="grid size-11 place-items-center rounded-full text-mist transition-colors hover:text-paper"
+                  [attr.aria-label]="text().remove(nameOf(place))"
+                  (click)="forget(place)"
+                >
+                  <app-icon class="size-4" name="close" />
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </div>
+
+    <section aria-labelledby="cities" class="self-center">
+      <h2 id="cities" class="font-medium">{{ text().cities }}</h2>
+      <div
+        class="relative mt-3 aspect-2/1 overflow-hidden rounded-3xl bg-night shadow-2xl ring-1 shadow-black/40 ring-paper/15"
+      >
+        <img
+          src="world.svg"
+          alt=""
+          width="720"
+          height="360"
+          class="absolute inset-0 size-full opacity-90"
+        />
+        <svg aria-hidden="true" viewBox="0 0 360 180" class="absolute inset-0 size-full">
+          <path [attr.d]="night()" class="fill-ground/65" />
+        </svg>
+        <ul>
+          @for (city of cities(); track city.id) {
+            <li class="absolute size-0" [style.left.%]="city.x" [style.top.%]="city.y">
+              <a
+                routerLink="/"
+                [queryParams]="toParams(city.place)"
+                class="group absolute grid size-9 -translate-1/2 place-items-center rounded-full"
+              >
+                <span
+                  class="size-2.5 rounded-full bg-ember ring-4 ring-ember/30 transition group-hover:scale-150"
+                ></span>
+                <span class="absolute top-7 text-xs font-medium whitespace-nowrap max-sm:sr-only">{{
+                  city.place.name
+                }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+      <p class="mt-3 text-sm text-pretty text-paper/90">{{ text().citiesHint }}</p>
+    </section>
+  </main>
 </div>
+<app-footer />

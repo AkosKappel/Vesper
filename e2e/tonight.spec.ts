@@ -22,7 +22,7 @@ test.describe('online', () => {
 
     // The town is remembered.
     await page.goto('/');
-    await expect(page.getByText('in Bratislava')).toBeVisible();
+    await expect(page.getByRole('link', { name: /Bratislava.*change place/ })).toBeVisible();
   });
 
   test('another pass is chosen with the keyboard', async ({ page }) => {
@@ -38,13 +38,17 @@ test.describe('online', () => {
 
   test('a pass goes into the calendar', async ({ page }) => {
     await page.goto(BRATISLAVA);
-    const download = page.waitForEvent('download');
-    await page
-      .getByRole('button', { name: /calendar/i })
-      .first()
-      .click();
+    await page.getByRole('button', { name: 'Add to calendar' }).first().click();
+    await expect(page.getByRole('link', { name: 'Google' })).toHaveAttribute(
+      'href',
+      /^https:\/\/calendar\.google\.com\/.*dates=20261228T04/,
+    );
+    await expectAccessible(page);
 
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Apple and others' }).click();
     expect((await download).suggestedFilename()).toMatch(/\.ics$/);
+    await expect(page.getByRole('link', { name: 'Google' })).toBeHidden();
   });
 
   test('a pass is shared and opens again from its link', async ({ page, context }) => {
@@ -70,7 +74,8 @@ test.describe('online', () => {
     const map = page.getByRole('application');
     await expect(map).toHaveAccessibleName(/looking south/);
     await page.getByLabel('Time').fill('480');
-    await page.getByLabel('Find').selectOption({ label: 'Sirius' });
+    await page.getByRole('combobox', { name: 'Find' }).fill('sirus');
+    await page.keyboard.press('Enter');
 
     await expect(page.locator('main')).toContainText('Star in the constellation Canis Major.');
     await expect(page.locator('main')).toContainText('At 00:03 halfway up in the south.');
@@ -93,9 +98,34 @@ test.describe('online', () => {
     await page.getByRole('link', { name: /On the sky map.*Pleiades/ }).click();
 
     await expect(page.getByRole('heading', { name: 'Pleiades' })).toBeVisible();
-    await expect(page.getByLabel('Find')).toHaveValue('pleiades');
-    await page.getByRole('link', { name: 'Back to tonight' }).click();
+    await expect(page.getByRole('combobox', { name: 'Find' })).toHaveValue('Pleiades');
+    await page.getByRole('link', { name: 'Tonight' }).filter({ visible: true }).click();
     await expect(page.locator('app-sky-view')).toBeVisible();
+  });
+
+  test('the Moon is shown for tonight and for another day', async ({ page }) => {
+    await page.goto(BRATISLAVA.replace('/?', '/moon?'));
+    await expect(page.getByRole('heading', { name: 'Waning gibbous' })).toBeVisible();
+    await expectAccessible(page);
+
+    await page.getByRole('button', { name: /^Thursday 7 January/ }).click();
+    await expect(page.getByRole('heading', { name: 'New moon' })).toBeVisible();
+  });
+
+  test('the pages are reached with the keyboard', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toBeFocused();
+
+    await page
+      .getByRole('link', { name: 'About' })
+      .filter({ visible: true })
+      .first()
+      .press('Enter');
+    await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
+    await expect(page.locator('main')).toBeFocused();
+    await expectAccessible(page);
   });
 
   test('a seen pass is remembered', async ({ page }) => {
@@ -150,10 +180,12 @@ test.describe('online', () => {
 
   test('nothing is wider than a small phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto(BRATISLAVA);
-    await expect(page.locator('app-coming-nights li').first()).toBeVisible();
-
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    for (const path of ['/?', '/sky?', '/moon?', '/about?', '/place?']) {
+      await page.goto(BRATISLAVA.replace('/?', path));
+      await expect(page.locator('main')).toBeVisible();
+      await page.waitForLoadState('networkidle');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
+    }
   });
 
   test.describe('under clouds', () => {
@@ -182,6 +214,7 @@ test('the night is still there without a connection', async ({ page, context }) 
   await expect(page.getByText('You are offline')).toBeVisible();
 
   await page.getByRole('link', { name: 'Open the sky map' }).click();
-  await page.getByLabel('Find').selectOption({ label: 'Capella' });
+  await page.getByRole('combobox', { name: 'Find' }).fill('capella');
+  await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Capella' })).toBeVisible();
 });

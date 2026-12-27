@@ -6,8 +6,8 @@ import { Component, computed, input } from '@angular/core';
   host: { 'aria-hidden': 'true' },
   template: `
     <svg viewBox="-10.5 -10.5 21 21" class="size-full">
-      <circle r="10" class="fill-dusk stroke-mist/40" stroke-width="0.6" />
-      <path [attr.d]="path()" class="fill-paper" />
+      <circle r="10" class="fill-raised stroke-mist/40" stroke-width="0.6" />
+      <path [attr.d]="path()" class="fill-moon" />
     </svg>
   `,
 })

@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { Place } from '../place/place';
 import { Calculator } from '../sky/calculator';
@@ -6,10 +7,11 @@ import { eventText, fullDay } from '../sky/words';
 
 /** Eclipses, meteor showers and close pairs of the coming weeks. */
 @Component({
+  imports: [Icon],
   selector: 'app-sky-events',
   template: `
     <section aria-labelledby="events">
-      <h2 id="events" class="text-2xl font-semibold tracking-tight">{{ text().title }}</h2>
+      <h2 id="events" class="title"><app-icon name="star" />{{ text().title }}</h2>
       <p class="mt-1 text-mist">{{ text().note }}</p>
       <ul class="mt-4 divide-y divide-mist/15">
         @for (event of rows(); track $index) {

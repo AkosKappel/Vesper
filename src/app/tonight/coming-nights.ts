@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { CalendarButton } from '../calendar/calendar-button';
 import { Hourly, valueAt } from '../data/weather';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { Place } from '../place/place';
 import { Calculator } from '../sky/calculator';
@@ -13,11 +14,11 @@ const NIGHTS = 5;
 
 /** The best space station pass of each coming night. */
 @Component({
-  imports: [CalendarButton],
+  imports: [Icon, CalendarButton],
   selector: 'app-coming-nights',
   template: `
     <section aria-labelledby="nights">
-      <h2 id="nights" class="text-2xl font-semibold tracking-tight">{{ text().title }}</h2>
+      <h2 id="nights" class="title"><app-icon name="calendar" />{{ text().title }}</h2>
       <p class="mt-1 text-mist">{{ text().note }}</p>
       <ul class="mt-4 divide-y divide-mist/15">
         @for (item of rows(); track item.day) {
@@ -40,7 +41,7 @@ const NIGHTS = 5;
               <app-calendar-button
                 [pass]="pass"
                 [place]="place()"
-                [label]="messages().calendar + ', ' + item.day"
+                [label]="messages().calendar.button + ', ' + item.day"
               />
             }
           </li>

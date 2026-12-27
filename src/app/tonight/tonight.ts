@@ -20,8 +20,9 @@ import { clearestCover, valueAt, weatherResource } from '../data/weather';
 import { satelliteResource } from '../data/satellites';
 import { spaceWeatherResource } from '../data/space-weather';
 import { Language } from '../language/language';
-import { LanguageSwitch } from '../language/language-switch';
-import { fromParams, Place, toParams } from '../place/place';
+import { Footer } from '../layout/footer';
+import { Icon } from '../layout/icon';
+import { fromParams, Place } from '../place/place';
 import { auroraDuring } from '../sky/aurora';
 import { moonDuring, planetsDuring } from '../sky/bodies';
 import { nightAt, sameNight } from '../sky/night';
@@ -55,7 +56,8 @@ const OLD_DATA = 3 * 86_400_000;
     PassFinder,
     ComingNights,
     SkyEvents,
-    LanguageSwitch,
+    Footer,
+    Icon,
     NightTimeline,
     NightWeather,
     PassList,
@@ -79,11 +81,6 @@ export class Tonight {
   protected readonly place = linkedSignal<Place | null, Place>({
     source: () => fromParams(this.params()),
     computation: (place, previous) => place ?? previous!.value,
-  });
-
-  protected readonly placeLabel = computed(() => {
-    const { name } = this.place();
-    return name ? this.text().inPlace(name) : this.text().here;
   });
 
   protected readonly satellites = satelliteResource();
@@ -174,7 +171,6 @@ export class Tonight {
     ),
   );
 
-  protected readonly toParams = toParams;
   protected readonly passName = passName;
   protected readonly about = about;
   /** A shared link can name a pass. */

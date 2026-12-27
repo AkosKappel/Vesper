@@ -101,6 +101,22 @@ export const SK: Messages = {
     noPlanets: 'Dnes v noci nevidno žiadnu planétu.',
   },
 
+  layout: {
+    skip: 'Preskočiť na obsah',
+    navigation: 'Hlavná navigácia',
+    tonight: 'Dnes v noci',
+    sky: 'Mapa oblohy',
+    moon: 'Mesiac a Slnko',
+    about: 'O aplikácii',
+    choosePlace: 'Vyber miesto',
+    changePlace: 'zmeniť miesto',
+    tagline: 'Povie ti, kedy sa oplatí pozrieť hore a kam.',
+    pages: 'Stránky',
+    data: 'Zdroje dát',
+    author: 'Autor',
+    source: 'Zdrojový kód',
+  },
+
   binoculars: {
     title: 'S ďalekohľadom alebo fotoaparátom',
     darkest: 'Najtmavšie hodiny',
@@ -142,14 +158,107 @@ export const SK: Messages = {
     },
   },
 
+  moonPage: {
+    title: 'Mesiac a Slnko',
+    now: 'Dnes v noci',
+    lit: (percent) => `Osvetlených je ${percent}\u00a0% strany, ktorú vidíme.`,
+    phases: [
+      'Je blízko Slnka a nevidno ho. Najlepšie noci na slabé hviezdy.',
+      'Vidno ho večer po západe slnka.',
+      'Pri západe slnka je vysoko a zapadá okolo polnoci.',
+      'Svieti väčšinu večera a noci.',
+      'Vychádza pri západe slnka a svieti celú noc.',
+      'Vychádza večer a svieti až do rána.',
+      'Vychádza okolo polnoci a ráno je ešte na oblohe.',
+      'Vidno ho ráno pred východom slnka.',
+    ],
+    rises: 'Vychádza',
+    sets: 'Zapadá',
+    highest: 'Najvyššie',
+    down: 'ostáva pod obzorom',
+    distance: 'Vzdialenosť',
+    close: 'bližšie než zvyčajne',
+    far: 'ďalej než zvyčajne',
+    never: 'v tento deň nie',
+    month: 'Najbližších 30 dní',
+    monthHint: 'Vyber deň a uvidíš, ako bude Mesiac vyzerať.',
+    next: 'Najbližšie fázy',
+    sun: 'Slnko dnes',
+    length: (hours, minutes) => `Deň trvá ${hours} h ${minutes} min`,
+    change: (minutes) => {
+      if (!minutes) return 'Približne rovnako ako včera.';
+      const count = Math.abs(minutes);
+      const amount = count === 1 ? '1 minútu' : count <= 4 ? `${count} minúty` : `${count} minút`;
+      return `O ${amount} ${minutes > 0 ? 'dlhšie' : 'kratšie'} než včera.`;
+    },
+    polarNight: 'Slnko dnes nevyjde.',
+    polarDay: 'Slnko dnes nezapadne.',
+    sunrise: 'Východ slnka',
+    sunset: 'Západ slnka',
+    noon: 'Najvyššie',
+    golden: 'Zlatá hodinka, teplé svetlo na fotky',
+    blue: 'Modrá hodinka, pred východom a po západe',
+    none: 'dnes nie',
+    seasons: {
+      march: 'Marcová rovnodennosť, deň a noc sú rovnaké',
+      june: 'Júnový slnovrat, na severe najdlhší deň',
+      september: 'Septembrová rovnodennosť, deň a noc sú rovnaké',
+      december: 'Decembrový slnovrat, na severe najkratší deň',
+    },
+    sunAlt: 'Slnečný kotúč na dnešnej fotografii',
+    sunCaption:
+      'Slnko v posledných hodinách očami družice SDO agentúry NASA. Tmavé bodky sú slnečné škvrny, mnohé väčšie než Zem. Do samotného Slnka sa nikdy nepozeraj.',
+  },
+
+  aboutPage: {
+    heading: 'Takmer každý jasný večer sa oplatí pozrieť hore.',
+    intro:
+      'Vesper odpovedá na jednu otázku: oplatí sa dnes v noci vyjsť von, kedy a kam sa pozrieť? Nepotrebuješ ďalekohľad ani znalosti astronómie.',
+    start: 'Pozrieť dnešnú noc',
+    how: 'Ako to funguje',
+    steps: [
+      {
+        title: 'Vyberieš si miesto',
+        text: 'Z každého mesta vyzerá obloha inak. Vesper funguje kdekoľvek na Zemi.',
+      },
+      {
+        title: 'Oblohu vypočíta tvoj prehliadač',
+        text: 'Sleduje asi 150 družíc, Mesiac a planéty a zistí, na ktoré svieti Slnko, kým je u teba tma.',
+      },
+      {
+        title: 'Posledné slovo má predpoveď',
+        text: 'Jasný prelet za mrakmi nie je dôvod ísť von a Vesper to povie.',
+      },
+    ],
+    data: 'Odkiaľ sú dáta',
+    sources: [
+      'Dráhy družíc, niekoľkokrát denne.',
+      'Predpoveď počasia a vyhľadávanie miest.',
+      'Asteroidy, snímky Mesiaca a planét a dnešné Slnko.',
+      'Predpoveď polárnej žiary.',
+      'Hviezdy a čiary súhvezdí.',
+      'Mapa sveta.',
+    ],
+    privacy: 'Tvoje miesto ostáva u teba',
+    privacyText:
+      'Žiadny účet, žiadne cookies, žiadne sledovanie. Miesta a pozorovania sú uložené v tvojom prehliadači. Službe s počasím sa posielajú iba zaokrúhlené súradnice.',
+    limits: 'Aké je to presné',
+    limitsText:
+      'Časy dnešnej noci sú presné na sekundy, overené podľa výpočtov NASA. Ďalej dopredu sa môžu posunúť o minúty, lebo vesmírne stanice menia dráhu. Oblačnosť je predpoveď a tá sa môže mýliť.',
+    author: 'Kto to vytvoril',
+    authorText: 'Ákos Kappel, softvérový inžinier zo Slovenska. Zdrojový kód je verejný.',
+    code: 'Zdrojový kód',
+  },
+
   skyMap: {
     title: 'Mapa oblohy',
     open: 'Otvoriť mapu oblohy',
-    back: 'Späť na dnešnú noc',
+    teaser: 'Všetky hviezdy, planéty a súhvezdia nad tebou, v ktorúkoľvek hodinu noci.',
     label: (where, height) =>
       `Mapa oblohy, pohľad ${where}, ${height}. Šípky ju otáčajú, plus a mínus približujú.`,
     find: 'Nájsť',
-    choose: 'Vyber si, čo je nad obzorom',
+    choose: 'Hľadať hviezdy a planéty',
+    nothing: 'Nič s týmto názvom teraz nie je nad obzorom.',
     solarSystem: 'Mesiac a planéty',
     constellations: 'Súhvezdia',
     stars: 'Jasné hviezdy',
@@ -249,10 +358,7 @@ export const SK: Messages = {
 
   tonight: {
     title: 'Dnes v noci | Vesper',
-    // The name would need another case after a preposition, so it stands alone.
-    inPlace: (name) => name,
-    here: 'tvoja poloha',
-    changePlace: 'zmeniť miesto',
+    here: 'Tvoja poloha',
     loading: 'Pozerám na oblohu…',
     failed: 'Obloha neodpovedá.',
     failedDetail: 'Údaje o družiciach sa nepodarilo načítať.',
@@ -266,15 +372,13 @@ export const SK: Messages = {
     updated: (time) => `Dráhy družíc z ${time}.`,
     offline: 'Si bez pripojenia. Toto je posledná uložená predpoveď.',
     old: 'Sú staré niekoľko dní, preto sa časy môžu líšiť o minúty.',
-    sources: {
-      satellites: 'Družice:',
-      weather: 'Oblačnosť a miesta:',
-      asteroids: 'Asteroidy:',
-      aurora: 'Polárna žiara:',
-    },
   },
 
-  calendar: 'Do kalendára',
+  calendar: {
+    button: 'Do kalendára',
+    where: 'Do ktorého kalendára?',
+    file: 'Apple a iné (súbor)',
+  },
   share: { button: 'Zdieľať', copied: 'Odkaz skopírovaný' },
 
   sightings: {
@@ -370,6 +474,19 @@ export const SK: Messages = {
     notFound: 'Také miesto sme nenašli. Skontroluj názov alebo skús väčšie mesto.',
     searchFailed: 'Vyhľadávanie neodpovedá. Skús to o chvíľu.',
     recent: 'Nedávne miesta',
+    cities: 'Alebo začni niektorým mestom',
+    citiesHint: 'Tmavá časť mapy ukazuje, kde je práve noc.',
+    cityNames: {
+      reykjavik: 'Reykjavík',
+      bratislava: 'Bratislava',
+      newYork: 'New York',
+      santiago: 'Santiago',
+      nairobi: 'Nairobi',
+      capeTown: 'Kapské Mesto',
+      delhi: 'Naí Dillí',
+      tokyo: 'Tokio',
+      sydney: 'Sydney',
+    },
     remove: (name) => `Odstrániť ${name}`,
     locate: 'Použiť moju polohu',
     locating: 'Hľadám ťa…',

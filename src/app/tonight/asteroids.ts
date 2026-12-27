@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { asteroidResource } from '../data/asteroid';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { calendarDay, clock } from '../sky/words';
 
@@ -7,11 +8,12 @@ const MOON_DISTANCE = 384_400;
 
 /** Asteroids that pass the Earth this week. Nothing is shown when NASA does not answer. */
 @Component({
+  imports: [Icon],
   selector: 'app-asteroids',
   template: `
     @if (rows().length) {
       <section aria-labelledby="asteroids">
-        <h2 id="asteroids" class="text-2xl font-semibold tracking-tight">{{ text().title }}</h2>
+        <h2 id="asteroids" class="title"><app-icon name="asteroid" />{{ text().title }}</h2>
         <p class="mt-1 text-mist">{{ text().note }}</p>
         <ul class="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 xl:grid-cols-5">
           @for (asteroid of rows(); track asteroid.name) {

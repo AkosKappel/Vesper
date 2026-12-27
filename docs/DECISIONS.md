@@ -79,3 +79,15 @@ Addresses carry no language: a shared link opens in the reader's own.
 ## DEC-18: The sky map is drawn on a canvas
 
 2026-12-27. The chart on the main page is SVG. The map moves about a thousand stars and all constellation lines with the finger, which would be thousands of changed elements for each frame. A canvas draws them in one go. It has no elements to read out, so the list of everything that is up and the text below it are its accessible version.
+
+## DEC-19: A richer dusk
+
+2026-12-27, after the owner's feedback. The first version was flat: burnt orange on almost black, text without borders. The sky now goes from blue over violet and rose to orange, as it does after a real sunset, and the sections are panels. The direction of [DEC-11](#dec-11-dusk) stays.
+
+## DEC-20: The Moon without a 3D library
+
+2026-12-27. The Moon is a map of its surface by NASA, put on a ball point by point on a canvas in about forty lines. It turns and is lit as in the sky of the place. A 3D library such as three.js would be larger than the rest of the app for the same picture. Look again when something has to be turned by hand, such as a globe.
+
+## DEC-21: Pictures by NASA, without its key
+
+2026-12-27. Planets and the Moon's surface are small files in the app, so they work offline. Only the picture of today's Sun comes from NASA directly. The "Astronomy Picture of the Day" was left out: it needs a key, many of its pictures belong to others, and it does not help to see anything tonight ([DEC-17](#dec-17-one-rule-for-what-belongs-in-vesper)).

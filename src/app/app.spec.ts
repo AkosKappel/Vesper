@@ -4,6 +4,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { Language } from './language/language';
 import { routes } from './app.routes';
 import { Clock } from './clock';
 import { Calculator } from './sky/calculator';
@@ -145,12 +146,12 @@ describe('app', () => {
   });
 
   it('changes the language everywhere and remembers it', async () => {
-    const { page, button, settle } = await open(BRATISLAVA);
+    const { page, settle } = await open(BRATISLAVA);
     answerSatellites();
     answerClouds(10);
     await settle();
 
-    button('Slovenčina')?.click();
+    TestBed.inject(Language).choose('sk');
     await settle();
 
     expect(page.querySelector('h1')?.textContent).toBe('Vyjdi von o 17:42.');

@@ -1,18 +1,19 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Hourly, valueAt } from '../data/weather';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { Moon, PlanetShowing } from '../sky/bodies';
 import { Aurora } from '../sky/aurora';
 import { Night, Span } from '../sky/night';
 import { Pass } from '../sky/pass';
 import { auroraText, clock, cloudyHours, moonText, showingText } from '../sky/words';
-import { MoonPhase } from './moon-phase';
+import { MoonPhase } from '../moon/moon-phase';
 
 const HOUR = 3_600_000;
 
 /** The night from sunset to sunrise on one axis. The bars only repeat what the texts say. */
 @Component({
-  imports: [MoonPhase],
+  imports: [Icon, MoonPhase],
   selector: 'app-night-timeline',
   templateUrl: './night-timeline.html',
 })
@@ -79,6 +80,7 @@ export class NightTimeline {
   protected readonly planetRows = computed(() =>
     this.planets().map((planet) => ({
       name: this.messages().bodies[planet.planet],
+      picture: `planets/${planet.planet.toLowerCase()}.webp`,
       text: showingText(planet, this.timeZone(), this.messages()),
       bar: this.bar(planet),
     })),

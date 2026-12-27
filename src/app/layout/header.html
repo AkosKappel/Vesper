@@ -1,0 +1,83 @@
+<header
+  class="fixed inset-x-0 top-0 z-30 h-(--header) border-b border-paper/10 bg-night/85 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-full max-w-7xl items-center gap-2 px-4 sm:px-8 md:gap-6">
+    <a
+      routerLink="/"
+      class="group flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight"
+    >
+      <img
+        src="favicon.svg"
+        alt=""
+        width="32"
+        height="32"
+        class="size-8 transition-transform duration-300 group-hover:rotate-6"
+      />
+      <span class="max-[22rem]:sr-only">Vesper</span>
+    </a>
+
+    <nav [attr.aria-label]="text().navigation" class="hidden md:block">
+      <ul class="flex">
+        @for (link of links(); track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="text-paper after:scale-x-100"
+              #active="routerLinkActive"
+              [routerLinkActiveOptions]="{
+                paths: 'exact',
+                queryParams: 'ignored',
+                fragment: 'ignored',
+                matrixParams: 'ignored',
+              }"
+              ariaCurrentWhenActive="page"
+              class="nav-link"
+              [class.text-mist]="!active.isActive"
+            >
+              <app-icon class="size-4" [name]="link.icon" />{{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <a routerLink="/place" class="button-quiet ml-auto min-w-0">
+      <app-icon class="size-4 text-ember" name="pin" />
+      <span class="truncate first-letter:uppercase">{{ placeName() }}</span>
+      <span class="sr-only">, {{ text().changePlace }}</span>
+    </a>
+    <app-language-switch />
+  </div>
+</header>
+
+<nav
+  [attr.aria-label]="text().navigation"
+  class="fixed inset-x-0 bottom-0 z-30 h-(--tabs) border-t border-paper/10 bg-ground/90 backdrop-blur-md md:hidden"
+>
+  <ul class="grid h-full grid-cols-4">
+    @for (link of links(); track link.path) {
+      <li>
+        <a
+          [routerLink]="link.path"
+          #active="routerLinkActive"
+          routerLinkActive="text-ember"
+          [routerLinkActiveOptions]="{
+            paths: 'exact',
+            queryParams: 'ignored',
+            fragment: 'ignored',
+            matrixParams: 'ignored',
+          }"
+          ariaCurrentWhenActive="page"
+          class="flex h-full flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors"
+          [class.text-mist]="!active.isActive"
+        >
+          <app-icon
+            class="transition-transform duration-300"
+            [class.-translate-y-0.5]="active.isActive"
+            [name]="link.icon"
+          />{{ link.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

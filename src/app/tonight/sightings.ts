@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
 import { Place } from '../place/place';
 import { Pass } from '../sky/pass';
@@ -7,11 +8,12 @@ import { SightingStore } from './sighting-store';
 
 /** Asks about the last bright pass and lists what was seen before. */
 @Component({
+  imports: [Icon],
   selector: 'app-sightings',
   template: `
     @if (question() || rows().length) {
       <section aria-labelledby="sightings">
-        <h2 id="sightings" class="text-2xl font-semibold tracking-tight">{{ text().title }}</h2>
+        <h2 id="sightings" class="title"><app-icon name="eye" />{{ text().title }}</h2>
         <p class="mt-1 text-mist">{{ text().note }}</p>
         @if (question(); as question) {
           <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
