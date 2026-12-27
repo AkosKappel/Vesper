@@ -1,4 +1,5 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
+import { Language } from '../language/language';
 import { PassForecast } from '../sky/pass';
 import { clock, passName, summary } from '../sky/words';
 
@@ -18,8 +19,8 @@ import { clock, passName, summary } from '../sky/words';
               clock(pass.start.time, timeZone())
             }}</span>
             <span class="min-w-0">
-              <span class="block font-medium">{{ passName(pass) }}</span>
-              <span class="block text-sm text-mist">{{ summary(pass) }}</span>
+              <span class="block font-medium">{{ passName(pass, messages()) }}</span>
+              <span class="block text-sm text-mist">{{ summary(pass, messages()) }}</span>
             </span>
           </button>
         </li>
@@ -28,6 +29,8 @@ import { clock, passName, summary } from '../sky/words';
   `,
 })
 export class PassList {
+  protected readonly messages = inject(Language).messages;
+
   readonly passes = input.required<PassForecast[]>();
   readonly selected = input.required<string | undefined>();
   readonly timeZone = input.required<string>();

@@ -1,3 +1,4 @@
+import { EN } from '../language/en';
 import { across, compass, trackPath } from './panorama';
 
 describe('panorama', () => {
@@ -27,6 +28,6 @@ describe('panorama', () => {
   });
 
   it('shows only the compass points in view', () => {
-    expect(compass(180).map(({ label }) => label)).toEqual(['E', 'SE', 'S', 'SW', 'W']);
+    expect(compass(180, EN.compass).map(({ label }) => label)).toEqual(['E', 'SE', 'S', 'SW', 'W']);
   });
 });

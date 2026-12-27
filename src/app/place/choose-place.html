@@ -6,15 +6,15 @@
     <app-night-vision-toggle />
   </header>
 
-  <main class="w-full max-w-xl px-5 pt-12 pb-24 sm:px-8 lg:pt-16">
+  <main class="w-full max-w-xl px-5 pt-12 pb-16 sm:px-8 lg:pt-16">
     <h1 class="text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-6xl">
-      Where will you look up?
+      {{ text().heading }}
     </h1>
     <p class="mt-5 text-lg text-pretty text-paper/85">
-      Vesper tells you when the space station and other satellites cross your sky.
+      {{ text().intro }}
     </p>
 
-    <label for="town" class="mt-10 block font-medium">Town or city</label>
+    <label for="town" class="mt-10 block font-medium">{{ text().label }}</label>
     <input
       #town
       id="town"
@@ -48,9 +48,13 @@
         [disabled]="locating()"
         (click)="useLocation()"
       >
-        {{ locating() ? 'Finding you…' : 'Use my location' }}
+        {{ locating() ? text().locating : text().locate }}
       </button>
-      <p role="alert" class="mt-3">{{ locationProblem() }}</p>
+      <p role="alert" class="mt-3">{{ locationFailed() ? text().locationFailed : '' }}</p>
     }
   </main>
+
+  <footer class="mt-auto px-5 pb-6 text-sm text-paper/85 sm:px-8">
+    <app-language-switch />
+  </footer>
 </div>

@@ -25,8 +25,7 @@ export const routes: Routes = [
     component: Tonight,
     canActivate: [placeGuard],
     runGuardsAndResolvers: 'always',
-    title: 'Tonight | Vesper',
   },
-  { path: 'place', component: ChoosePlace, title: 'Choose a place | Vesper' },
+  { path: 'place', component: ChoosePlace },
   { path: '**', redirectTo: '' },
 ];

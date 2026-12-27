@@ -3,7 +3,7 @@
     <span
       class="absolute top-1.5 text-xs text-paper/85"
       [class]="highest().y < 33 ? 'left-1/2 -translate-x-1/2' : 'left-5 sm:left-8'"
-      >halfway up</span
+      >{{ messages().chart.halfway }}</span
     >
   </div>
 
@@ -30,14 +30,16 @@
       [style.left.%]="start().x"
       [style.top.%]="start().y"
     >
-      <p class="absolute -top-2.5" [class]="startLabel()">
-        <strong>{{ start().time }}</strong> {{ fadesIn() ? 'lights up' : 'appears' }}
+      <p class="absolute -top-4 leading-4 sm:-top-2.5 sm:leading-5" [class]="startLabel()">
+        <strong class="block sm:inline">{{ start().time }}</strong>
+        {{ fadesIn() ? messages().chart.lightsUp : messages().chart.appears }}
       </p>
     </div>
     @if (showHighest()) {
       <div class="mark" [style.left.%]="highest().x" [style.top.%]="highest().y">
-        <p class="absolute bottom-3 left-0 -translate-x-1/2 text-center">
-          <strong>{{ highest().time }}</strong> highest
+        <p class="absolute bottom-3 left-0 -translate-x-1/2 text-center leading-4 sm:leading-5">
+          <strong class="block sm:inline">{{ highest().time }}</strong>
+          {{ messages().chart.highest }}
         </p>
       </div>
     }
@@ -47,8 +49,9 @@
       [style.left.%]="end().x"
       [style.top.%]="end().y"
     >
-      <p class="absolute -top-2.5" [class]="endLabel()">
-        <strong>{{ end().time }}</strong> {{ fadesOut() ? 'fades' : 'gone' }}
+      <p class="absolute -top-4 leading-4 sm:-top-2.5 sm:leading-5" [class]="endLabel()">
+        <strong class="block sm:inline">{{ end().time }}</strong>
+        {{ fadesOut() ? messages().chart.fades : messages().chart.gone }}
       </p>
     </div>
   }

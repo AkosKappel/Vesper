@@ -2,6 +2,7 @@ import {
   afterRenderEffect,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   linkedSignal,
@@ -10,10 +11,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Clock } from '../clock';
 import { cloudCoverAt, cloudResource } from '../data/clouds';
 import { satelliteResource } from '../data/satellites';
+import { Language } from '../language/language';
+import { LanguageSwitch } from '../language/language-switch';
 import { NightVisionToggle } from '../night-vision-toggle';
 import { fromParams, Place } from '../place/place';
 import { Night, nightAt, NoNight } from '../sky/night';
@@ -31,19 +35,26 @@ const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
   'dark' in a && 'dark' in b && Math.abs(a.start.getTime() - b.start.getTime()) < 60_000;
 
 @Component({
-  imports: [NightVisionToggle, PassList, RouterLink, SkyView],
+  imports: [LanguageSwitch, NightVisionToggle, PassList, RouterLink, SkyView],
   selector: 'app-tonight',
   templateUrl: './tonight.html',
 })
 export class Tonight {
   private readonly finder = inject(PassFinder);
   private readonly params = toSignal(inject(ActivatedRoute).queryParams, { requireSync: true });
+  protected readonly messages = inject(Language).messages;
+  protected readonly text = computed(() => this.messages().tonight);
   private readonly now = inject(Clock).now;
 
   /** The route's guard lets only valid places in. The last one stays while leaving the page. */
   protected readonly place = linkedSignal<Place | null, Place>({
     source: () => fromParams(this.params()),
     computation: (place, previous) => place ?? previous!.value,
+  });
+
+  protected readonly placeLabel = computed(() => {
+    const { name } = this.place();
+    return name ? this.text().inPlace(name) : this.text().here;
   });
 
   protected readonly satellites = satelliteResource();
@@ -80,7 +91,7 @@ export class Tonight {
     () => this.satellites.isLoading() || this.passes.isLoading() || this.clouds.isLoading(),
   );
   protected readonly verdict = computed(() =>
-    verdict(this.night(), this.ahead(), this.now(), this.place().timeZone),
+    verdict(this.night(), this.ahead(), this.now(), this.place().timeZone, this.messages()),
   );
 
   protected readonly passName = passName;
@@ -90,7 +101,7 @@ export class Tonight {
   );
   protected readonly instruction = computed(() => {
     const pass = this.selected();
-    return pass && instruction(pass, this.place().timeZone);
+    return pass && instruction(pass, this.place().timeZone, this.messages());
   });
 
   /** The afterglow is strongest at dusk and dawn and never quite gone. */
@@ -104,7 +115,7 @@ export class Tonight {
     const time = new Date(this.satellites.value().updated);
     const { timeZone } = this.place();
     return {
-      text: `${calendarDay(time, timeZone)}, ${clock(time, timeZone)}`,
+      text: `${calendarDay(time, timeZone, this.messages())}, ${clock(time, timeZone)}`,
       old: this.now().getTime() - time.getTime() > OLD_DATA,
     };
   });
@@ -112,6 +123,9 @@ export class Tonight {
   private readonly sky = viewChild('sky', { read: ElementRef<HTMLElement> });
 
   constructor() {
+    const title = inject(Title);
+    effect(() => title.setTitle(this.text().title));
+
     // On a phone the chart may have scrolled out of view when a pass in the list is chosen.
     afterRenderEffect(() => {
       if (this.chosen()) this.sky()?.nativeElement.scrollIntoView({ block: 'nearest' });

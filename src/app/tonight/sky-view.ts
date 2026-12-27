@@ -1,4 +1,5 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { Language } from '../language/language';
 import { across, compass, trackPath } from '../sky/panorama';
 import { entersShadow, leavesShadow, Pass, SkyPoint } from '../sky/pass';
 import { clock } from '../sky/words';
@@ -10,11 +11,13 @@ import { clock } from '../sky/words';
   host: { 'aria-hidden': 'true' },
 })
 export class SkyView {
+  protected readonly messages = inject(Language).messages;
+
   readonly pass = input.required<Pass>();
   readonly timeZone = input.required<string>();
 
   private readonly facing = computed(() => this.pass().highest.azimuth);
-  protected readonly compass = computed(() => compass(this.facing()));
+  protected readonly compass = computed(() => compass(this.facing(), this.messages().compass));
   protected readonly path = computed(() => trackPath(this.pass().track, this.facing()));
   protected readonly start = computed(() => this.mark(this.pass().start));
   protected readonly highest = computed(() => this.mark(this.pass().highest));

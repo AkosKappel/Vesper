@@ -29,7 +29,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 | State | Place |
 | --- | --- |
 | Place with its time zone | URL |
-| Last place, night vision | `localStorage` |
+| Last place, night vision, language | `localStorage` |
 | Satellite data, clouds, asteroids | `httpResource` in a service |
 | Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
 | Satellite orbits on the server | KV, one entry |
@@ -44,6 +44,7 @@ Folders appear when they are needed.
 src/app/
   tonight/   main page
   sky/       calculations: night, passes, visibility, verdict. No Angular, no network
+  language/  English and Slovak texts, and the switch between them
   place/     choosing, checking and remembering a place
   data/      services that fetch and check outside data
 worker/      the Cloudflare Worker: API and scheduled job

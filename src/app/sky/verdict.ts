@@ -1,14 +1,21 @@
+import { Messages } from '../language/en';
 import { Night, NoNight } from './night';
 import { PassForecast } from './pass';
-import { calendarDay, clock, direction, height, isStation, passName } from './words';
+import {
+  calendarDay,
+  CHINESE_STATION,
+  clock,
+  cloudLevel,
+  direction,
+  height,
+  isStation,
+  STATION,
+} from './words';
 
 export interface Verdict {
   headline: string;
   detail: string;
 }
-
-/** From here on the sky counts as covered. */
-const COVERED = 70;
 
 /** The higher and clearer the better. An unknown forecast counts as some clouds. */
 const score = ({ highest, cloudCover }: PassForecast) =>
@@ -29,51 +36,41 @@ export function verdict(
   passes: PassForecast[],
   now: Date,
   timeZone: string,
+  messages: Messages,
 ): Verdict {
+  const say = messages.verdict;
   if (!('dark' in night)) {
     return {
-      headline: 'The Sun stays up.',
+      headline: say.noNight,
       detail: night.next
-        ? `There is no night here until ${calendarDay(night.next, timeZone)}.`
-        : 'There is no night here for a long time.',
+        ? say.nextNight(calendarDay(night.next, timeZone, messages))
+        : say.nextNightUnknown,
     };
   }
-  if (!night.dark) {
-    return {
-      headline: 'Too bright tonight.',
-      detail: 'The Sun stays so close to the horizon that satellites cannot be seen.',
-    };
-  }
+  if (!night.dark) return { headline: say.tooBright, detail: say.tooBrightDetail };
 
   const best = bestPass(passes);
   if (!best) {
     return {
-      headline: 'Nothing more tonight.',
-      detail: `The Sun rises at ${clock(night.end, timeZone)}. Come back in the evening.`,
+      headline: say.nothingMore,
+      detail: say.nothingMoreDetail(clock(night.end, timeZone)),
     };
   }
 
-  const what = isStation(best) ? `The ${lowerFirst(passName(best))}` : 'A fainter satellite';
+  const what =
+    best.satellite === STATION
+      ? say.station
+      : best.satellite === CHINESE_STATION
+        ? say.chineseStation
+        : say.fainter;
   const start = clock(best.start.time, timeZone);
-  const where = `${height(best.highest.altitude)} in the ${direction(best.highest.azimuth)}`;
-  if (best.cloudCover !== null && best.cloudCover >= COVERED) {
-    return {
-      headline: 'Stay in tonight.',
-      detail: `${what} passes at ${start}, but clouds will probably hide it.`,
-    };
-  }
+  const sky = cloudLevel(best.cloudCover);
+  if (sky === 'covered') return { headline: say.stayIn, detail: say.hidden(what, start) };
 
-  const sky =
-    best.cloudCover === null
-      ? 'There is no cloud forecast at the moment.'
-      : best.cloudCover < 25
-        ? 'The sky should be clear.'
-        : 'Some clouds may get in the way.';
+  const where = messages.inThe(direction(best.highest.azimuth));
+  const passing = say.passes(what, height(best.highest.altitude, messages), where);
   return {
-    headline: best.start.time <= now ? 'Look up now.' : `Step outside at ${start}.`,
-    detail: `${what} passes ${where}. ${sky}`,
+    headline: best.start.time <= now ? say.now : say.goAt(start),
+    detail: `${passing} ${say.sky[sky]}`,
   };
 }
-
-/** "Chinese" keeps its capital letter. */
-const lowerFirst = (name: string) => (name.startsWith('Space') ? name.toLowerCase() : name);

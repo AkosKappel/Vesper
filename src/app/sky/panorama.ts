@@ -23,11 +23,9 @@ export function trackPath(track: SkyPoint[], facing: number): string {
     .join('');
 }
 
-const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-
 /** The compass points that are in view, with their position in percent. */
-export function compass(facing: number): { label: string; x: number }[] {
-  return COMPASS.map((label, index) => ({ label, x: across(index * 45, facing) })).filter(
-    ({ x }) => x > 3 && x < 97,
-  );
+export function compass(facing: number, labels: string[]): { label: string; x: number }[] {
+  return labels
+    .map((label, index) => ({ label, x: across(index * 45, facing) }))
+    .filter(({ x }) => x > 3 && x < 97);
 }

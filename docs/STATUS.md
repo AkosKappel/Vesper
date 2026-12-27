@@ -6,7 +6,7 @@
 
 ## Next step
 
-V-07, the languages. Meanwhile, watch whether CelesTrak answers the scheduled job ([RISK-1](ARCHITECTURE.md#risks), F-02).
+The owner picks from the [ideas](BACKLOG.md#ideas), or phase 3 begins with S-01, the Moon. Meanwhile, watch whether CelesTrak answers the scheduled job ([RISK-1](ARCHITECTURE.md#risks), F-02).
 
 ## Waiting for the owner
 
@@ -21,3 +21,4 @@ V-07, the languages. Meanwhile, watch whether CelesTrak answers the scheduled jo
 - 2026-12-27: design direction Dusk, night vision.
 - 2026-12-27: real data on the main page, calculations checked against JPL Horizons.
 - 2026-12-27: CI, security headers, first deployment.
+- 2026-12-27: Slovak, ideas for further features.

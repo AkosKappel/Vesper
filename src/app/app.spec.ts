@@ -121,6 +121,21 @@ describe('app', () => {
     expect(page.querySelector('h1')?.textContent).toBe('Step outside at 17:42.');
   });
 
+  it('changes the language everywhere and remembers it', async () => {
+    const { page, button, settle } = await open(BRATISLAVA);
+    answerSatellites();
+    answerClouds(10);
+    await settle();
+
+    button('Slovenčina')?.click();
+    await settle();
+
+    expect(page.querySelector('h1')?.textContent).toBe('Vyjdi von o 17:42.');
+    expect(document.documentElement.lang).toBe('sk');
+    expect(document.title).toBe('Dnes v noci | Vesper');
+    expect(localStorage.getItem('language')).toBe('sk');
+  });
+
   it('remembers night vision', async () => {
     const { button, settle } = await open('/place');
 

@@ -1,38 +1,49 @@
-import { Component, computed, debounced, inject, signal } from '@angular/core';
+import { Component, computed, debounced, effect, inject, signal } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { placeSearchResource } from '../data/places';
+import { Language } from '../language/language';
+import { LanguageSwitch } from '../language/language-switch';
 import { NightVisionToggle } from '../night-vision-toggle';
 import { toParams } from './place';
 
 @Component({
-  imports: [NightVisionToggle, RouterLink],
+  imports: [LanguageSwitch, NightVisionToggle, RouterLink],
   selector: 'app-choose-place',
   templateUrl: './choose-place.html',
 })
 export class ChoosePlace {
   private readonly router = inject(Router);
 
+  private readonly language = inject(Language);
+  protected readonly text = computed(() => this.language.messages().place);
+
   protected readonly query = signal('');
   private readonly settled = debounced(() => this.query().trim(), 250);
-  protected readonly results = placeSearchResource(() =>
-    this.settled.hasValue() ? this.settled.value() : '',
+  protected readonly results = placeSearchResource(
+    () => (this.settled.hasValue() ? this.settled.value() : ''),
+    this.language.code,
   );
   protected readonly toParams = toParams;
 
   protected readonly message = computed(() => {
-    if (this.results.error()) return 'The search does not answer. Try again in a moment.';
+    if (this.results.error()) return this.text().searchFailed;
     if (!this.results.hasValue()) return '';
     const count = this.results.value().length;
-    if (count === 0) return 'No place with this name. Check the spelling or try a larger town.';
-    return count === 1 ? '1 place found' : `${count} places found`;
+    return count ? this.text().found(count) : this.text().notFound;
   });
 
   protected readonly locating = signal(false);
-  protected readonly locationProblem = signal('');
+  protected readonly locationFailed = signal(false);
+
+  constructor() {
+    const title = inject(Title);
+    effect(() => title.setTitle(this.text().title));
+  }
 
   protected useLocation(): void {
     this.locating.set(true);
-    this.locationProblem.set('');
+    this.locationFailed.set(false);
     navigator.geolocation.getCurrentPosition(
       ({ coords: { latitude, longitude } }) => {
         const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
@@ -42,7 +53,7 @@ export class ChoosePlace {
       },
       () => {
         this.locating.set(false);
-        this.locationProblem.set('Your location is not available. Search for a town instead.');
+        this.locationFailed.set(true);
       },
       { timeout: 10_000, maximumAge: 600_000 },
     );

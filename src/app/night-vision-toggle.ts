@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { Language } from './language/language';
 import { NightVision } from './night-vision';
 
 @Component({
@@ -14,10 +15,11 @@ import { NightVision } from './night-vision';
       <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
         <path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" />
       </svg>
-      Night vision
+      {{ messages().nightVision }}
     </button>
   `,
 })
 export class NightVisionToggle {
+  protected readonly messages = inject(Language).messages;
   protected readonly nightVision = inject(NightVision);
 }

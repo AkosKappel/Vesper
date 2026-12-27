@@ -7,14 +7,14 @@ export interface FoundPlace extends Place {
   area: string;
 }
 
-export function placeSearchResource(query: () => string) {
+export function placeSearchResource(query: () => string, language: () => string) {
   return httpResource<FoundPlace[]>(
     () =>
       query().length < 2
         ? undefined
         : {
             url: 'https://geocoding-api.open-meteo.com/v1/search',
-            params: { name: query(), count: 6, language: 'en' },
+            params: { name: query(), count: 6, language: language() },
           },
     { parse: parsePlaces },
   );

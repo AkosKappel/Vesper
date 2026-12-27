@@ -4,12 +4,10 @@
   <a
     routerLink="/place"
     class="flex min-h-11 min-w-0 items-center gap-1.5 text-lg tracking-tight"
-    [attr.aria-label]="'Change the place, now ' + (place().name ?? 'your location')"
+    [attr.aria-label]="text().changePlace(place().name)"
   >
     <span class="font-semibold">Vesper</span>
-    <span class="truncate text-mist">{{
-      place().name ? 'in ' + place().name : 'where you are'
-    }}</span>
+    <span class="truncate text-mist">{{ placeLabel() }}</span>
     <svg aria-hidden="true" viewBox="0 0 12 12" class="size-3 shrink-0 fill-none stroke-mist">
       <path d="M2 4.5 6 8.5 10 4.5" stroke-width="1.75" stroke-linecap="round" />
     </svg>
@@ -24,19 +22,19 @@
 
     <div class="min-h-80 px-5 pt-28 pb-14 sm:px-8 lg:pt-32" aria-live="polite">
       @if (failed()) {
-        <h1 class="headline">No answer from the sky.</h1>
+        <h1 class="headline">{{ text().failed }}</h1>
         <p class="mt-5 max-w-md text-lg text-pretty text-paper/85 lg:text-xl">
-          The satellite data could not be loaded.
+          {{ text().failedDetail }}
         </p>
         <button
           type="button"
           class="mt-6 min-h-12 rounded-full bg-ember px-6 font-semibold text-ground transition-colors hover:bg-paper"
           (click)="retry()"
         >
-          Try again
+          {{ text().retry }}
         </button>
       } @else if (loading()) {
-        <h1 class="headline">Looking up…</h1>
+        <h1 class="headline">{{ text().loading }}</h1>
       } @else {
         <h1 class="headline">{{ verdict().headline }}</h1>
         <p class="mt-5 max-w-md text-lg text-pretty text-paper/85 lg:text-xl">
@@ -55,12 +53,12 @@
 
   @if (!loading() && selected(); as pass) {
     <div aria-live="polite" class="px-5 pt-6 sm:px-8 lg:pt-8">
-      <h2 class="text-2xl font-semibold tracking-tight">{{ passName(pass) }}</h2>
+      <h2 class="text-2xl font-semibold tracking-tight">{{ passName(pass, messages()) }}</h2>
       <p class="mt-1 max-w-2xl text-pretty text-mist lg:text-lg">{{ instruction() }}</p>
     </div>
 
     <section aria-labelledby="stations" class="px-5 pt-10 sm:px-8">
-      <h2 id="stations" class="mb-3 text-lg font-semibold">Space stations tonight</h2>
+      <h2 id="stations" class="mb-3 text-lg font-semibold">{{ text().stations }}</h2>
       @if (stations().length) {
         <app-pass-list
           class="-mx-4 block sm:mx-0"
@@ -70,14 +68,14 @@
           (choose)="select($event)"
         />
       } @else {
-        <p class="text-mist">None can be seen from here tonight.</p>
+        <p class="text-mist">{{ text().noStations }}</p>
       }
     </section>
 
     @if (others().length) {
       <details class="group px-5 pt-8 sm:px-8">
         <summary class="flex min-h-11 cursor-pointer items-center gap-2 text-lg font-semibold">
-          Fainter satellites
+          {{ text().fainter }}
           <span class="font-normal text-mist">{{ others().length }}</span>
           <svg
             aria-hidden="true"
@@ -88,7 +86,7 @@
           </svg>
         </summary>
         <p class="mt-1 mb-3 max-w-2xl text-mist">
-          Most look like an ordinary star that moves. You need a dark place and a little patience.
+          {{ text().fainterDetail }}
         </p>
         <app-pass-list
           class="-mx-4 block sm:mx-0"
@@ -105,14 +103,17 @@
 <footer class="px-5 pt-14 pb-10 text-sm text-mist sm:px-8">
   @if (updated(); as data) {
     <p [class.text-ember]="data.old">
-      Orbits from {{ data.text }}.
+      {{ text().updated(data.text) }}
       @if (data.old) {
-        They are several days old, so times may be off by minutes.
+        {{ text().old }}
       }
     </p>
   }
   <p class="mt-1">
-    Satellites from <a class="underline" href="https://celestrak.org">CelesTrak</a>, clouds and
-    places from <a class="underline" href="https://open-meteo.com">Open-Meteo</a>.
+    {{ text().sources.satellites }}
+    <a class="underline" href="https://celestrak.org">CelesTrak</a>.
+    {{ text().sources.weather }}
+    <a class="underline" href="https://open-meteo.com">Open-Meteo</a>.
   </p>
+  <app-language-switch class="mt-4 block" />
 </footer>

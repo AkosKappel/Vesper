@@ -13,7 +13,7 @@ pnpm dev
 
 All commands: [README](../README.md#run-it). There are no settings or secrets.
 
-The local store starts empty. With `pnpm preview` running, open `http://localhost:8787/cdn-cgi/handler/scheduled` once to download the satellites. The data stays in `.wrangler/`; repeat at most every 2 hours ([why](API.md#celestrak)).
+The local store starts empty, also after the KV id in `wrangler.jsonc` changes. With `pnpm preview` running, open `http://localhost:8787/cdn-cgi/handler/scheduled` once to download the satellites. The data stays in `.wrangler/`; repeat at most every 2 hours ([why](API.md#celestrak)).
 
 - `wrangler.jsonc` configures the Worker. `pnpm exec wrangler deploy --dry-run` checks a deployment without contacting Cloudflare.
 - The satellites are in the KV namespace `vesper-data`. When they were last updated: `pnpm exec wrangler kv key get satellites --binding DATA --remote | head -c 60`. Failed runs are in the Worker's logs on Cloudflare.

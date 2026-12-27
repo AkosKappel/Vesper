@@ -51,3 +51,11 @@ The sky chart is a panorama of the horizon, not the round chart that was planned
 ## DEC-12: Space stations first
 
 2026-12-27. A winter night has about 140 visible passes, nearly all of them faint. The space stations are what people go outside for, so the headline prefers them and the others are folded away. Look again when brightness is known (V-05).
+
+## DEC-13: Own typed message files
+
+2026-12-27. Each language is one TypeScript file with the same shape, `src/app/language/en.ts` and `sk.ts`, and the build fails when a text is missing. Whole sentences are functions, because Slovak needs different cases ("na sever", "na severe").
+
+Angular's own localisation builds one app per language and reloads the page to change it. A runtime library, or Paraglide as in Movie Night, would add a dependency or build step for two short files. Look again when there are more languages or outside translators.
+
+Addresses carry no language: a shared link opens in the reader's own.

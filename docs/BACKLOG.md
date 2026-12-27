@@ -36,7 +36,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | V-04 | Verdict | 🔴 P1 | ✅ Done | 2026-12-27. A space station is preferred to fainter satellites, then height against clouds. |
 | V-05 | Brightness | 🟠 P2 | ⬜ To do | Estimate from distance and sunlit part. Needs a source of standard magnitudes with a clear licence ([RISK-2](ARCHITECTURE.md#risks)). |
 | V-06 | Night vision | 🟠 P2 | ✅ Done | 2026-12-27. All colours turn red, remembered in the browser. |
-| V-07 | Languages | 🔴 P1 | ⬜ To do | English and Slovak (DEC-10). Compare Angular's own localisation with a runtime library first. |
+| V-07 | Languages | 🔴 P1 | ✅ Done | 2026-12-27. English and Slovak in typed message files (DEC-13). Follows the browser, can be changed on every page and is remembered. |
 | V-08 | End-to-end tests and Lighthouse in CI | 🟠 P2 | ⬜ To do | Playwright with axe, saved answers instead of live data. |
 
 ## Phase 3: The rest of the sky
@@ -62,11 +62,30 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 
 ## Ideas
 
-Not decided.
+Not decided. The owner picks what moves into a phase. Sources marked "checked" answered on 2026-12-27 without a key and allow calls from the browser.
 
-| ID | Idea | Notes |
-| --- | --- | --- |
-| I-01 | Notification before a pass | Web push needs stored subscriptions and a schedule per place. Calendar export covers most of it. |
-| I-02 | Photos of tonight's planets | NASA's image library, no key needed. |
-| I-03 | Meteor showers | A yearly table and the Moon's light. |
-| I-04 | Point the phone at the sky | Device orientation; needs permission on iOS and drifts. |
+| ID | Idea | Value | Effort | Notes |
+| --- | --- | --- | --- | --- |
+| **Reasons to look up** | | | | |
+| I-05 | Special events | High | Small | Eclipses, close pairs of the Moon and planets, supermoons, solstices. `astronomy-engine` calculates them, no new source. The next one for Bratislava is a partial solar eclipse on 2027-08-02, with 47% of the Sun covered. Solar eclipses need a clear warning about eye protection |
+| I-03 | Meteor showers | High | Small | A yearly table of about ten showers, combined with the Moon's light and the height of the radiant |
+| I-06 | Northern lights | High | Medium | NOAA's forecast of the Kp index (checked), turned into "possible from your latitude". Rare in Slovakia, so it appears only when there is a chance |
+| I-07 | Fresh Starlink trains | High | Medium | The chain of lights people ask about. Needs another CelesTrak group and a rule for "launched recently"; mind the download rules |
+| I-08 | Rocket launches | Medium | Medium | Launch Library 2 (checked). Few requests per hour are allowed, so through the scheduled job |
+| **During the pass** | | | | |
+| I-09 | Live mode | High | Small | A countdown, then a dot that moves along the path in real time. All data is already in the page |
+| I-04 | Point the phone at the sky | High | Large | Device orientation; needs permission on iOS and drifts. A simple arrow "turn left" may be enough |
+| I-01 | Notification before a pass | High | Large | Web push needs stored subscriptions and a schedule per place. Calendar export (L-02) covers most of it |
+| I-10 | Where is the station now | Medium | Small | One line such as "over Brazil", or a small map |
+| **Planning** | | | | |
+| I-11 | Best night of the week | High | Medium | Clouds, Moon and passes in one ranking. Extends L-01 |
+| I-12 | Several saved places | Medium | Small | Home, cottage, parents. In the browser only |
+| I-13 | Better weather detail | Medium | Small | Low, middle and high clouds, temperature and visibility from Open-Meteo (checked). High thin clouds matter less than low ones |
+| I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
+| **Learning and sharing** | | | | |
+| I-15 | About the satellite | Medium | Medium | What it is, size, launch year, who is on board. A short own text for the best known ones |
+| I-02 | Photos of tonight's planets | Medium | Small | NASA's image library (checked) |
+| I-16 | Share a pass | Medium | Small | The phone's own share menu, with a link that opens that pass |
+| I-17 | My sightings | Medium | Medium | Mark a pass as seen, with a count and a list. In the browser only, no account |
+
+Recommended first: I-09, I-05 and I-03. They add the most for the least work and need no new source. S-01 (Moon) should come before I-03 and I-11, which build on it.
