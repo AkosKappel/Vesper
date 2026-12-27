@@ -41,3 +41,19 @@ export function parseClouds(answer: unknown): CloudForecast {
 export function cloudCoverAt(forecast: CloudForecast | undefined, time: Date): number | null {
   return forecast?.get(Math.round(time.getTime() / HOUR)) ?? null;
 }
+
+/** The lowest forecast between two moments, leaving out what is already over. */
+export function clearestCover(
+  forecast: CloudForecast | undefined,
+  start: Date,
+  end: Date,
+  now: Date,
+): number | null {
+  const covers = [];
+  const from = Math.max(start.getTime(), now.getTime());
+  for (let time = from; time <= end.getTime(); time += HOUR) {
+    const cover = cloudCoverAt(forecast, new Date(time));
+    if (cover !== null) covers.push(cover);
+  }
+  return covers.length ? Math.min(...covers) : null;
+}

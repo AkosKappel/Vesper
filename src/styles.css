@@ -60,6 +60,14 @@
     transition: opacity 600ms ease-out;
   }
 
+  .timeline-row {
+    @apply grid gap-2 lg:min-h-14 lg:grid-cols-[21rem_1fr] lg:items-center lg:gap-4;
+  }
+
+  .timeline-track {
+    @apply relative overflow-hidden rounded-full bg-dusk/50;
+  }
+
   .mark {
     @apply absolute size-0 text-sm whitespace-nowrap;
   }

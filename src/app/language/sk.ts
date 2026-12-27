@@ -45,6 +45,50 @@ export const SK: Messages = {
     satellite: (name) => `Družica ${name}`,
   },
 
+  bodies: {
+    Moon: 'Mesiac',
+    Mercury: 'Merkúr',
+    Venus: 'Venuša',
+    Mars: 'Mars',
+    Jupiter: 'Jupiter',
+    Saturn: 'Saturn',
+  },
+  moonPhases: [
+    'Nov',
+    'Dorastajúci kosáčik',
+    'Prvá štvrť',
+    'Dorastajúci Mesiac',
+    'Spln',
+    'Cúvajúci Mesiac',
+    'Posledná štvrť',
+    'Cúvajúci kosáčik',
+  ],
+  showing: (from, to, where, highest) => `Od ${from} do ${to}, najvyššie ${where} o ${highest}.`,
+  near: { moon: 'Blízko Mesiaca.', planet: (name) => `Blízko je aj ${name}.` },
+  moon: {
+    lit: (phase, percent) => `${phase}, osvetlený na ${percent} %.`,
+    rises: (time) => `Vychádza o ${time}.`,
+    sets: (time) => `Zapadá o ${time}.`,
+    down: 'Dnes v noci nevyjde.',
+    bright: 'Jeho svetlo zakryje slabé hviezdy.',
+  },
+
+  timeline: {
+    title: 'Noc v skratke',
+    sky: 'Obloha',
+    dark: (sunset, sunrise, dark) =>
+      `Západ slnka ${sunset}, ${dark ? `tma od ${dark}, ` : ''}východ ${sunrise}.`,
+    clouds: {
+      unknown: 'Predpoveď oblačnosti chýba.',
+      clear: 'Celú noc jasno.',
+      some: 'Celú noc miestami mraky.',
+      covered: 'Celú noc zamračené.',
+      clearest: (time) => `Najjasnejšie okolo ${time}.`,
+    },
+    stations: 'Vesmírne stanice',
+    noPlanets: 'Dnes v noci nevidno žiadnu planétu.',
+  },
+
   instruction: {
     look: (towards, time) => `O ${time} sa pozri ${towards}.`,
     lookIntoShadow: (towards, height, time) =>
@@ -66,6 +110,14 @@ export const SK: Messages = {
     stayIn: 'Dnes zostaň doma.',
     now: 'Pozri sa hore.',
     goAt: (time) => `Vyjdi von o ${time}.`,
+    planet: {
+      Mercury: 'Nájdi Merkúr.',
+      Venus: 'Nájdi Venušu.',
+      Mars: 'Nájdi Mars.',
+      Jupiter: 'Nájdi Jupiter.',
+      Saturn: 'Nájdi Saturn.',
+    },
+    planetsHidden: 'Na oblohe sú planéty, ale zrejme ich zakryjú mraky.',
     station: 'Vesmírna stanica',
     chineseStation: 'Čínska vesmírna stanica',
     fainter: 'Slabšia družica',

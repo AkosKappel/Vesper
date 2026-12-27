@@ -98,6 +98,20 @@
       </details>
     }
   }
+
+  @if (!loading()) {
+    @if (realNight(); as night) {
+      <app-night-timeline
+        [night]="night"
+        [now]="now()"
+        [timeZone]="place().timeZone"
+        [moon]="moon()!"
+        [planets]="planets()"
+        [passes]="stations()"
+        [clouds]="forecast()"
+      />
+    }
+  }
 </main>
 
 <footer class="px-5 pt-14 pb-10 text-sm text-mist sm:px-8">

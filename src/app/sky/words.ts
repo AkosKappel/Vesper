@@ -1,4 +1,5 @@
 import { Messages } from '../language/en';
+import { isBright, Moon, PlanetShowing } from './bodies';
 import { entersShadow, leavesShadow, Pass, PassForecast } from './pass';
 
 /** One of eight directions, clockwise from north. */
@@ -75,4 +76,44 @@ export function instruction(pass: Pass, timeZone: string, messages: Messages): s
 export function summary({ highest, cloudCover }: PassForecast, messages: Messages): string {
   const where = messages.inThe(direction(highest.azimuth));
   return `${messages.clouds[cloudLevel(cloudCover)]}, ${height(highest.altitude, messages)} ${where}`;
+}
+
+export function showingText(planet: PlanetShowing, timeZone: string, messages: Messages): string {
+  const { start, end, highest, near } = planet;
+  const text = messages.showing(
+    clock(start, timeZone),
+    clock(end, timeZone),
+    messages.inThe(direction(highest.azimuth)),
+    clock(highest.time, timeZone),
+  );
+  if (!near) return text;
+  const nearText =
+    near === 'Moon' ? messages.near.moon : messages.near.planet(messages.bodies[near]);
+  return `${text} ${nearText}`;
+}
+
+export function moonText(
+  moon: Moon,
+  timeZone: string,
+  { moon: say, moonPhases }: Messages,
+): string {
+  const sentences = [say.lit(moonPhases[moon.phase], Math.round(moon.lit * 100))];
+  if (moon.rise) sentences.push(say.rises(clock(moon.rise, timeZone)));
+  if (moon.set) sentences.push(say.sets(clock(moon.set, timeZone)));
+  if (!moon.rise && !moon.set && !moon.showing) sentences.push(say.down);
+  if (isBright(moon)) sentences.push(say.bright);
+  return sentences.join(' ');
+}
+
+/** One sentence for the whole night: the same all the time, or when it is clearest. */
+export function cloudyHours(
+  hours: { time: Date; cover: number }[],
+  timeZone: string,
+  { timeline }: Messages,
+): string {
+  if (!hours.length) return timeline.clouds.unknown;
+  const levels = new Set(hours.map(({ cover }) => cloudLevel(cover)));
+  if (levels.size === 1) return timeline.clouds[cloudLevel(hours[0].cover)];
+  const clearest = hours.reduce((best, hour) => (hour.cover < best.cover ? hour : best));
+  return timeline.clouds.clearest(clock(clearest.time, timeZone));
 }

@@ -14,17 +14,19 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Clock } from '../clock';
-import { cloudCoverAt, cloudResource } from '../data/clouds';
+import { clearestCover, cloudCoverAt, cloudResource } from '../data/clouds';
 import { satelliteResource } from '../data/satellites';
 import { Language } from '../language/language';
 import { LanguageSwitch } from '../language/language-switch';
 import { NightVisionToggle } from '../night-vision-toggle';
 import { fromParams, Place } from '../place/place';
+import { moonDuring, planetsDuring } from '../sky/bodies';
 import { Night, nightAt, NoNight } from '../sky/night';
 import { Pass, PassForecast } from '../sky/pass';
 import { PassFinder } from '../sky/pass-finder';
 import { bestPass, verdict } from '../sky/verdict';
 import { calendarDay, clock, instruction, isStation, passName } from '../sky/words';
+import { NightTimeline } from './night-timeline';
 import { PassList } from './pass-list';
 import { SkyView } from './sky-view';
 
@@ -35,7 +37,7 @@ const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
   'dark' in a && 'dark' in b && Math.abs(a.start.getTime() - b.start.getTime()) < 60_000;
 
 @Component({
-  imports: [LanguageSwitch, NightVisionToggle, PassList, RouterLink, SkyView],
+  imports: [LanguageSwitch, NightTimeline, NightVisionToggle, PassList, RouterLink, SkyView],
   selector: 'app-tonight',
   templateUrl: './tonight.html',
 })
@@ -44,7 +46,7 @@ export class Tonight {
   private readonly params = toSignal(inject(ActivatedRoute).queryParams, { requireSync: true });
   protected readonly messages = inject(Language).messages;
   protected readonly text = computed(() => this.messages().tonight);
-  private readonly now = inject(Clock).now;
+  protected readonly now = inject(Clock).now;
 
   /** The route's guard lets only valid places in. The last one stays while leaving the page. */
   protected readonly place = linkedSignal<Place | null, Place>({
@@ -59,8 +61,32 @@ export class Tonight {
 
   protected readonly satellites = satelliteResource();
   private readonly clouds = cloudResource(this.place);
+  protected readonly forecast = computed(() =>
+    this.clouds.hasValue() ? this.clouds.value() : undefined,
+  );
 
   private readonly night = computed(() => nightAt(this.now(), this.place()), { equal: sameNight });
+  /** Null where the Sun stays up. */
+  protected readonly realNight = computed(() => {
+    const night = this.night();
+    return 'dark' in night ? night : null;
+  });
+  protected readonly moon = computed(() => {
+    const night = this.realNight();
+    return night && moonDuring(night, this.place());
+  });
+  protected readonly planets = computed(() => {
+    const dark = this.realNight()?.dark;
+    return dark ? planetsDuring(dark, this.place()) : [];
+  });
+  private readonly planetsAhead = computed(() =>
+    this.planets()
+      .filter(({ end }) => end > this.now())
+      .map((planet) => ({
+        ...planet,
+        cloudCover: clearestCover(this.forecast(), planet.start, planet.end, this.now()),
+      })),
+  );
 
   private readonly passes = resource({
     params: () => {
@@ -78,10 +104,9 @@ export class Tonight {
   /** Everything that can still be seen tonight. */
   private readonly ahead = computed<PassForecast[]>(() => {
     const passes: Pass[] = this.passes.hasValue() ? this.passes.value() : [];
-    const forecast = this.clouds.hasValue() ? this.clouds.value() : undefined;
     return passes
       .filter(({ end }) => end.time > this.now())
-      .map((pass) => ({ ...pass, cloudCover: cloudCoverAt(forecast, pass.highest.time) }));
+      .map((pass) => ({ ...pass, cloudCover: cloudCoverAt(this.forecast(), pass.highest.time) }));
   });
   protected readonly stations = computed(() => this.ahead().filter(isStation));
   protected readonly others = computed(() => this.ahead().filter((pass) => !isStation(pass)));
@@ -91,7 +116,14 @@ export class Tonight {
     () => this.satellites.isLoading() || this.passes.isLoading() || this.clouds.isLoading(),
   );
   protected readonly verdict = computed(() =>
-    verdict(this.night(), this.ahead(), this.now(), this.place().timeZone, this.messages()),
+    verdict(
+      this.night(),
+      this.ahead(),
+      this.planetsAhead(),
+      this.now(),
+      this.place().timeZone,
+      this.messages(),
+    ),
   );
 
   protected readonly passName = passName;

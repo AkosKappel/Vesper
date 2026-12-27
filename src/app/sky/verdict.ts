@@ -1,4 +1,5 @@
 import { Messages } from '../language/en';
+import { PlanetShowing } from './bodies';
 import { Night, NoNight } from './night';
 import { PassForecast } from './pass';
 import {
@@ -9,6 +10,7 @@ import {
   direction,
   height,
   isStation,
+  showingText,
   STATION,
 } from './words';
 
@@ -30,10 +32,19 @@ export function bestPass(passes: PassForecast[]): PassForecast | null {
   );
 }
 
-/** Answers whether to go outside. `passes` are those that are not over yet. */
+/** A planet with the forecast for the clearest hour in which it can still be seen. */
+export interface PlanetForecast extends PlanetShowing {
+  cloudCover: number | null;
+}
+
+/**
+ * Answers whether to go outside: for a space station first, then for the brightest planet, then
+ * for a fainter satellite. `passes` and `planets` are those that are not over yet.
+ */
 export function verdict(
   night: Night | NoNight,
   passes: PassForecast[],
+  planets: PlanetForecast[],
   now: Date,
   timeZone: string,
   messages: Messages,
@@ -50,6 +61,15 @@ export function verdict(
   if (!night.dark) return { headline: say.tooBright, detail: say.tooBrightDetail };
 
   const best = bestPass(passes);
+  if (planets.length && !(best && isStation(best))) {
+    const planet = planets.find(({ cloudCover }) => cloudLevel(cloudCover) !== 'covered');
+    if (!planet) return { headline: say.stayIn, detail: say.planetsHidden };
+    const sky = cloudLevel(planet.cloudCover) as keyof typeof say.sky;
+    return {
+      headline: say.planet[planet.planet],
+      detail: `${showingText(planet, timeZone, messages)} ${say.sky[sky]}`,
+    };
+  }
   if (!best) {
     return {
       headline: say.nothingMore,

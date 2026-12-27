@@ -31,6 +31,52 @@ export const EN = {
     satellite: (name: string) => `Satellite ${name}`,
   },
 
+  bodies: {
+    Moon: 'Moon',
+    Mercury: 'Mercury',
+    Venus: 'Venus',
+    Mars: 'Mars',
+    Jupiter: 'Jupiter',
+    Saturn: 'Saturn',
+  },
+  /** From new moon, in steps of an eighth. */
+  moonPhases: [
+    'New moon',
+    'Waxing crescent',
+    'First quarter',
+    'Waxing gibbous',
+    'Full moon',
+    'Waning gibbous',
+    'Last quarter',
+    'Waning crescent',
+  ],
+  showing: (from: string, to: string, where: string, highest: string) =>
+    `From ${from} to ${to}, highest ${where} at ${highest}.`,
+  near: { moon: 'Close to the Moon.', planet: (name: string) => `Close to ${name}.` },
+  moon: {
+    lit: (phase: string, percent: number) => `${phase}, ${percent}% lit.`,
+    rises: (time: string) => `Rises at ${time}.`,
+    sets: (time: string) => `Sets at ${time}.`,
+    down: 'Not up tonight.',
+    bright: 'Its light hides faint stars.',
+  },
+
+  timeline: {
+    title: 'The night at a glance',
+    sky: 'Sky',
+    dark: (sunset: string, sunrise: string, dark: string | null) =>
+      `Sunset ${sunset}, ${dark ? `dark from ${dark}, ` : ''}sunrise ${sunrise}.`,
+    clouds: {
+      unknown: 'No cloud forecast.',
+      clear: 'Clear all night.',
+      some: 'Some clouds all night.',
+      covered: 'Cloudy all night.',
+      clearest: (time: string) => `Clearest around ${time}.`,
+    },
+    stations: 'Space stations',
+    noPlanets: 'No planet can be seen tonight.',
+  },
+
   instruction: {
     look: (towards: string, time: string) => `Look ${towards} at ${time}.`,
     lookIntoShadow: (towards: string, height: string, time: string) =>
@@ -54,6 +100,14 @@ export const EN = {
     stayIn: 'Stay in tonight.',
     now: 'Look up now.',
     goAt: (time: string) => `Step outside at ${time}.`,
+    planet: {
+      Mercury: 'Look for Mercury.',
+      Venus: 'Look for Venus.',
+      Mars: 'Look for Mars.',
+      Jupiter: 'Look for Jupiter.',
+      Saturn: 'Look for Saturn.',
+    },
+    planetsHidden: 'Planets are up, but clouds will probably hide them.',
     station: 'The space station',
     chineseStation: 'The Chinese space station',
     fainter: 'A fainter satellite',

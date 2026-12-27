@@ -43,9 +43,9 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
-| S-01 | Moon | 🔴 P1 | ⬜ To do | Phase, rise and set, and how much its light disturbs. |
-| S-02 | Planets | 🔴 P1 | ⬜ To do | The five visible ones: when, where and next to what. |
-| S-03 | Timeline of the night | 🔴 P1 | ⬜ To do | Twilight, darkness, clouds, passes, Moon and planets on one axis. |
+| S-01 | Moon | 🔴 P1 | ✅ Done | 2026-12-27. Phase, lit part, rising and setting, and whether its light hides faint stars. Agrees with Horizons. |
+| S-02 | Planets | 🔴 P1 | ✅ Done | 2026-12-27. When each planet is at least 10 degrees high in the dark, brightest first, and what stands next to it. Agrees with Horizons. Without a space station the headline names the brightest planet (DEC-14). |
+| S-03 | Timeline of the night | 🔴 P1 | ✅ Done | 2026-12-27. One row per light, with a sentence and a bar. Horizontal on phones too: the bars stay comparable and the page shorter. |
 | S-04 | Asteroids | 🟠 P2 | ⬜ To do | Close approaches this week, in Moon distances. Clearly marked as not visible to the eye. |
 | S-05 | Stars on the sky chart | 🔵 P3 | ⬜ To do | The brightest ones, for orientation. |
 
