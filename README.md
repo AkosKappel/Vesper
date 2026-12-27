@@ -4,11 +4,11 @@
 
 Author: **Ákos Kappel**
 
-See what is worth looking up for tonight. Pick a place and Vesper shows when the space station and other bright satellites cross your sky, where to look, and whether the clouds will let you see them.
+See what is worth looking up for tonight. Pick a place and Vesper shows when the space station crosses your sky, which planets are up, where to look, and whether the clouds will let you see them. In English and Slovak, and without a connection too.
+
+![The path of the space station over the horizon, with the Moon, Venus and bright stars](docs/images/tonight.png)
 
 **Live:** [vesper.akoskappel.dev](https://vesper.akoskappel.dev)
-
-**Status:** in development. The [roadmap](docs/ROADMAP.md) shows the phases.
 
 ## Stack
 
@@ -31,6 +31,7 @@ pnpm dev
 | `pnpm check` | Prettier and ESLint; `pnpm check:fix` repairs what it can |
 | `pnpm typecheck` | Cloudflare types and TypeScript |
 | `pnpm test` | Unit tests of the app and the Worker |
+| `pnpm test:e2e` | Journeys in a browser with accessibility checks; needs `pnpm build` first |
 
 ## Documentation
 

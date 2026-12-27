@@ -2,18 +2,19 @@
 
 *Updated 2026-12-27*
 
-**Phase:** 1, Foundation ([roadmap](ROADMAP.md)). The app works locally with real data: satellites, night, passes, clouds, place and verdict. It is live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev). The code is on [GitHub](https://github.com/AkosKappel/Vesper).
+**Phase:** 4, Launch ([roadmap](ROADMAP.md)). Everything planned for the first version is built: passes, planets, Moon, clouds, coming nights, special events, asteroids, live mode, offline use, English and Slovak. Live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
 
 ## Next step
 
-The owner picks from the [ideas](BACKLOG.md#ideas), or phase 3 begins with S-01, the Moon. Meanwhile, watch whether CelesTrak answers the scheduled job ([RISK-1](ARCHITECTURE.md#risks), F-02).
+The owner's feedback on the finished version. Then the case study (L-04) and a choice from the [ideas](BACKLOG.md#ideas).
 
 ## Waiting for the owner
 
 | What | Needed for |
 | --- | --- |
-| Cloudflare API token as a GitHub secret, for deployment from `main` | F-03 |
-| Opening the live app on a real phone, for its speed | F-06 |
+| Feedback on the whole app | Next round of changes |
+| Opening the live app on a real phone: speed, and "Add to home screen" | F-06, L-03 |
+| A monitor that asks for `https://vesper.akoskappel.dev/api/health` | L-05 |
 
 ## Done so far
 
@@ -22,3 +23,4 @@ The owner picks from the [ideas](BACKLOG.md#ideas), or phase 3 begins with S-01,
 - 2026-12-27: real data on the main page, calculations checked against JPL Horizons.
 - 2026-12-27: CI, security headers, first deployment.
 - 2026-12-27: Slovak, ideas for further features.
+- 2026-12-27: Moon, planets, timeline, coming nights, calendar, special events, asteroids, stars, live mode, offline use, sharing, browser tests, Lighthouse and deployment in CI.

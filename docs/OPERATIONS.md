@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-All commands: [README](../README.md#run-it). There are no settings or secrets.
+All commands: [README](../README.md#run-it). The app has no settings or secrets. The deployment uses the GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 The local store starts empty, also after the KV id in `wrangler.jsonc` changes. With `pnpm preview` running, open `http://localhost:8787/cdn-cgi/handler/scheduled` once to download the satellites. The data stays in `.wrangler/`; repeat at most every 2 hours ([why](API.md#celestrak)).
 
@@ -26,7 +26,7 @@ The local store starts empty, also after the KV id in `wrangler.jsonc` changes. 
 | --- | --- |
 | Platform | Cloudflare Workers, free plan |
 | Address | `https://vesper.akoskappel.dev`, a custom domain set in `wrangler.jsonc` |
-| Deploys | By hand, after CI has passed: `pnpm build && pnpm exec wrangler deploy`. Planned from GitHub Actions (F-03) |
+| Deploys | Every push to `main`, after the checks, browser tests and Lighthouse have passed ([ci.yml](../.github/workflows/ci.yml)). By hand: `pnpm build && pnpm exec wrangler deploy` |
 
 ## Free plan limits
 
@@ -42,8 +42,8 @@ Checked 2026-12-27 ([Workers](https://developers.cloudflare.com/workers/platform
 
 ## Checks for the public release
 
-- [ ] CelesTrak, Open-Meteo and NASA JPL are credited on the page (JPL when the asteroids arrive)
+- [x] CelesTrak, Open-Meteo and NASA JPL are credited on the page
 - [x] Security headers and content security policy set
 - [ ] CelesTrak answers the scheduled job reliably (RISK-1)
-- [ ] Monitoring notices old satellite data
+- [ ] Monitoring asks for `/api/health`, which notices old satellite data
 - [ ] App added to the home server's status page and the infra documentation

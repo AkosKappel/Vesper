@@ -7,10 +7,12 @@
     "dev:api": "wrangler dev",
     "build": "ng build",
     "preview": "ng build && wrangler dev",
-    "typecheck": "wrangler types && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.webworker.json && tsc --noEmit -p tsconfig.worker.json",
+    "typecheck": "wrangler types && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.webworker.json && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.e2e.json",
     "check": "prettier --check . && ng lint",
     "check:fix": "prettier --write . && ng lint --fix",
-    "test": "ng test --watch=false && vitest run --dir worker"
+    "test": "ng test --watch=false && vitest run --dir worker",
+    "test:e2e": "playwright test",
+    "preview:test": "wrangler kv key put satellites --binding DATA --local --persist-to .wrangler/test --path e2e/satellites.json && wrangler dev --port 8790 --persist-to .wrangler/test"
   },
   "dependencies": {
     "@angular/common": "^22.3.0",
@@ -30,7 +32,9 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "~1.66.1",
     "@tailwindcss/postcss": "^4.1.12",
     "angular-eslint": "22.9.0",
     "eslint": "^10.17.0",

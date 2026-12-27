@@ -1,6 +1,6 @@
 # Architecture
 
-As of 2026-12-27. Everything is built except the asteroids from NASA JPL. Correct this document in the same commit as the code.
+As of 2026-12-27. Correct this document in the same commit as the code.
 
 ## Overview
 
@@ -42,12 +42,16 @@ Folders appear when they are needed.
 
 ```text
 src/app/
-  tonight/   main page
-  sky/       calculations: night, passes, visibility, verdict. No Angular, no network
+  tonight/   main page and its sections
+  sky/       calculations: night, passes, visibility, verdict, events. No Angular, no network.
+             calculations.worker.ts runs the slow ones in the Web Worker
   language/  English and Slovak texts, and the switch between them
   place/     choosing, checking and remembering a place
   data/      services that fetch and check outside data
+  calendar/  the .ics file and its button
 worker/      the Cloudflare Worker: API and scheduled job
+public/sw.js the service worker for offline use
+e2e/         journeys in a browser, with saved satellites
 ```
 
 ## When a satellite is visible
@@ -71,8 +75,9 @@ Agreed, added when first needed:
 | Package | For | Phase |
 | --- | --- | --- |
 | `satellite.js` | Satellite orbits, sunlight and shadow | 1 |
-| `astronomy-engine` | Sunset, twilight, Moon and planets | 1 |
+| `astronomy-engine` | Sunset, twilight, Moon, planets, stars and eclipses | 1 |
 | `@fontsource-variable/bricolage-grotesque` | The typeface | In use |
+| `@playwright/test`, `@axe-core/playwright` | Journeys in a browser, accessibility | 4, only for tests |
 
 `satellite.js` also carries a WebAssembly version that Vesper does not use. It refers to Node modules, which `externalDependencies` in `angular.json` leaves alone. The build contains two extra files that no page loads.
 
@@ -92,7 +97,7 @@ The sky chart is plain SVG. There is no component or chart library.
 - **Calculations:** unit tests with fixed times and saved orbit data. Expected values come from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), which gives the direction of the space station and planets for any place, independently of our libraries. The limits are in [SPEC.md](SPEC.md#quality-bar).
 - **Special cases:** midnight, a change to summer time, Longyearbyen in June and December, the southern hemisphere, the date line.
 - **Worker:** unit tests with saved answers, failures and old data included.
-- **Journeys:** Playwright with axe, from phase 2.
+- **Journeys:** Playwright with axe on the production build, on a desktop and a phone, with a fixed evening and saved answers. Lighthouse checks speed, accessibility and search engine basics in CI.
 
 Tests never call the network.
 

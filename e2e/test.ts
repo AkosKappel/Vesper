@@ -1,0 +1,66 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test as base, expect, Page } from '@playwright/test';
+
+export { expect };
+
+/** The evening for which `satellites.json` was saved. */
+export const EVENING = new Date('2026-12-27T17:00:00Z');
+export const BRATISLAVA = '/?name=Bratislava&lat=48.15&lon=17.11&tz=Europe%2FBratislava';
+
+const HOURS = Array.from(
+  { length: 8 * 24 },
+  (_, hour) => Date.UTC(2026, 11, 26) / 1000 + hour * 3600,
+);
+
+const PLACES = {
+  results: [
+    {
+      id: 1,
+      name: 'Bratislava',
+      latitude: 48.148,
+      longitude: 17.107,
+      timezone: 'Europe/Bratislava',
+      country: 'Slovakia',
+    },
+  ],
+};
+
+const ASTEROIDS = [
+  {
+    name: '2026 YP2',
+    time: '2026-12-29T12:22:00Z',
+    distance: 414_491,
+    smallest: 10,
+    largest: 23,
+  },
+];
+
+/** Saved answers instead of outside services, a fixed evening, and no errors in the console. */
+export const test = base.extend<{ cloudCover: number }>({
+  cloudCover: [0, { option: true }],
+  page: async ({ page, context, cloudCover }, use) => {
+    await context.route('https://api.open-meteo.com/**', (route) =>
+      route.fulfill({
+        json: { hourly: { time: HOURS, cloud_cover: HOURS.map(() => cloudCover) } },
+      }),
+    );
+    await context.route('https://geocoding-api.open-meteo.com/**', (route) =>
+      route.fulfill({ json: PLACES }),
+    );
+    await context.route('**/api/asteroids', (route) => route.fulfill({ json: ASTEROIDS }));
+    await page.clock.install({ time: EVENING });
+
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    await use(page);
+    expect(errors).toEqual([]);
+  },
+});
+
+export async function expectAccessible(page: Page): Promise<void> {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
+}

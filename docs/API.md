@@ -38,7 +38,7 @@ While developing, work with a saved file, not with the live address.
 
 `https://ssd-api.jpl.nasa.gov/cad.api` with `dist-max`, `date-min`, `date-max` ([documentation](https://ssd-api.jpl.nasa.gov/doc/cad.html))
 
-Close approaches of asteroids. Values arrive as text in arrays, with the column names in `fields`. It sends no CORS header, so the Worker passes it on.
+Close approaches of asteroids. Values arrive as text in arrays, with the column names in `fields`. It sends no CORS header, so the Worker asks for it, and Cloudflare keeps the answer for a day. The diameter is estimated from the brightness `h`, for a light (25%) and a dark (5%) surface.
 
 ### JPL Horizons
 
@@ -49,5 +49,6 @@ Close approaches of asteroids. Values arrive as text in arrays, with the column 
 | Address | Status | Answer |
 | --- | --- | --- |
 | `GET /api/satellites` | Works | `{ "updated", "satellites" }`: time of the download and the orbits for `satellite.js`. Cached for 30 minutes. 503 before the first download |
-| `GET /api/asteroids` | Planned (S-04) | Close approaches of the next 7 days |
+| `GET /api/asteroids` | Works | The five closest approaches of the next 7 days: name, time, distance in km, limits of the estimated diameter in m. 502 when JPL does not answer |
+| `GET /api/health` | Works | `{ "ok", "updated" }`. 503 when the satellites are missing or older than a day, for monitoring |
 | Anything else under `/api/` | Works | 404 with `{ "error": "Not found" }` |

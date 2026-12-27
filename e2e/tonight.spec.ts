@@ -1,0 +1,96 @@
+import { BRATISLAVA, expect, expectAccessible, test } from './test';
+
+test.describe('online', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('a visitor finds a town and learns what to look for', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveURL(/place/);
+    await expectAccessible(page);
+
+    await page.getByRole('searchbox').fill('Brat');
+    await page.getByRole('link', { name: /Bratislava/ }).click();
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Step outside/);
+    await expect(page.locator('app-sky-view')).toBeVisible();
+    await expect(page.locator('app-coming-nights li')).toHaveCount(5);
+    await expect(page.locator('app-sky-events li').first()).toBeVisible();
+    await expect(page.getByText('2026 YP2')).toBeVisible();
+    await expectAccessible(page);
+
+    // The town is remembered.
+    await page.goto('/');
+    await expect(page.getByText('in Bratislava')).toBeVisible();
+  });
+
+  test('another pass is chosen with the keyboard', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    const second = page.locator('app-pass-list button').nth(1);
+    await second.focus();
+    await page.keyboard.press('Enter');
+
+    const time = await second.locator('time, span').first().innerText();
+    await expect(page.locator('app-sky-view')).toContainText(time.trim());
+    await expect(page.locator('main')).toContainText(`at ${time.trim()}`);
+  });
+
+  test('a pass goes into the calendar', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    const download = page.waitForEvent('download');
+    await page
+      .getByRole('button', { name: /calendar/i })
+      .first()
+      .click();
+
+    expect((await download).suggestedFilename()).toMatch(/\.ics$/);
+  });
+
+  test('Slovak and night vision stay after a reload', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await page.getByRole('button', { name: 'Slovenčina' }).click();
+    await page.getByRole('button', { name: /Nočné/ }).click();
+    await page.reload();
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'sk');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/dnes|von/i);
+    await expect(page.getByRole('button', { name: /Nočné/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.locator('app-sky-events li').first()).toBeVisible();
+    await expectAccessible(page);
+  });
+
+  test('nothing is wider than a small phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(BRATISLAVA);
+    await expect(page.locator('app-coming-nights li').first()).toBeVisible();
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
+  test.describe('under clouds', () => {
+    test.use({ cloudCover: 100 });
+
+    test('the visitor stays in', async ({ page }) => {
+      await page.goto(BRATISLAVA);
+
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Stay in/);
+    });
+  });
+});
+
+test('the night is still there without a connection', async ({ page, context }) => {
+  await page.goto(BRATISLAVA);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  // The second visit goes through the service worker, which saves what it sees. On a real first
+  // visit the page sends it a list, but the fixed clock leaves that list empty.
+  await page.reload();
+  await expect(page.locator('app-coming-nights li').first()).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload();
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Step outside/);
+  await expect(page.getByText('You are offline')).toBeVisible();
+});

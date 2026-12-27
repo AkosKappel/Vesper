@@ -136,7 +136,7 @@ export const SK: Messages = {
     // The name would need another case after a preposition, so it stands alone.
     inPlace: (name) => name,
     here: 'tvoja poloha',
-    changePlace: (name) => `Zmeniť miesto, teraz ${name ?? 'tvoja poloha'}`,
+    changePlace: 'zmeniť miesto',
     loading: 'Pozerám na oblohu…',
     failed: 'Obloha neodpovedá.',
     failedDetail: 'Údaje o družiciach sa nepodarilo načítať.',

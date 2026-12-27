@@ -82,7 +82,7 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html", "worker/**/*.ts"]
+            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html", "worker/**/*.ts", "e2e/**/*.ts"]
           }
         }
       }

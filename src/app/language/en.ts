@@ -126,7 +126,7 @@ export const EN = {
     title: 'Tonight | Vesper',
     inPlace: (name: string) => `in ${name}`,
     here: 'where you are',
-    changePlace: (name: string | null) => `Change the place, now ${name ?? 'your location'}`,
+    changePlace: 'change place',
     loading: 'Looking up…',
     failed: 'No answer from the sky.',
     failedDetail: 'The satellite data could not be loaded.',

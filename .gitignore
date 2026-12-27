@@ -48,3 +48,9 @@ Thumbs.db
 .dev.vars*
 .env*
 worker-configuration.d.ts
+
+# Tests in a browser
+/test-results
+/playwright-report
+/.lighthouseci
+/lighthouse-report
