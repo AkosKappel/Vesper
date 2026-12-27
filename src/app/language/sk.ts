@@ -147,6 +147,7 @@ export const SK: Messages = {
     fainterDetail:
       'Väčšina vyzerá ako obyčajná hviezda, ktorá sa hýbe. Treba tmavé miesto a trochu trpezlivosti.',
     updated: (time) => `Dráhy družíc z ${time}.`,
+    offline: 'Si bez pripojenia. Toto je posledná uložená predpoveď.',
     old: 'Sú staré niekoľko dní, preto sa časy môžu líšiť o minúty.',
     sources: { satellites: 'Družice:', weather: 'Oblačnosť a miesta:', asteroids: 'Asteroidy:' },
   },
@@ -208,7 +209,7 @@ export const SK: Messages = {
   },
 
   place: {
-    title: 'Výber miesta | Vesper',
+    title: 'Vesper: čo dnes v noci vidno na oblohe',
     heading: 'Odkiaľ sa budeš dívať?',
     intro: 'Vesper ti povie, kedy tvojou oblohou preletí vesmírna stanica a ďalšie družice.',
     label: 'Mesto alebo obec',

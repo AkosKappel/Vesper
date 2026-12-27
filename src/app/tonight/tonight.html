@@ -132,6 +132,9 @@
 </main>
 
 <footer class="px-5 pt-14 pb-10 text-sm text-mist sm:px-8">
+  @if (offline()) {
+    <p class="mb-1 text-ember">{{ text().offline }}</p>
+  }
   @if (updated(); as data) {
     <p [class.text-ember]="data.old">
       {{ text().updated(data.text) }}

@@ -1,0 +1,16 @@
+{
+  "name": "Vesper: the sky tonight",
+  "short_name": "Vesper",
+  "description": "See what is worth looking up for tonight.",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0916",
+  "theme_color": "#15102b",
+  "categories": ["education", "weather"],
+  "icons": [
+    { "src": "/icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

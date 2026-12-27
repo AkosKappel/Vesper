@@ -137,6 +137,7 @@ export const EN = {
     fainterDetail:
       'Most look like an ordinary star that moves. You need a dark place and a little patience.',
     updated: (time: string) => `Orbits from ${time}.`,
+    offline: 'You are offline. This is the last saved forecast.',
     old: 'They are several days old, so times may be off by minutes.',
     sources: { satellites: 'Satellites:', weather: 'Clouds and places:', asteroids: 'Asteroids:' },
   },
@@ -199,7 +200,7 @@ export const EN = {
   },
 
   place: {
-    title: 'Choose a place | Vesper',
+    title: 'Vesper: what to see in the sky tonight',
     heading: 'Where will you look up?',
     intro: 'Vesper tells you when the space station and other satellites cross your sky.',
     label: 'Town or city',

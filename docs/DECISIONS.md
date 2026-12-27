@@ -63,3 +63,7 @@ Addresses carry no language: a shared link opens in the reader's own.
 ## DEC-14: Planets before faint satellites
 
 2026-12-27. The space station disappears from the evening sky for weeks at a time. The headline then sent people out for a satellite they would hardly notice. Now a planet that is up behind an open sky comes first, and faint satellites are named only when there is nothing else.
+
+## DEC-15: Service worker by hand
+
+2026-12-27. `public/sw.js` has three rules in under a hundred lines: hashed files from the cache, pages and data from the network first, and the last answer after four seconds. Angular's own service worker needs a dependency and a configuration file, and serves the previous version on the first visit after a release. Look again when offline use needs more, such as background updates.

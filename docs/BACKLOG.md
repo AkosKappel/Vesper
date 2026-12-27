@@ -55,10 +55,10 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | --- | --- | --- | --- | --- |
 | L-01 | The coming nights | 🔴 P1 | ✅ Done | 2026-12-27. The best space station pass of the next five nights with its clouds. Later nights would promise more than the orbit data can hold. |
 | L-02 | Calendar export | 🟠 P2 | ✅ Done | 2026-12-27. An `.ics` file with a reminder ten minutes before, for tonight's chosen pass and the coming nights. |
-| L-03 | Install and offline use | 🟠 P2 | ⬜ To do | Opens in a field without signal, with the last data and its age. |
+| L-03 | Install and offline use | 🟠 P2 | ✅ Done | 2026-12-27. Manifest, icons and a hand-written service worker of three rules (DEC-15). Checked without a connection: the whole night is still calculated. Not yet installed on a real phone. |
 | L-04 | README with screenshots, case study | 🔴 P1 | ⬜ To do | The case study is in the portfolio repository. |
-| L-05 | Monitoring | 🟠 P2 | ⬜ To do | Must notice satellite data that stopped updating, not only a page that is down. |
-| L-06 | Search engines and sharing | 🟠 P2 | ⬜ To do | Page descriptions, share image, `robots.txt` and sitemap. |
+| L-05 | Monitoring | 🟠 P2 | 🚧 In progress | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner adds the monitor that asks for it. |
+| L-06 | Search engines and sharing | 🟠 P2 | ✅ Done | 2026-12-27. Description, share image, canonical address, sitemap and `robots.txt`. The share texts are English only, because crawlers do not run the app. |
 | L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
 | L-08 | Live mode | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-09. Countdown to the chosen pass, then a dot on the path and where to look at that second. |
 

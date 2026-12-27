@@ -13,6 +13,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { fromEvent, map, merge } from 'rxjs';
 import { CalendarButton } from '../calendar/calendar-button';
 import { Clock } from '../clock';
 import { clearestCover, cloudCoverAt, cloudResource } from '../data/clouds';
@@ -168,6 +169,13 @@ export class Tonight {
       old: this.now().getTime() - time.getTime() > OLD_DATA,
     };
   });
+
+  protected readonly offline = toSignal(
+    merge(fromEvent(window, 'online'), fromEvent(window, 'offline')).pipe(
+      map(() => !navigator.onLine),
+    ),
+    { initialValue: !navigator.onLine },
+  );
 
   private readonly sky = viewChild('sky', { read: ElementRef<HTMLElement> });
 
