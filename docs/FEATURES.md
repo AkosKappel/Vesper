@@ -9,9 +9,9 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Place](#place) | 1 | Planned | F-07 |
 | [Passes](#passes) | 1 | Planned | F-01, F-04 to F-06, F-08, V-05 |
 | [Clouds](#clouds) | 2 | Planned | V-02 |
-| [Sky chart](#sky-chart) | 2 | Planned | V-03, S-05 |
+| [Sky chart](#sky-chart) | 2 | In progress | V-03, S-05 |
 | [Verdict](#verdict) | 2 | Planned | V-04 |
-| [Night mode](#night-mode) | 2 | Planned | V-06 |
+| [Night vision](#night-vision) | 2 | In progress | V-06 |
 | [Moon and planets](#moon-and-planets) | 3 | Planned | S-01, S-02 |
 | [Timeline](#timeline) | 3 | Planned | S-03 |
 | [Asteroids](#asteroids) | 3 | Planned | S-04 |
@@ -43,9 +43,9 @@ The forecast for the hour of each pass, in words: clear, some clouds, probably h
 
 ## Sky chart
 
-The sky as a circle: the horizon is the edge, straight up is the centre. It shows the path of the chosen pass with its times.
+The horizon as you see it when facing the pass, with compass points below and height upwards. It shows the path of the chosen pass and the times when it appears, is highest and is gone.
 
-- East is on the left, as when lying on your back. The chart says so.
+- A pass that ends in the Earth's shadow has an open end point.
 - A text describes the same path for those who cannot see it.
 
 ## Verdict
@@ -55,7 +55,7 @@ One sentence on top: whether tonight is worth it and what to see first, for exam
 - The rules are written by hand and unit tested, so every verdict can be explained.
 - It never promises more than the data: uncertain clouds lead to a cautious sentence.
 
-## Night mode
+## Night vision
 
 Everything in dim red, so the eyes stay used to the dark. One tap turns it on, and it is remembered.
 

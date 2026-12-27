@@ -1,6 +1,6 @@
 # Architecture
 
-How the app is planned, as of 2026-12-27. Built so far: the Angular shell and a Worker with a placeholder answer. Correct this document in the same commit as the code.
+How the app is planned, as of 2026-12-27. Built so far: the main page with an invented evening, and a Worker with a placeholder answer. Correct this document in the same commit as the code.
 
 ## Overview
 
@@ -29,7 +29,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 | State | Place |
 | --- | --- |
 | Place, chosen night | URL |
-| Last place, night mode | `localStorage` |
+| Last place, night vision | `localStorage` |
 | Satellite data, clouds, asteroids | `httpResource` in a service |
 | Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
 | Satellite orbits on the server | KV, one entry |
@@ -44,6 +44,7 @@ Folders appear when they are needed.
 src/app/
   tonight/   main page
   sky/       calculations: night, passes, visibility, verdict. No Angular, no network
+  samples/   invented evening, until real passes replace it
   data/      services that fetch and check outside data
 worker/      the Cloudflare Worker: API and scheduled job
 ```
@@ -68,6 +69,7 @@ Agreed, added when first needed:
 | --- | --- | --- |
 | `satellite.js` | Satellite orbits, sunlight and shadow | 1 |
 | `astronomy-engine` | Sunset, twilight, Moon and planets | 1 |
+| `@fontsource-variable/bricolage-grotesque` | The typeface | In use |
 
 The sky chart is plain SVG. There is no component or chart library.
 

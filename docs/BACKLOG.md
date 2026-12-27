@@ -30,12 +30,12 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
-| V-01 | Choose the visual direction | 🔴 P1 | ⬜ To do | Two or three throwaway prototypes of the main page; the owner picks. Record in [DESIGN.md](DESIGN.md). |
+| V-01 | Choose the visual direction | 🔴 P1 | 🚧 In progress | 2026-12-27: [Dusk](DESIGN.md#direction-dusk) built as the main page with an invented evening (`src/app/samples`). Left: the owner's opinion. |
 | V-02 | Clouds | 🔴 P1 | ⬜ To do | Hourly cloud cover from Open-Meteo, joined to each pass. |
-| V-03 | Sky chart | 🔴 P1 | ⬜ To do | SVG, path of a pass with start, highest point and end, and a text equivalent. |
+| V-03 | Sky chart | 🔴 P1 | 🚧 In progress | 2026-12-27: panorama with path, times and a text equivalent, on sample data. Left: real passes. |
 | V-04 | Verdict | 🔴 P1 | ⬜ To do | One sentence from written rules, unit tested. |
 | V-05 | Brightness | 🟠 P2 | ⬜ To do | Estimate from distance and sunlit part. Needs a source of standard magnitudes with a clear licence ([RISK-2](ARCHITECTURE.md#risks)). |
-| V-06 | Night mode | 🟠 P2 | ⬜ To do | Everything in dim red, one tap away. |
+| V-06 | Night vision | 🟠 P2 | ✅ Done | 2026-12-27. All colours turn red, remembered in the browser. |
 | V-07 | Languages | 🔴 P1 | ⬜ To do | English and Slovak (DEC-10). Compare Angular's own localisation with a runtime library first. |
 | V-08 | End-to-end tests and Lighthouse in CI | 🟠 P2 | ⬜ To do | Playwright with axe, saved answers instead of live data. |
 

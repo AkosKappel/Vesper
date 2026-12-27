@@ -1,0 +1,65 @@
+<header
+  class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 px-5 pt-4 sm:px-8 sm:pt-6"
+>
+  <p class="truncate text-lg font-semibold tracking-tight">
+    Vesper <span class="font-normal text-mist">in {{ night.place }}</span>
+  </p>
+  <button
+    type="button"
+    class="flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium ring-1 ring-mist/40 transition-colors hover:bg-paper/10 aria-pressed:bg-dusk aria-pressed:text-ember"
+    [attr.aria-pressed]="nightVision.on()"
+    (click)="nightVision.toggle()"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
+      <path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" />
+    </svg>
+    Night vision
+  </button>
+</header>
+
+<main>
+  <div class="relative isolate overflow-hidden">
+    <div class="dusk absolute inset-0 -z-10"></div>
+    <div class="afterglow absolute inset-x-0 top-0 bottom-9 -z-10" [style.opacity]="glow()"></div>
+
+    <div class="px-5 pt-28 pb-14 sm:px-8 lg:pt-32">
+      <h1
+        class="max-w-[14ch] text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-6xl lg:max-w-none lg:text-8xl"
+      >
+        {{ night.headline }}
+      </h1>
+      <p class="mt-5 max-w-md text-lg text-pretty text-paper/85 lg:text-xl">{{ night.detail }}</p>
+    </div>
+
+    <app-sky-view #sky class="block" [pass]="selected()" [timeZone]="night.timeZone" />
+  </div>
+
+  <div aria-live="polite" class="px-5 pt-6 sm:px-8 lg:pt-8">
+    <p class="text-2xl font-semibold tracking-tight">{{ selected().name }}</p>
+    <p class="mt-1 max-w-2xl text-pretty text-mist lg:text-lg">{{ instruction(selected()) }}</p>
+  </div>
+
+  <section aria-labelledby="passes" class="px-5 pt-10 pb-16 sm:px-8">
+    <h2 id="passes" class="text-lg font-semibold">All passes tonight</h2>
+    <ul class="mt-3 grid gap-2 lg:grid-cols-2 xl:grid-cols-4">
+      @for (pass of night.passes; track pass.id) {
+        <li>
+          <button
+            type="button"
+            class="flex h-full w-full items-baseline gap-4 rounded-2xl px-4 py-3 text-left transition-colors hover:bg-dusk/60 aria-pressed:bg-dusk xl:flex-col xl:gap-1"
+            [attr.aria-pressed]="pass === selected()"
+            (click)="select(pass)"
+          >
+            <span class="text-2xl font-semibold tracking-tight text-ember tabular-nums">{{
+              time(pass.start.time)
+            }}</span>
+            <span>
+              <span class="block font-medium">{{ pass.name }}</span>
+              <span class="block text-sm text-mist">{{ summary(pass) }}</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+</main>

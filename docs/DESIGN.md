@@ -1,14 +1,37 @@
 # Design
 
-## Direction
+## Direction: Dusk
 
-Not chosen yet. The owner picks from prototypes (V-01). The colours in `src/styles.css` are placeholders.
+Chosen 2026-12-27 ([DEC-11](DECISIONS.md#dec-11-dusk)). The page is the view from where you stand: the sky on top, the last orange light on the horizon, dark ground below. The answer is written in the sky, the details lie on the ground.
 
-## What any direction must do
+- **The panorama** is the signature. It shows the horizon as you see it when you face the pass: compass points along the edge, height upwards. It needs no instructions, unlike the round star charts astronomers use.
+- **The afterglow is real:** it is strong for a pass in early twilight and faint late at night.
+- **The headline is an instruction** with a time: "Step outside at 17:42." On a bad night it is just as direct.
+- Everything else stays quiet: no cards, shadows, stars as decoration or glass effects.
+
+## Colours
+
+Tokens in `src/styles.css`. Night vision replaces all of them.
+
+| Token | Dusk | For |
+| --- | --- | --- |
+| `night`, `dusk` | Indigo, plum | Sky from top to bottom; `dusk` also marks the chosen pass |
+| `glow`, `horizon` | Burnt and bright orange | Afterglow. No text on `horizon` |
+| `ember` | Orange | Primary colour: times, focus ring |
+| `ground` | Almost black | Below the horizon |
+| `paper`, `mist` | Warm white, pale violet | Text, secondary text |
+
+Text over the sky was measured at 4.5:1 or more on 2026-12-27, in both modes. Measure again after changing a colour.
+
+## Type
+
+Bricolage Grotesque for everything, served by the app itself. It has a warm character in large sizes and the letters Slovak needs. The headline is very large and tight, the rest small and plain.
+
+## Requirements
 
 - **The answer comes first.** The verdict is the largest thing on the page and is understood within seconds.
 - **Dark by nature.** There is one dark theme, no light one. White areas would blind at night.
-- **Night mode** turns everything dim red. Colour therefore never carries meaning alone.
+- **Night vision** turns everything dim red. Colour therefore never carries meaning alone.
 - **One hand, outside, in the cold:** large targets, the main action within reach of the thumb.
 - **Directions in words** and on the chart, with degrees as a detail.
 - **Calm.** A sky at dusk, not a cockpit: no neon, no glowing panels, no invented instruments.

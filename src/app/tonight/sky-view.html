@@ -1,0 +1,54 @@
+<div class="relative h-72 sm:h-80 lg:h-[42vh] lg:min-h-80">
+  <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-mist/25">
+    <span
+      class="absolute top-1.5 text-xs text-paper/85"
+      [class]="highest().y < 33 ? 'left-1/2 -translate-x-1/2' : 'left-5 sm:left-8'"
+      >halfway up</span
+    >
+  </div>
+
+  @for (item of [pass()]; track item.id) {
+    <svg
+      class="absolute inset-0 size-full overflow-visible"
+      [class.reveal-right]="toTheRight()"
+      [class.reveal-left]="!toTheRight()"
+      viewBox="0 0 100 90"
+      preserveAspectRatio="none"
+    >
+      <path
+        [attr.d]="path()"
+        class="fill-none stroke-paper stroke-3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+
+    <div class="mark" [style.left.%]="start().x" [style.top.%]="start().y">
+      <p [class]="toTheRight() ? 'left-4' : 'right-4 text-right'" class="absolute -top-2.5">
+        <strong>{{ start().time }}</strong> appears
+      </p>
+    </div>
+    <div class="mark mark-highest" [style.left.%]="highest().x" [style.top.%]="highest().y">
+      <p class="absolute bottom-3 left-0 -translate-x-1/2 text-center">
+        <strong>{{ highest().time }}</strong> highest
+      </p>
+    </div>
+    <div
+      class="mark"
+      [class.mark-faded]="item.fades"
+      [style.left.%]="end().x"
+      [style.top.%]="end().y"
+    >
+      <p [class]="endLabelOnTheRight() ? 'left-4' : 'right-4 text-right'" class="absolute -top-2.5">
+        <strong>{{ end().time }}</strong> {{ item.fades ? 'fades' : 'gone' }}
+      </p>
+    </div>
+  }
+</div>
+
+<div class="relative h-9 bg-ground text-sm font-medium text-mist">
+  @for (point of compass(); track point.label) {
+    <span class="absolute top-2 -translate-x-1/2" [style.left.%]="point.x">{{ point.label }}</span>
+  }
+</div>

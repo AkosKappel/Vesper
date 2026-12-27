@@ -41,3 +41,9 @@ Newest last. A changed decision keeps its entry and points to the one that repla
 ## DEC-10: English and Slovak
 
 2026-12-27, owner. Two languages are enough for now.
+
+## DEC-11: Dusk
+
+2026-12-27. The owner asked for orange as the primary colour with darker secondary ones, or something better. Orange became the light on the horizon, and the dark colours the sky around it. One direction was built in the app instead of several throwaway prototypes, because the wish was clear.
+
+The sky chart is a panorama of the horizon, not the round chart that was planned: it answers "where do I look" without explanation.

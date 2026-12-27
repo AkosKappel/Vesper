@@ -1,13 +1,99 @@
+@import '@fontsource-variable/bricolage-grotesque';
 @import 'tailwindcss';
 
-/* Placeholder colours until the visual direction is chosen (docs/DESIGN.md). */
 @theme {
-  --color-night: #0b1026;
-  --color-star: #f6d9a4;
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-night: #15102b;
+  --color-dusk: #3a2145;
+  --color-ember: #ff8f42;
+  --color-glow: #a8412a;
+  --color-horizon: #ffa14f;
+  --color-ground: #0d0916;
+  --color-paper: #fbf1e7;
+  --color-mist: #c3b2cf;
+}
+
+/* Only red light remains, so the eyes stay used to the dark. */
+:root[data-night-vision] {
+  --color-night: #080000;
+  --color-dusk: #2b0400;
+  --color-ember: #ff5a44;
+  --color-glow: #2e0500;
+  --color-horizon: #a81c08;
+  --color-ground: #050000;
+  --color-paper: #ff5a44;
+  --color-mist: #ee4c38;
 }
 
 @layer base {
   body {
-    @apply bg-night text-slate-100;
+    @apply bg-ground text-paper antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ember;
+  }
+}
+
+@layer components {
+  .dusk {
+    background: linear-gradient(var(--color-night), var(--color-dusk) 70%);
+  }
+
+  .afterglow {
+    /* Bright only below 10 degrees, where no text stands. */
+    background: linear-gradient(
+      transparent 25%,
+      --alpha(var(--color-glow) / 45%) 70%,
+      var(--color-glow) calc(100% - 1.4rem),
+      var(--color-horizon)
+    );
+    transition: opacity 600ms ease-out;
+  }
+
+  .mark {
+    @apply absolute size-0 text-sm whitespace-nowrap;
+  }
+
+  .mark::before {
+    @apply absolute size-3 -translate-1/2 rounded-full bg-paper content-[''];
+  }
+
+  .mark-faded::before {
+    @apply bg-dusk ring-2 ring-paper;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-left {
+    animation: reveal-left 900ms ease-out;
+  }
+
+  .reveal-right {
+    animation: reveal-right 900ms ease-out;
+  }
+
+  .mark {
+    animation: appear 400ms ease-out 300ms backwards;
+  }
+}
+
+/* The path is uncovered in the direction in which the satellite flies. */
+@keyframes reveal-left {
+  from {
+    clip-path: inset(-10% 0 -10% 100%);
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
