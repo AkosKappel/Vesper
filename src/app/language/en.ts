@@ -1,3 +1,5 @@
+import type { Target } from '../sky/binoculars';
+
 const DIRECTIONS = [
   'north',
   'north-east',
@@ -87,6 +89,79 @@ export const EN = {
     },
     highlights: 'Brightest passes',
     noPlanets: 'No planet can be seen tonight.',
+  },
+
+  binoculars: {
+    title: 'With binoculars or a camera',
+    darkest: 'The darkest hours',
+    moonless: (from: string, to: string) =>
+      `No Sun and no Moon from ${from} to ${to}: best for faint things and photos of the stars.`,
+    moonlit: 'The Moon is up during all the dark hours. Faint things are hard to see.',
+    milkyWay: (from: string, to: string, where: string) =>
+      `The bright centre of the Milky Way is up from ${from} to ${to} ${where}. Go far from the lights of towns.`,
+    noMilkyWay: 'The bright centre of the Milky Way is not up in the dark, only its fainter part.',
+    jupiter: "Jupiter's moons",
+    jupiterDetail: (time: string) =>
+      `Binoculars held still show them as tiny dots in a line. This is their order around ${time}:`,
+    jupiterMoons: { io: 'Io', europa: 'Europa', ganymede: 'Ganymede', callisto: 'Callisto' },
+    hidden: (name: string) => `${name} is too close to Jupiter to be seen.`,
+    moon: 'The Moon',
+    moonDetail:
+      'Look along the line between light and shadow. The low Sun there makes craters and mountains stand out.',
+    targets: 'Worth finding',
+    best: (time: string, height: string, where: string) => `Best at ${time}, ${height} ${where}.`,
+    onMap: 'On the sky map',
+    things: {
+      pleiades: ['Pleiades', 'A small group of blue stars. The eye sees six, binoculars dozens.'],
+      orionNebula: ['Orion Nebula', "A glowing cloud below Orion's belt, where stars are born."],
+      andromeda: ['Andromeda Galaxy', 'A soft oval patch. Its light left 2.5 million years ago.'],
+      largeCloud: ['Large Magellanic Cloud', 'A small galaxy next to ours, visible by eye.'],
+      smallCloud: ['Small Magellanic Cloud', 'A small galaxy next to ours, visible by eye.'],
+      carinaNebula: ['Carina Nebula', 'Bigger and brighter than the Orion Nebula.'],
+      omegaCentauri: ['Omega Centauri', 'A ball of millions of stars, a round patch of light.'],
+      beehive: ['Beehive', 'A swarm of faint stars that fills the view.'],
+      lagoon: ['Lagoon Nebula', 'A glowing cloud near the centre of the Milky Way.'],
+      hercules: [
+        'Hercules Cluster',
+        'A ball of hundreds of thousands of stars, a small round patch.',
+      ],
+      doubleCluster: ['Double Cluster', 'Two groups of stars side by side in one view.'],
+    } satisfies Record<Target, [string, string]> as Record<Target, [name: string, detail: string]>,
+  },
+
+  skyMap: {
+    title: 'Sky map',
+    open: 'Open the sky map',
+    back: 'Back to tonight',
+    label: (where: string, height: string) =>
+      `Map of the sky, looking ${where}, ${height}. Arrow keys turn it, plus and minus zoom.`,
+    find: 'Find',
+    choose: 'Choose something that is up',
+    solarSystem: 'Moon and planets',
+    constellations: 'Constellations',
+    stars: 'Bright stars',
+    targets: 'For binoculars',
+    time: 'Time',
+    now: 'Now',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    phone: 'Follow my phone',
+    stopPhone: 'Stop following',
+    phoneFailed: 'The phone does not tell where it points.',
+    failed: 'The stars could not be loaded.',
+    hint: 'Drag to look around. Tap a light to learn what it is.',
+    where: (time: string, height: string, where: string) => `At ${time} ${height} ${where}.`,
+    below: (time: string) => `Below the horizon at ${time}.`,
+    star: (constellation: string) => `Star in the constellation ${constellation}.`,
+    brightness: [
+      'One of the brightest stars.',
+      'Easy to see, also from a town.',
+      'Needs a darker place.',
+    ],
+    planet: 'A planet. It shines steadily, stars twinkle.',
+    moon: (percent: number) => `${percent}% of it is lit.`,
+    constellation: ({ meaning }: { name: string; meaning?: string }) =>
+      meaning ? `Constellation, in English: ${meaning}.` : 'Constellation.',
   },
 
   weather: {

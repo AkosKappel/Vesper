@@ -101,6 +101,81 @@ export const SK: Messages = {
     noPlanets: 'Dnes v noci nevidno žiadnu planétu.',
   },
 
+  binoculars: {
+    title: 'S ďalekohľadom alebo fotoaparátom',
+    darkest: 'Najtmavšie hodiny',
+    moonless: (from, to) =>
+      `Bez Slnka aj Mesiaca od ${from} do ${to}: najlepší čas na slabé objekty a fotky hviezd.`,
+    moonlit: 'Mesiac svieti počas všetkých tmavých hodín. Slabé objekty sa hľadajú ťažko.',
+    milkyWay: (from, to, where) =>
+      `Jasný stred Mliečnej cesty je nad obzorom od ${from} do ${to} ${where}. Choď ďaleko od svetiel miest.`,
+    noMilkyWay: 'Jasný stred Mliečnej cesty v tme nevyjde, vidno len jej slabšiu časť.',
+    jupiter: 'Mesiace Jupitera',
+    jupiterDetail: (time) =>
+      `Pevne držaný ďalekohľad ich ukáže ako drobné bodky v rade. Toto je ich poradie okolo ${time}:`,
+    jupiterMoons: { io: 'Io', europa: 'Európa', ganymede: 'Ganymedes', callisto: 'Kallisto' },
+    hidden: (name) => `${name} je priblízko pri Jupiteri, nevidno ho.`,
+    moon: 'Mesiac',
+    moonDetail:
+      'Pozri sa na hranicu svetla a tieňa. Slnko je tam nízko, a tak krátery a pohoria vyniknú.',
+    targets: 'Oplatí sa nájsť',
+    best: (time, height, where) => `Najlepšie o ${time}, ${height} ${where}.`,
+    onMap: 'Na mape oblohy',
+    things: {
+      pleiades: [
+        'Plejády',
+        'Malá skupina modrých hviezd. Okom ich vidno šesť, ďalekohľadom desiatky.',
+      ],
+      orionNebula: [
+        'Hmlovina v Orióne',
+        'Žiariaci oblak pod Oriónovým pásom, kde vznikajú hviezdy.',
+      ],
+      andromeda: ['Galaxia v Androméde', 'Jemná oválna škvrna. Jej svetlo letí 2,5 milióna rokov.'],
+      largeCloud: ['Veľký Magellanov oblak', 'Malá galaxia vedľa našej, viditeľná okom.'],
+      smallCloud: ['Malý Magellanov oblak', 'Malá galaxia vedľa našej, viditeľná okom.'],
+      carinaNebula: ['Hmlovina v Kýle', 'Väčšia a jasnejšia než hmlovina v Orióne.'],
+      omegaCentauri: ['Omega Centauri', 'Guľa z miliónov hviezd, okrúhla svetlá škvrna.'],
+      beehive: ['Jasličky', 'Roj slabých hviezd, ktorý vyplní celý obraz.'],
+      lagoon: ['Hmlovina Lagúna', 'Žiariaci oblak blízko stredu Mliečnej cesty.'],
+      hercules: ['Hviezdokopa v Herkulovi', 'Guľa zo stoviek tisíc hviezd, malá okrúhla škvrna.'],
+      doubleCluster: ['Dvojitá hviezdokopa', 'Dve skupiny hviezd vedľa seba v jednom obraze.'],
+    },
+  },
+
+  skyMap: {
+    title: 'Mapa oblohy',
+    open: 'Otvoriť mapu oblohy',
+    back: 'Späť na dnešnú noc',
+    label: (where, height) =>
+      `Mapa oblohy, pohľad na ${where}, ${height}. Šípky ju otáčajú, plus a mínus približujú.`,
+    find: 'Nájsť',
+    choose: 'Vyber si, čo je nad obzorom',
+    solarSystem: 'Mesiac a planéty',
+    constellations: 'Súhvezdia',
+    stars: 'Jasné hviezdy',
+    targets: 'Pre ďalekohľad',
+    time: 'Čas',
+    now: 'Teraz',
+    zoomIn: 'Priblížiť',
+    zoomOut: 'Oddialiť',
+    phone: 'Podľa telefónu',
+    stopPhone: 'Prestať sledovať',
+    phoneFailed: 'Telefón neprezradil, kam mieri.',
+    failed: 'Hviezdy sa nepodarilo načítať.',
+    hint: 'Potiahnutím sa rozhliadneš. Ťukni na svetlo a zistíš, čo to je.',
+    where: (time, height, where) => `O ${time} ${height} ${where}.`,
+    below: (time) => `O ${time} pod obzorom.`,
+    star: (constellation) => `Hviezda v súhvezdí ${constellation}.`,
+    brightness: [
+      'Jedna z najjasnejších hviezd.',
+      'Dobre viditeľná aj z mesta.',
+      'Treba tmavšie miesto.',
+    ],
+    planet: 'Planéta. Svieti pokojne, hviezdy blikajú.',
+    moon: (percent) => `Osvetlených je ${percent} %.`,
+    constellation: ({ name }) => `Súhvezdie, latinsky ${name}.`,
+  },
+
   weather: {
     title: 'Počasie v noci',
     unknown: 'Predpoveď práve chýba.',

@@ -20,9 +20,9 @@
           <tr>
             <th scope="col" class="py-2 font-normal">{{ text().time }}</th>
             <th scope="col" class="w-2/5 py-2 font-normal">{{ text().clouds }}</th>
-            <th scope="col" class="py-2 text-right font-normal">{{ text().feelsLike }}</th>
-            <th scope="col" class="py-2 text-right font-normal">{{ text().wind }}</th>
-            <th scope="col" class="py-2 text-right font-normal">{{ text().rainShort }}</th>
+            <th scope="col" class="py-2 pl-3 text-right font-normal">{{ text().feelsLike }}</th>
+            <th scope="col" class="py-2 pl-3 text-right font-normal">{{ text().wind }}</th>
+            <th scope="col" class="py-2 pl-3 text-right font-normal">{{ text().rainShort }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-mist/15">
@@ -45,11 +45,11 @@
                   <span class="sr-only">{{ row.layersText }}</span>
                 </span>
               </td>
-              <td class="py-2 text-right">
+              <td class="py-2 pl-3 text-right">
                 {{ row.feelsLike === null ? '' : row.feelsLike + '°' }}
               </td>
-              <td class="py-2 text-right">{{ row.wind }}</td>
-              <td class="py-2 text-right">{{ row.rain === null ? '' : row.rain + '%' }}</td>
+              <td class="py-2 pl-3 text-right">{{ row.wind }}</td>
+              <td class="py-2 pl-3 text-right">{{ row.rain === null ? '' : row.rain + '%' }}</td>
             </tr>
           }
         </tbody>

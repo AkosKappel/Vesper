@@ -77,8 +77,8 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
 | W-01 | The night's weather by the hour | 🔴 P1 | ✅ Done | 2026-12-27. A few sentences, and a table of clouds in three layers, felt temperature, wind and rain folded away below. |
-| W-02 | Sky map | 🔴 P1 | ⬜ To do | Own page at `/sky`: drag, zoom, time slider, constellations, names on tap, compass of the phone. |
-| W-03 | With binoculars or a camera | 🟠 P2 | ⬜ To do | Jupiter's moons, darkest hours, Milky Way, easy targets. |
+| W-02 | Sky map | 🔴 P1 | ✅ Done | 2026-12-27. Own page at `/sky`: drag, zoom, time slider, constellations with Slovak names, a list to find things, names on tap, the phone's compass. Drawn on a canvas, because more than a thousand lights move with the finger (DEC-18). |
+| W-03 | With binoculars or a camera | 🟠 P2 | ✅ Done | 2026-12-27. Jupiter's moons (agree with Horizons), the hours without the Moon, the centre of the Milky Way, and up to four easy targets that open on the sky map. |
 
 ## Ideas
 

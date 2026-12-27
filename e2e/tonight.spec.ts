@@ -64,6 +64,40 @@ test.describe('online', () => {
     );
   });
 
+  test('the sky map leads to a star', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await page.getByRole('link', { name: 'Open the sky map' }).click();
+    const map = page.getByRole('application');
+    await expect(map).toHaveAccessibleName(/looking south/);
+    await page.getByLabel('Time').fill('480');
+    await page.getByLabel('Find').selectOption({ label: 'Sirius' });
+
+    await expect(page.locator('main')).toContainText('Star in the constellation Canis Major.');
+    await expect(page.locator('main')).toContainText('At 00:03 halfway up in the south.');
+    await expectAccessible(page);
+
+    // The star is in the middle now. A tap beside it lets go, a tap on it takes it again.
+    const { width, height } = (await map.boundingBox())!;
+    await map.click({ position: { x: 5, y: height - 5 } });
+    await expect(page.getByRole('heading', { name: 'Sirius' })).toBeHidden();
+    await map.click({ position: { x: width / 2, y: height / 2 } });
+    await expect(page.getByRole('heading', { name: 'Sirius' })).toBeVisible();
+
+    await map.focus();
+    for (let step = 0; step < 12; step++) await page.keyboard.press('ArrowRight');
+    await expect(map).not.toHaveAccessibleName(/looking south,/);
+  });
+
+  test('a target for binoculars opens on the map at its best time', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await page.getByRole('link', { name: /On the sky map.*Pleiades/ }).click();
+
+    await expect(page.getByRole('heading', { name: 'Pleiades' })).toBeVisible();
+    await expect(page.getByLabel('Find')).toHaveValue('pleiades');
+    await page.getByRole('link', { name: 'Back to tonight' }).click();
+    await expect(page.locator('app-sky-view')).toBeVisible();
+  });
+
   test('a seen pass is remembered', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-28T04:12:00Z'));
     await page.goto(BRATISLAVA);

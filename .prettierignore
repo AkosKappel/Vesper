@@ -3,3 +3,4 @@
 pnpm-lock.yaml
 pnpm-workspace.yaml
 worker-configuration.d.ts
+public/stars.json

@@ -45,9 +45,11 @@ Folders appear when they are needed.
 ```text
 src/app/
   tonight/   main page and its sections
+  sky-map/   the sky map: what is where (sky-scene.ts), drawing it (draw-sky.ts), moving it
   sky/       calculations: night, passes, visibility, verdict, events. No Angular, no network.
              calculations.worker.ts runs the slow ones in the Web Worker
   language/  English and Slovak texts, and the switch between them
+  phone-aim.ts where the camera of a phone points
   place/     choosing, checking and remembering a place
   data/      services that fetch and check outside data
   calendar/  the .ics file and its button
@@ -83,7 +85,7 @@ Agreed, added when first needed:
 
 `satellite.js` also carries a WebAssembly version that Vesper does not use. It refers to Node modules, which `externalDependencies` in `angular.json` leaves alone. The build contains two extra files that no page loads.
 
-The sky chart is plain SVG. There is no component or chart library.
+The sky chart is plain SVG, the sky map a canvas ([DEC-18](DECISIONS.md#dec-18-the-sky-map-is-drawn-on-a-canvas)). It is loaded after the main page. There is no component or chart library.
 
 ## Risks
 

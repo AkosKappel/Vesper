@@ -1,5 +1,5 @@
-@if (available) {
-  @if (state() === 'on') {
+@if (phone.available) {
+  @if (phone.state() === 'on') {
     <div class="flex max-w-md items-center gap-4 rounded-2xl bg-dusk p-4">
       <span
         aria-hidden="true"
@@ -23,15 +23,17 @@
         <p role="status" class="text-xl font-semibold">{{ (step() && text()[step()!]) || '…' }}</p>
         <p class="text-sm text-mist">{{ text().hint }}</p>
       </div>
-      <button type="button" class="button-quiet" (click)="stop()">{{ text().stop }}</button>
+      <button type="button" class="button-quiet" (click)="phone.stop()">{{ text().stop }}</button>
     </div>
   } @else {
-    <button type="button" class="button-quiet" (click)="start()">
+    <button type="button" class="button-quiet" (click)="phone.start()">
       <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
         <path d="M12 2 5 21l7-4.5L19 21z" />
       </svg>
       {{ text().start }}
     </button>
-    <p role="alert" class="text-sm text-mist">{{ state() === 'failed' ? text().failed : '' }}</p>
+    <p role="alert" class="text-sm text-mist">
+      {{ phone.state() === 'failed' ? text().failed : '' }}
+    </p>
   }
 }

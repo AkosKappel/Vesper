@@ -75,3 +75,7 @@ Addresses carry no language: a shared link opens in the reader's own.
 ## DEC-17: One rule for what belongs in Vesper
 
 2026-12-27, owner. The specification excluded a star map, weather and telescopes because other apps have them. The owner did not agree. Now a feature belongs here if it helps someone see something in the sky. The sky map got its own page, so that the answer for tonight stays short.
+
+## DEC-18: The sky map is drawn on a canvas
+
+2026-12-27. The chart on the main page is SVG. The map moves about a thousand stars and all constellation lines with the finger, which would be thousands of changed elements for each frame. A canvas draws them in one go. It has no elements to read out, so the list of everything that is up and the text below it are its accessible version.

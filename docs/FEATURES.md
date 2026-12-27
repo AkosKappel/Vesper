@@ -22,6 +22,9 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Starlink trains](#starlink-trains) | 4 | Shipped | L-10 |
 | [Space station now](#space-station-now) | 4 | Shipped | L-13 |
 | [Share, find and remember a pass](#share-find-and-remember-a-pass) | 4 | Shipped | L-16 to L-18 |
+| [Weather by the hour](#weather-by-the-hour) | 5 | Shipped | W-01 |
+| [Sky map](#sky-map) | 5 | Shipped | W-02 |
+| [Binoculars and camera](#binoculars-and-camera) | 5 | Shipped | W-03 |
 
 ## Place
 
@@ -123,3 +126,27 @@ A world map with the space station, its next trip around the Earth, the night si
 - **Find:** on a phone, an arrow leads to the satellite or to where it will appear.
 - **Remember:** after a bright pass the page asks whether it was seen, and keeps a list in the browser.
 - One or two sentences explain what the best known satellites are.
+
+## Weather by the hour
+
+What the night is like outside, in a few sentences: the clearest hours, thin clouds, rain, fog, cold and wind. A table with every hour is folded away below.
+
+- The clearest hours are the longest stretch that is about as clear as the best hour. When every hour is covered, the text says so.
+- Only the night counts, and only what is left of it.
+
+## Sky map
+
+The whole sky of the place on its own page: stars, constellations, Moon, planets and targets for binoculars.
+
+- Drag, pinch, wheel, buttons or keys move it. A slider goes through the night, and "Now" follows the clock.
+- A tap or the list tells what a light is and where it stands. The list holds only what is up and is the way in for those who cannot see the map.
+- On a phone, the map can follow where the camera points.
+- Stars down to magnitude 4.6, about what the eye sees outside a town. Twilight hides the faint ones.
+- A link can name what to show and when (`show`, `at`).
+
+## Binoculars and camera
+
+For those who want more than the naked eye: the hours without Sun and Moon, the bright centre of the Milky Way, Jupiter's moons in their order, and up to four targets with their best time.
+
+- The headline never recommends these.
+- Jupiter's moons are drawn along one line. In truth they stand up to two radii of Jupiter above or below it.

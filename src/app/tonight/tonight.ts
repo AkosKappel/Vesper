@@ -21,15 +21,16 @@ import { satelliteResource } from '../data/satellites';
 import { spaceWeatherResource } from '../data/space-weather';
 import { Language } from '../language/language';
 import { LanguageSwitch } from '../language/language-switch';
-import { fromParams, Place } from '../place/place';
+import { fromParams, Place, toParams } from '../place/place';
 import { auroraDuring } from '../sky/aurora';
 import { moonDuring, planetsDuring } from '../sky/bodies';
-import { Night, nightAt, NoNight } from '../sky/night';
+import { nightAt, sameNight } from '../sky/night';
 import { isSamePass, Pass, PassForecast } from '../sky/pass';
 import { Calculator } from '../sky/calculator';
 import { bestPass, verdict } from '../sky/verdict';
 import { about, calendarDay, clock, instruction, isHighlight, passName } from '../sky/words';
 import { Asteroids } from './asteroids';
+import { Binoculars } from './binoculars';
 import { ComingNights } from './coming-nights';
 import { NightTimeline } from './night-timeline';
 import { PassFinder } from './pass-finder';
@@ -45,12 +46,10 @@ import { SkyView } from './sky-view';
 /** Predictions from older orbits can be wrong by minutes. */
 const OLD_DATA = 3 * 86_400_000;
 
-const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
-  'dark' in a && 'dark' in b && Math.abs(a.start.getTime() - b.start.getTime()) < 60_000;
-
 @Component({
   imports: [
     Asteroids,
+    Binoculars,
     CalendarButton,
     PassCountdown,
     PassFinder,
@@ -175,6 +174,7 @@ export class Tonight {
     ),
   );
 
+  protected readonly toParams = toParams;
   protected readonly passName = passName;
   protected readonly about = about;
   /** A shared link can name a pass. */

@@ -58,18 +58,30 @@ export interface Moon {
   showing: Showing | null;
 }
 
-/**
- * When a body is at least 10 degrees high. If it sets and rises again in one night, which happens
- * far in the north, only the longer stretch counts.
- */
-function showing(body: Light, { start, end }: Span, place: Coordinates): Showing | null {
-  const stretches: SkyPoint[][] = [[]];
+/** The longest unbroken row of values within a span, in steps of five minutes. */
+export function longest<T>({ start, end }: Span, valueAt: (time: Date) => T | null): T[] {
+  const stretches: T[][] = [[]];
   for (let time = start.getTime(); time <= end.getTime(); time += STEP) {
-    const point = positionOf(body, new Date(time), place);
-    if (point.altitude >= LOWEST) stretches[0].push(point);
+    const value = valueAt(new Date(time));
+    if (value !== null) stretches[0].push(value);
     else if (stretches[0].length) stretches.unshift([]);
   }
-  const track = stretches.reduce((best, next) => (next.length > best.length ? next : best));
+  return stretches.reduce((best, next) => (next.length > best.length ? next : best));
+}
+
+/**
+ * When something is high enough. If it sets and rises again in one night, which happens far in
+ * the north, only the longer stretch counts.
+ */
+export function showing(
+  locate: (time: Date) => SkyPoint,
+  span: Span,
+  lowest = LOWEST,
+): Showing | null {
+  const track = longest(span, (time) => {
+    const point = locate(time);
+    return point.altitude >= lowest ? point : null;
+  });
   if (!track.length) return null;
   return {
     start: track[0].time,
@@ -81,7 +93,7 @@ function showing(body: Light, { start, end }: Span, place: Coordinates): Showing
 /** The planets that can be seen while it is dark, brightest first. */
 export function planetsDuring(dark: Span, place: Coordinates): PlanetShowing[] {
   return PLANETS.flatMap((planet) => {
-    const stretch = showing(planet, dark, place);
+    const stretch = showing((time) => positionOf(planet, time, place), dark);
     if (!stretch) return [];
     const { time } = stretch.highest;
     const near = (['Moon', ...PLANETS] as const).find(
@@ -112,7 +124,7 @@ export function moonDuring(night: Span, place: Coordinates): Moon {
     lit: Illumination(Body.Moon, middle).phase_fraction,
     rise: crossing(1),
     set: crossing(-1),
-    showing: showing('Moon', night, place),
+    showing: showing((time) => positionOf('Moon', time, place), night),
   };
 }
 

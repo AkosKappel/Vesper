@@ -118,6 +118,13 @@
         [clouds]="clouds()"
         [aurora]="aurora()"
       />
+      <a
+        routerLink="/sky"
+        [queryParams]="toParams(place())"
+        class="button-quiet mx-5 mt-6 w-fit sm:mx-8"
+      >
+        {{ messages().skyMap.open }}
+      </a>
       <app-night-weather
         class="block px-5 pt-14 sm:px-8"
         [night]="night"
@@ -125,6 +132,17 @@
         [timeZone]="place().timeZone"
         [weather]="forecast()"
       />
+
+      @if (night.dark && night.dark.end > now()) {
+        <app-binoculars
+          class="block px-5 pt-14 sm:px-8"
+          [dark]="night.dark"
+          [now]="now()"
+          [place]="place()"
+          [moon]="moon()!"
+          [planets]="planets()"
+        />
+      }
 
       <div class="grid gap-14 px-5 pt-14 sm:px-8 lg:grid-cols-2 lg:gap-10">
         @if (satellites.hasValue()) {

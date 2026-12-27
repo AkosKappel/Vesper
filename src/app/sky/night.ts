@@ -70,3 +70,7 @@ function darkness({ start, end }: Span, place: Coordinates): Span | null {
   const from = sunAltitude(start, place) < DARK ? start : crossing(-1, start);
   return from && { start: from, end: crossing(1, from) ?? end };
 }
+
+/** Calculated twice, a night can differ by a few milliseconds. */
+export const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
+  'dark' in a && 'dark' in b && Math.abs(a.start.getTime() - b.start.getTime()) < 60_000;

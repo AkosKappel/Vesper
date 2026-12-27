@@ -1,0 +1,124 @@
+<div class="flex h-dvh flex-col">
+  <header class="flex items-center justify-between gap-3 px-5 py-2 sm:px-8">
+    <a routerLink="/" [queryParams]="toParams(place())" class="flex min-h-11 items-center gap-2">
+      <svg aria-hidden="true" viewBox="0 0 12 12" class="size-3 fill-none stroke-mist">
+        <path d="M7.5 2 3.5 6 7.5 10" stroke-width="1.75" stroke-linecap="round" />
+      </svg>
+      {{ text().back }}
+    </a>
+    <h1 class="truncate font-semibold">{{ text().title }}</h1>
+  </header>
+
+  <main class="flex min-h-0 grow flex-col">
+    <div class="relative min-h-40 grow">
+      <canvas
+        #sky
+        role="application"
+        tabindex="0"
+        class="absolute inset-0 size-full cursor-grab touch-none -outline-offset-2 active:cursor-grabbing"
+        [attr.aria-label]="label()"
+        (pointerdown)="press($event)"
+        (pointermove)="drag($event)"
+        (pointerup)="release($event)"
+        (pointercancel)="release($event)"
+        (wheel)="wheel($event)"
+        (keydown)="key($event)"
+      ></canvas>
+      <div class="absolute top-3 right-3 grid gap-2 sm:right-6">
+        <button
+          type="button"
+          class="grid size-11 place-items-center rounded-full bg-ground/80 text-2xl leading-none ring-1 ring-mist/40 transition-colors hover:bg-dusk"
+          [attr.aria-label]="text().zoomIn"
+          (click)="zoom(0.75)"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          class="grid size-11 place-items-center rounded-full bg-ground/80 text-2xl leading-none ring-1 ring-mist/40 transition-colors hover:bg-dusk"
+          [attr.aria-label]="text().zoomOut"
+          (click)="zoom(1.33)"
+        >
+          −
+        </button>
+      </div>
+    </div>
+
+    <div class="grid gap-3 px-5 pt-3 pb-5 sm:px-8 sm:grid-cols-2 sm:items-center lg:gap-10">
+      <div aria-live="polite" class="min-h-18">
+        @if (selected(); as object) {
+          <h2 class="text-lg font-semibold">{{ object.name }}</h2>
+          <p class="text-pretty text-mist">{{ object.detail }} {{ object.where }}</p>
+        } @else {
+          <p class="text-pretty text-mist">
+            {{
+              stars.error()
+                ? text().failed
+                : phone.state() === 'failed'
+                  ? text().phoneFailed
+                  : text().hint
+            }}
+          </p>
+        }
+      </div>
+
+      <div class="grid gap-2">
+        <div class="flex items-center gap-3">
+          <label for="time" class="sr-only">{{ text().time }}</label>
+          <output for="time" class="w-12 font-semibold text-ember tabular-nums">
+            {{ timeText() }}
+          </output>
+          <input
+            #time
+            id="time"
+            type="range"
+            min="0"
+            step="5"
+            class="h-11 min-w-0 grow accent-ember"
+            [max]="range().minutes"
+            [value]="minute()"
+            [attr.aria-valuetext]="timeText()"
+            (input)="setMinute(time.value)"
+          />
+          <button
+            type="button"
+            class="button-quiet disabled:opacity-50"
+            [disabled]="!canBeNow()"
+            (click)="toNow()"
+          >
+            {{ text().now }}
+          </button>
+        </div>
+        <div class="flex items-center gap-3">
+          <label for="find" class="sr-only">{{ text().find }}</label>
+          <select
+            #target
+            id="find"
+            class="h-11 min-w-0 grow rounded-full bg-ground px-4 text-sm ring-1 ring-mist/40"
+            (change)="find(target.value)"
+          >
+            <option value="" disabled [selected]="!selected()">{{ text().choose }}</option>
+            @for (group of groups(); track group.title) {
+              <optgroup [label]="group.title">
+                @for (object of group.objects; track object.id) {
+                  <option [value]="object.id" [selected]="object.id === selected()?.id">
+                    {{ object.name }}
+                  </option>
+                }
+              </optgroup>
+            }
+          </select>
+          @if (phone.available) {
+            <button
+              type="button"
+              class="button-quiet"
+              (click)="phone.state() === 'on' ? phone.stop() : phone.start()"
+            >
+              {{ phone.state() === 'on' ? text().stopPhone : text().phone }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

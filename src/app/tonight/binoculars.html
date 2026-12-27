@@ -1,0 +1,64 @@
+<section aria-labelledby="binoculars">
+  <h2 id="binoculars" class="text-2xl font-semibold tracking-tight">{{ text().title }}</h2>
+
+  <div class="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-10">
+    <div>
+      <h3 class="font-semibold">{{ text().darkest }}</h3>
+      <p class="mt-1 text-pretty text-mist">{{ darkest() }}</p>
+      @if (moonShadows()) {
+        <h3 class="mt-6 font-semibold">{{ text().moon }}</h3>
+        <p class="mt-1 text-pretty text-mist">{{ text().moonDetail }}</p>
+      }
+    </div>
+
+    @if (jupiter(); as view) {
+      <div>
+        <h3 class="font-semibold">{{ text().jupiter }}</h3>
+        <p class="mt-1 text-pretty text-mist">{{ text().jupiterDetail(view.time) }}</p>
+        <p class="sr-only">{{ jupiterText() }}</p>
+        <div
+          aria-hidden="true"
+          class="relative mt-3 h-24 overflow-hidden rounded-2xl bg-night text-xs text-mist ring-1 ring-mist/15"
+        >
+          <span
+            class="absolute top-1/2 left-1/2 size-4 -translate-1/2 rounded-full bg-horizon"
+          ></span>
+          @for (moon of view.moons; track moon.name) {
+            <span class="absolute top-1/2 size-0" [style.left.%]="moon.left">
+              <span class="absolute size-1.5 -translate-1/2 rounded-full bg-paper"></span>
+              <span
+                class="absolute -translate-x-1/2"
+                [class.bottom-2]="moon.above"
+                [class.top-2]="!moon.above"
+              >
+                {{ moon.name }}
+              </span>
+            </span>
+          }
+        </div>
+        @for (sentence of view.hidden; track sentence) {
+          <p class="mt-2 text-sm text-mist">{{ sentence }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  @if (targets().length) {
+    <h3 class="mt-8 font-semibold">{{ text().targets }}</h3>
+    <ul class="mt-3 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+      @for (target of targets(); track target.id) {
+        <li>
+          <p class="font-medium">{{ target.name }}</p>
+          <p class="text-sm text-pretty text-mist">{{ target.detail }} {{ target.best }}</p>
+          <a
+            routerLink="/sky"
+            [queryParams]="target.link"
+            class="flex min-h-11 w-fit items-center text-sm font-medium text-ember underline underline-offset-4"
+          >
+            {{ text().onMap }}<span class="sr-only">: {{ target.name }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>
