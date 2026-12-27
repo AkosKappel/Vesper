@@ -35,6 +35,20 @@ const ASTEROIDS = [
   },
 ];
 
+const COMETS = [
+  {
+    name: 'C/2026 A2 (Bok)',
+    eccentricity: 0.99766,
+    perihelion: 1.93778,
+    perihelionTime: 2461396.85,
+    inclination: 82.306,
+    node: 206.588,
+    argument: 155.938,
+    magnitude: 9.4,
+    slope: 11.5,
+  },
+];
+
 /** Saved answers instead of outside services, a fixed evening, and no errors in the console. */
 export const test = base.extend<{ cloudCover: number }>({
   cloudCover: [0, { option: true }],
@@ -50,6 +64,26 @@ export const test = base.extend<{ cloudCover: number }>({
     await context.route('https://services.swpc.noaa.gov/**', (route) =>
       route.fulfill({ json: [{ time_tag: '2026-12-27T18:00:00', kp: 8 }] }),
     );
+    await context.route('**/xray-flares-7-day.json', (route) =>
+      route.fulfill({
+        json: [{ max_time: '2026-12-26T14:05:00Z', max_class: 'X1.2', max_xrlong: 1.2e-4 }],
+      }),
+    );
+    await context.route('**/solar_regions.json', (route) =>
+      route.fulfill({
+        json: [
+          {
+            observed_date: '2026-12-27',
+            region: 4598,
+            latitude: 17,
+            longitude: 4,
+            number_spots: 4,
+            area: 90,
+          },
+        ],
+      }),
+    );
+    await context.route('**/api/comets', (route) => route.fulfill({ json: COMETS }));
     await context.route('**/ovation_aurora_latest.json', (route) =>
       route.fulfill({ json: { coordinates: [[20, 68, 60]] } }),
     );

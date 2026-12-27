@@ -34,6 +34,7 @@ import { about, calendarDay, clock, instruction, isHighlight, passName } from '.
 import { Asteroids } from './asteroids';
 import { Binoculars } from './binoculars';
 import { ComingNights } from './coming-nights';
+import { FlareWarning } from './flare-warning';
 import { NightTimeline } from './night-timeline';
 import { PassFinder } from './pass-finder';
 import { PassCountdown } from './pass-countdown';
@@ -56,6 +57,7 @@ const OLD_DATA = 3 * 86_400_000;
     PassFinder,
     ComingNights,
     SkyEvents,
+    FlareWarning,
     Footer,
     Icon,
     NightTimeline,

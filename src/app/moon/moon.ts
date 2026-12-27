@@ -12,6 +12,7 @@ import { gainedDaylight, nextSeason, Stretch, sunDay } from '../sky/sun';
 import { calendarDay, clock, fullDay, height } from '../sky/words';
 import { MoonPhase } from './moon-phase';
 import { MoonGuide } from './moon-guide';
+import { SunPicture } from './sun-picture';
 
 const DAY = 86_400_000;
 const HOUR = 3_600_000;
@@ -23,7 +24,7 @@ const FAR = 400_000;
 
 /** The Moon and the Sun at a place: today, and the Moon on each of the next days. */
 @Component({
-  imports: [Footer, Icon, MoonPhase, MoonGuide],
+  imports: [Footer, Icon, MoonPhase, MoonGuide, SunPicture],
   selector: 'app-moon',
   templateUrl: './moon.html',
 })
@@ -164,12 +165,6 @@ export class Moon {
     const midnight = this.sunDay().noon.getTime() - DAY / 2;
     return ((this.now().getTime() - midnight) / DAY) * 100;
   });
-
-  /** NASA replaces the picture several times an hour. */
-  protected readonly sunPicture = computed(
-    () => `https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIC.jpg?${this.hour()}`,
-  );
-  protected readonly sunFailed = signal(false);
 
   constructor() {
     const title = inject(Title);

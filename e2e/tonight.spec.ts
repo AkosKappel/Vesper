@@ -116,6 +116,22 @@ test.describe('online', () => {
     await expect(page.locator('main')).toContainText('Our star.');
   });
 
+  test('a comet is found on the sky map', async ({ page }) => {
+    await page.goto(BRATISLAVA.replace('/?', '/sky?'));
+    await page.getByRole('combobox', { name: 'Find' }).fill('bok');
+    await expect(page.getByRole('option', { name: 'Bok' })).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toContainText('too faint now, even for binoculars');
+  });
+
+  test('a strong flare leads to the spots of the Sun', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await expect(page.locator('app-flare-warning')).toContainText('strength X1.2 on 26 December');
+    await page.getByRole('link', { name: 'See the Sun today' }).click();
+    await expect(page.locator('app-sun-picture')).toContainText('Group 4598: 4 spots');
+    await expectAccessible(page);
+  });
+
   test('a target for binoculars opens on the map at its best time', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.getByRole('link', { name: /On the sky map.*Pleiades/ }).click();

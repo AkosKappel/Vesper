@@ -207,9 +207,22 @@ export const EN = {
       september: 'September equinox, day and night are equal',
       december: 'December solstice, shortest day in the north',
     },
-    sunAlt: 'The disc of the Sun, photographed today',
-    sunCaption:
-      "The Sun in the last hours, seen by NASA's SDO satellite. Dark dots are sunspots, many of them larger than the Earth. Never look at the Sun itself.",
+  },
+
+  sunActivity: {
+    alt: 'The disc of the Sun, photographed today',
+    caption:
+      "The Sun in the last hours, seen by NASA's SDO satellite. Never look at the Sun itself.",
+    groups: 'Sunspots today',
+    /** `earths`: how many times the Earth would fit into it, rounded. */
+    group: (region: number, spots: number, earths: number) =>
+      `Group ${region}: ${spots === 1 ? '1 spot' : `${spots} spots`}, ${earths < 1 ? 'smaller than' : earths === 1 ? 'about as large as' : `about ${earths} times as large as`} the Earth`,
+    strongest: (name: string, level: number) =>
+      `Strongest flare of the last seven days: ${name}, ${['a quiet week', 'nothing unusual', 'a strong one'][level]}.`,
+    warning: 'Strong flare on the Sun',
+    detail: (name: string, time: string) =>
+      `The Sun flared up with strength ${name} on ${time}. If it threw a cloud of particles our way, polar lights can reach farther than usual one to three days later.`,
+    open: 'See the Sun today',
   },
 
   explore: {

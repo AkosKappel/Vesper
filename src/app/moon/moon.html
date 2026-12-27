@@ -67,51 +67,36 @@
 
     <section aria-labelledby="sun" class="panel reveal">
       <h2 id="sun" class="title"><app-icon name="sun" />{{ text().sun }}</h2>
-      <div class="mt-4 grid gap-8" [class.md:grid-cols-[3fr_1fr]]="!sunFailed()">
-        <div>
-          <p class="text-xl font-semibold">{{ sun().headline }}</p>
-          <p class="text-mist">{{ sun().change }}</p>
-          <div aria-hidden="true" class="relative mt-4 h-5 overflow-hidden rounded-full bg-night">
-            @for (bar of bars(); track bar.color) {
-              <span
-                class="absolute inset-y-0"
-                [class]="bar.color"
-                [style.left.%]="bar.left"
-                [style.width.%]="bar.width"
-              ></span>
-            }
+      <div class="mt-4">
+        <p class="text-xl font-semibold">{{ sun().headline }}</p>
+        <p class="text-mist">{{ sun().change }}</p>
+        <div aria-hidden="true" class="relative mt-4 h-5 overflow-hidden rounded-full bg-night">
+          @for (bar of bars(); track bar.color) {
             <span
-              class="absolute inset-y-0 w-1 -translate-x-1/2 bg-paper ring-2 ring-ground"
-              [style.left.%]="nowAt()"
+              class="absolute inset-y-0"
+              [class]="bar.color"
+              [style.left.%]="bar.left"
+              [style.width.%]="bar.width"
             ></span>
-          </div>
-          <dl class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            @for (fact of sun().facts; track fact.name) {
-              <div>
-                <dt class="flex items-center gap-3 text-sm text-mist">
-                  <app-icon class="text-ember" [name]="fact.icon" />{{ fact.name }}
-                </dt>
-                <dd class="pl-8 font-medium tabular-nums">{{ fact.value }}</dd>
-              </div>
-            }
-          </dl>
+          }
+          <span
+            class="absolute inset-y-0 w-1 -translate-x-1/2 bg-paper ring-2 ring-ground"
+            [style.left.%]="nowAt()"
+          ></span>
         </div>
-        @if (!sunFailed()) {
-          <figure class="mx-auto max-w-56">
-            <img
-              class="aspect-square w-full mix-blend-screen"
-              width="512"
-              height="512"
-              loading="lazy"
-              [src]="sunPicture()"
-              [alt]="text().sunAlt"
-              (error)="sunFailed.set(true)"
-            />
-            <figcaption class="mt-2 text-sm text-pretty text-mist">
-              {{ text().sunCaption }}
-            </figcaption>
-          </figure>
-        }
+        <dl class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          @for (fact of sun().facts; track fact.name) {
+            <div>
+              <dt class="flex items-center gap-3 text-sm text-mist">
+                <app-icon class="text-ember" [name]="fact.icon" />{{ fact.name }}
+              </dt>
+              <dd class="pl-8 font-medium tabular-nums">{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+        <app-sun-picture
+          class="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-[20rem_1fr] md:items-center"
+        />
       </div>
     </section>
   </div>

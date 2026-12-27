@@ -105,6 +105,7 @@
     }
 
     @if (!loading()) {
+      <app-flare-warning class="empty:hidden" [timeZone]="place().timeZone" />
       @if (realNight(); as night) {
         <app-night-timeline
           class="reveal"

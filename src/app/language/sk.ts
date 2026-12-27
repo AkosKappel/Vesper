@@ -220,9 +220,21 @@ export const SK: Messages = {
       september: 'Septembrová rovnodennosť, deň a noc sú rovnaké',
       december: 'Decembrový slnovrat, na severe najkratší deň',
     },
-    sunAlt: 'Slnečný kotúč na dnešnej fotografii',
-    sunCaption:
-      'Slnko v posledných hodinách očami družice SDO agentúry NASA. Tmavé bodky sú slnečné škvrny, mnohé väčšie než Zem. Do samotného Slnka sa nikdy nepozeraj.',
+  },
+
+  sunActivity: {
+    alt: 'Slnečný kotúč na dnešnej fotografii',
+    caption:
+      'Slnko v posledných hodinách očami družice SDO agentúry NASA. Do samotného Slnka sa nikdy nepozeraj.',
+    groups: 'Dnešné slnečné škvrny',
+    group: (region, spots, earths) =>
+      `Skupina ${region}: ${spots} ${spots === 1 ? 'škvrna' : spots < 5 ? 'škvrny' : 'škvŕn'}, ${earths < 1 ? 'menšia než' : earths === 1 ? 'asi taká veľká ako' : `asi ${earths}-krát väčšia než`} Zem`,
+    strongest: (name, level) =>
+      `Najsilnejšia erupcia za sedem dní: ${name}, ${['pokojný týždeň', 'nič nezvyčajné', 'silná'][level]}.`,
+    warning: 'Silná erupcia na Slnku',
+    detail: (name, time) =>
+      `Na Slnku nastala erupcia so silou ${name}: ${time}. Ak k nám vyvrhla oblak častíc, polárna žiara môže o jeden až tri dni siahať ďalej než zvyčajne.`,
+    open: 'Pozrieť dnešné Slnko',
   },
 
   explore: {

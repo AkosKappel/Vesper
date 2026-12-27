@@ -100,6 +100,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | G-03 | The sky of any day | 🔴 P1 | ✅ Done | 2026-12-27. From idea I-19. Day and time at the place, 1900 to 2100, with a link to share. |
 | G-04 | City lights, polar lights and tonight's satellites on the globe | 🔴 P1 | ✅ Done | 2026-12-27. From ideas I-21, I-22 and I-25. A chosen pass sets the globe to its time and shows the shadow of the Earth. |
 | G-05 | Comets on the sky map | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-23. The five that will be brightest within a year, with their way for 60 days. Checked against JPL Horizons. None is bright now, and the text says so. |
+| G-06 | Sunspot groups and strong flares | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-24. Numbered circles on the picture of the Sun, and a panel on the main page for three days after a flare of M5 or stronger. |
 
 ## Ideas
 
@@ -111,7 +112,6 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | I-08 | Rocket launches | Medium | Medium | Launch Library 2 (checked). Few requests per hour are allowed, so through the scheduled job |
 | **During the pass** | | | | |
 | I-01 | Notification before a pass | High | Large | Web push needs stored subscriptions and a schedule per place. Calendar export (L-02) covers most of it |
-| I-24 | Sunspots and flares | Medium | Small | Numbered groups on the picture of the Sun, and a warning after a strong flare. NOAA (checked) |
 | **Planning** | | | | |
 | I-26 | Subscribed calendar | High | Medium | One address for a calendar app that always holds the coming passes. The Worker would calculate them, which may not fit into 10 ms |
 | I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
