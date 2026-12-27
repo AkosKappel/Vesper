@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { CloudForecast, cloudCoverAt } from '../data/clouds';
+import { Hourly, valueAt } from '../data/weather';
 import { Language } from '../language/language';
 import { Moon, PlanetShowing } from '../sky/bodies';
 import { Aurora } from '../sky/aurora';
@@ -23,7 +23,7 @@ export class NightTimeline {
   readonly moon = input.required<Moon>();
   readonly planets = input.required<PlanetShowing[]>();
   readonly passes = input.required<Pass[]>();
-  readonly clouds = input.required<CloudForecast | undefined>();
+  readonly clouds = input.required<Hourly | undefined>();
   readonly aurora = input.required<Aurora | null>();
 
   protected readonly messages = inject(Language).messages;
@@ -50,7 +50,7 @@ export class NightTimeline {
     const { start, end } = this.night();
     const hours = [];
     for (let time = Math.floor(start.getTime() / HOUR) * HOUR; time < end.getTime(); time += HOUR) {
-      const cover = cloudCoverAt(forecast, new Date(time));
+      const cover = valueAt(forecast, new Date(time));
       const from = this.across(new Date(time));
       if (cover !== null) {
         hours.push({

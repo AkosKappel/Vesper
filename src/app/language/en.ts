@@ -146,6 +146,7 @@ export const EN = {
     fainter: 'Fainter satellites',
     fainterDetail:
       'Most look like an ordinary star that moves. You need a dark place and a little patience.',
+    feelsLike: (degrees: number) => `It will feel like ${degrees} °C outside.`,
     updated: (time: string) => `Orbits from ${time}.`,
     offline: 'You are offline. This is the last saved forecast.',
     old: 'They are several days old, so times may be off by minutes.',
@@ -163,6 +164,7 @@ export const EN = {
     title: 'The coming nights',
     note: 'The best space station pass of each night. Times can still shift by a few minutes.',
     none: 'No space station',
+    best: 'Best chance',
   },
 
   events: {

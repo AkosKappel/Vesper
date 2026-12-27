@@ -29,7 +29,7 @@ While developing, work with a saved file, not with the live address.
 
 | Address | For |
 | --- | --- |
-| `https://api.open-meteo.com/v1/forecast` with `hourly=cloud_cover`, `timeformat=unixtime` | Clouds |
+| `https://api.open-meteo.com/v1/forecast` with `hourly=cloud_cover,apparent_temperature`, `timeformat=unixtime` | Clouds, felt temperature |
 | `https://geocoding-api.open-meteo.com/v1/search` | Place search, with the time zone of each place |
 
 [Terms](https://open-meteo.com/en/terms): free for non-commercial use, below 10,000 requests a day, 5,000 an hour and 600 a minute. It must be credited.

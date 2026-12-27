@@ -72,6 +72,7 @@ describe('app', () => {
         hourly: {
           time: [16, 17, 18, 19].map((hour) => Date.UTC(2026, 11, 27, hour) / 1000),
           cloud_cover: [percent, percent, percent, percent],
+          apparent_temperature: [-1, -2.6, -3, -4],
         },
       });
   const answerSatellites = () =>
@@ -98,6 +99,7 @@ describe('app', () => {
     expect(page.querySelector('h1')?.textContent).toBe('Step outside at 17:42.');
     expect(page.querySelectorAll('app-pass-list li')).toHaveLength(2);
     expect(page.querySelector('app-pass-countdown')?.textContent).toContain('42:00');
+    expect(page.textContent).toContain('It will feel like -3 °C outside.');
     expect(page.querySelector('app-asteroids')?.textContent).toContain('1.1 times as far');
     expect(page.textContent).toContain('Possible from 19:00 to 22:00, low in the north.');
   });

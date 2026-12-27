@@ -63,6 +63,8 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-08 | Live mode | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-09. Countdown to the chosen pass, then a dot on the path and where to look at that second. |
 | L-09 | Northern lights | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-06. NOAA's forecast of the Kp index and the magnetic latitude of the place. Appears only when there is a chance: in Slovakia from about Kp 7.5, in northern Norway every dark night. |
 | L-10 | Fresh Starlink trains | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-07. A second CelesTrak group in the same scheduled job. A launch counts while most of its satellites fly within 30 degrees of the orbit, which lasts a few days. None on 2026-12-27: the last launch had spread over 80 degrees. |
+| L-11 | Best night of the week | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-11. The coming night with the best space station pass, by height and clouds, is marked. The Moon does not count: it cannot hide a space station. |
+| L-12 | How cold it will be | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-13. The felt temperature at the start of the chosen pass, so nobody freezes. Cloud layers were left out: how much each one hides would be a guess. |
 
 ## Ideas
 
@@ -77,9 +79,7 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | I-01 | Notification before a pass | High | Large | Web push needs stored subscriptions and a schedule per place. Calendar export (L-02) covers most of it |
 | I-10 | Where is the station now | Medium | Small | One line such as "over Brazil", or a small map |
 | **Planning** | | | | |
-| I-11 | Best night of the week | High | Medium | Clouds, Moon and passes in one ranking. Extends L-01 |
 | I-12 | Several saved places | Medium | Small | Home, cottage, parents. In the browser only |
-| I-13 | Better weather detail | Medium | Small | Low, middle and high clouds, temperature and visibility from Open-Meteo (checked). High thin clouds matter less than low ones |
 | I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
 | **Learning and sharing** | | | | |
 | I-15 | About the satellite | Medium | Medium | What it is, size, launch year, who is on board. A short own text for the best known ones |

@@ -16,7 +16,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { fromEvent, map, merge } from 'rxjs';
 import { CalendarButton } from '../calendar/calendar-button';
 import { Clock } from '../clock';
-import { clearestCover, cloudCoverAt, cloudResource } from '../data/clouds';
+import { clearestCover, valueAt, weatherResource } from '../data/weather';
 import { satelliteResource } from '../data/satellites';
 import { spaceWeatherResource } from '../data/space-weather';
 import { Language } from '../language/language';
@@ -78,9 +78,9 @@ export class Tonight {
   });
 
   protected readonly satellites = satelliteResource();
-  private readonly clouds = cloudResource(this.place);
-  protected readonly forecast = computed(() =>
-    this.clouds.hasValue() ? this.clouds.value() : undefined,
+  private readonly weather = weatherResource(this.place);
+  protected readonly clouds = computed(() =>
+    this.weather.hasValue() ? this.weather.value().clouds : undefined,
   );
 
   private readonly night = computed(() => nightAt(this.now(), this.place()), { equal: sameNight });
@@ -112,7 +112,7 @@ export class Tonight {
       .filter(({ end }) => end > this.now())
       .map((planet) => ({
         ...planet,
-        cloudCover: clearestCover(this.forecast(), planet.start, planet.end, this.now()),
+        cloudCover: clearestCover(this.clouds(), planet.start, planet.end, this.now()),
       })),
   );
 
@@ -134,14 +134,14 @@ export class Tonight {
     const passes: Pass[] = this.passes.hasValue() ? this.passes.value() : [];
     return passes
       .filter(({ end }) => end.time > this.now())
-      .map((pass) => ({ ...pass, cloudCover: cloudCoverAt(this.forecast(), pass.highest.time) }));
+      .map((pass) => ({ ...pass, cloudCover: valueAt(this.clouds(), pass.highest.time) }));
   });
   protected readonly highlights = computed(() => this.ahead().filter(isHighlight));
   protected readonly others = computed(() => this.ahead().filter((pass) => !isHighlight(pass)));
 
   protected readonly failed = computed(() => !!(this.satellites.error() ?? this.passes.error()));
   protected readonly loading = computed(
-    () => this.satellites.isLoading() || this.passes.isLoading() || this.clouds.isLoading(),
+    () => this.satellites.isLoading() || this.passes.isLoading() || this.weather.isLoading(),
   );
   protected readonly verdict = computed(() =>
     verdict(
@@ -161,7 +161,13 @@ export class Tonight {
   );
   protected readonly instruction = computed(() => {
     const pass = this.selected();
-    return pass && instruction(pass, this.place().timeZone, this.messages());
+    if (!pass) return null;
+    const text = instruction(pass, this.place().timeZone, this.messages());
+    const degrees =
+      this.weather.hasValue() && valueAt(this.weather.value().feelsLike, pass.start.time);
+    return typeof degrees === 'number'
+      ? `${text} ${this.text().feelsLike(Math.round(degrees) || 0)}`
+      : text;
   });
 
   /** The afterglow is strongest at dusk and dawn and never quite gone. */

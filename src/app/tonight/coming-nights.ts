@@ -1,12 +1,12 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { CalendarButton } from '../calendar/calendar-button';
-import { CloudForecast, cloudCoverAt } from '../data/clouds';
+import { Hourly, valueAt } from '../data/weather';
 import { Language } from '../language/language';
 import { Place } from '../place/place';
 import { Calculator } from '../sky/calculator';
 import { Satellite } from '../sky/satellite';
 import { bestPass } from '../sky/verdict';
-import { clock, fullDay, nightDays, passName, STATIONS, summary } from '../sky/words';
+import { clock, cloudLevel, fullDay, nightDays, passName, STATIONS, summary } from '../sky/words';
 
 /** Further ahead, the orbits are too old for times to the minute. */
 const NIGHTS = 5;
@@ -29,6 +29,9 @@ const NIGHTS = 5;
                   <span class="text-ember tabular-nums">{{ item.time }}</span> {{ item.name }}
                 </p>
                 <p class="text-sm text-mist">{{ item.summary }}</p>
+                @if (pass === best()) {
+                  <p class="mt-1 text-sm font-semibold text-ember">{{ text().best }}</p>
+                }
               } @else {
                 <p>{{ text().none }}</p>
               }
@@ -50,7 +53,7 @@ export class ComingNights {
   readonly place = input.required<Place>();
   readonly tonight = input.required<Date>();
   readonly satellites = input.required<Satellite[]>();
-  readonly clouds = input.required<CloudForecast | undefined>();
+  readonly clouds = input.required<Hourly | undefined>();
 
   private readonly calculator = inject(Calculator);
   protected readonly messages = inject(Language).messages;
@@ -66,6 +69,14 @@ export class ComingNights {
     loader: ({ params, abortSignal }) => this.calculator.run('nights', params, abortSignal),
   });
 
+  /** The pass to wait for. None when all of them are behind clouds or too far ahead to know. */
+  protected readonly best = computed(() => {
+    const open = this.rows().flatMap(({ pass }) =>
+      pass && pass.cloudCover !== null && cloudLevel(pass.cloudCover) !== 'covered' ? [pass] : [],
+    );
+    return bestPass(open);
+  });
+
   protected readonly rows = computed(() => {
     const { timeZone } = this.place();
     const nights = this.nights.hasValue() ? this.nights.value() : [];
@@ -73,7 +84,7 @@ export class ComingNights {
       const pass = bestPass(
         passes.map((item) => ({
           ...item,
-          cloudCover: cloudCoverAt(this.clouds(), item.highest.time),
+          cloudCover: valueAt(this.clouds(), item.highest.time),
         })),
       );
       return {

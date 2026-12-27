@@ -155,6 +155,7 @@ export const SK: Messages = {
     fainter: 'Slabšie družice',
     fainterDetail:
       'Väčšina vyzerá ako obyčajná hviezda, ktorá sa hýbe. Treba tmavé miesto a trochu trpezlivosti.',
+    feelsLike: (degrees) => `Vonku bude pocitovo ${degrees} °C.`,
     updated: (time) => `Dráhy družíc z ${time}.`,
     offline: 'Si bez pripojenia. Toto je posledná uložená predpoveď.',
     old: 'Sú staré niekoľko dní, preto sa časy môžu líšiť o minúty.',
@@ -172,6 +173,7 @@ export const SK: Messages = {
     title: 'Najbližšie noci',
     note: 'Najlepší prelet vesmírnej stanice každú noc. Časy sa ešte môžu posunúť o pár minút.',
     none: 'Bez vesmírnej stanice',
+    best: 'Najlepšia šanca',
   },
 
   events: {
