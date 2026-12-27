@@ -11,7 +11,10 @@ function setup(stored: string | null = null) {
   const values = new Map(stored ? [['satellites', stored]] : []);
   const env = {
     DATA: {
-      get: async (key: string) => values.get(key) ?? null,
+      get: async (key: string, type?: string) => {
+        const value = values.get(key) ?? null;
+        return type === 'json' && value ? JSON.parse(value) : value;
+      },
       put: async (key: string, value: string) => void values.set(key, value),
     },
   } as unknown as Env;
@@ -61,6 +64,19 @@ describe('worker', () => {
 
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(await (await get('/api/satellites')).json()).toEqual({ old: true });
+  });
+
+  it.each([
+    ['fresh', new Date().toISOString(), 200],
+    ['old', '2026-01-01T00:00:00Z', 503],
+  ])('reports %s data to the monitoring', async (_name, updated, status) => {
+    const { get } = setup(JSON.stringify({ updated, satellites: [] }));
+
+    expect((await get('/api/health')).status).toBe(status);
+  });
+
+  it('reports missing data to the monitoring', async () => {
+    expect((await setup().get('/api/health')).status).toBe(503);
   });
 
   it('refuses unknown addresses and methods', async () => {

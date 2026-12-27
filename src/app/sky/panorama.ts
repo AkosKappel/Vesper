@@ -13,6 +13,21 @@ export function across(azimuth: number, facing: number): number {
   return 50 + (turn(facing, azimuth) / FIELD_OF_VIEW) * 100;
 }
 
+/** Where a satellite is at a moment, or null outside its pass. */
+export function pointAt(track: SkyPoint[], time: Date): SkyPoint | null {
+  const next = track.findIndex((point) => point.time >= time);
+  if (next < 0 || (next === 0 && track[0].time > time)) return null;
+  const to = track[next];
+  const from = track[Math.max(0, next - 1)];
+  const length = to.time.getTime() - from.time.getTime();
+  const part = length ? (time.getTime() - from.time.getTime()) / length : 0;
+  return {
+    time,
+    azimuth: (from.azimuth + turn(from.azimuth, to.azimuth) * part + 360) % 360,
+    altitude: from.altitude + (to.altitude - from.altitude) * part,
+  };
+}
+
 /** SVG path in a box of 100 by 90, where the lower edge is the horizon. */
 export function trackPath(track: SkyPoint[], facing: number): string {
   return track

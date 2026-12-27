@@ -44,7 +44,7 @@
     </div>
 
     @if (!loading() && selected(); as pass) {
-      <app-sky-view #sky class="block" [pass]="pass" [timeZone]="place().timeZone" />
+      <app-sky-view #sky class="block" [pass]="pass" [place]="place()" />
     } @else {
       <div class="h-72 sm:h-80 lg:h-[42vh] lg:min-h-80"></div>
       <div class="h-9 bg-ground"></div>
@@ -55,7 +55,10 @@
     <div aria-live="polite" class="px-5 pt-6 sm:px-8 lg:pt-8">
       <h2 class="text-2xl font-semibold tracking-tight">{{ passName(pass, messages()) }}</h2>
       <p class="mt-1 max-w-2xl text-pretty text-mist lg:text-lg">{{ instruction() }}</p>
-      <app-calendar-button class="mt-4 block" [pass]="pass" [place]="place()" />
+    </div>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-3 px-5 pt-4 sm:px-8">
+      <app-calendar-button [pass]="pass" [place]="place()" />
+      <app-pass-countdown [pass]="pass" />
     </div>
 
     <section aria-labelledby="stations" class="px-5 pt-10 sm:px-8">
@@ -124,6 +127,7 @@
         <app-sky-events [place]="place()" [from]="night.start" />
       </div>
     }
+    <app-asteroids class="block px-5 pt-14 empty:hidden sm:px-8" [timeZone]="place().timeZone" />
   }
 </main>
 
@@ -141,6 +145,8 @@
     <a class="underline" href="https://celestrak.org">CelesTrak</a>.
     {{ text().sources.weather }}
     <a class="underline" href="https://open-meteo.com">Open-Meteo</a>.
+    {{ text().sources.asteroids }}
+    <a class="underline" href="https://cneos.jpl.nasa.gov">NASA JPL</a>.
   </p>
   <app-language-switch class="mt-4 block" />
 </footer>

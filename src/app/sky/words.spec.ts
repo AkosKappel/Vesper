@@ -1,7 +1,7 @@
 import { EN } from '../language/en';
 import { SK } from '../language/sk';
 import { testPass } from '../testing';
-import { clock, cloudLevel, direction, height, instruction, passName } from './words';
+import { clock, cloudLevel, countdown, direction, height, instruction, passName } from './words';
 
 describe('words', () => {
   it.each([
@@ -64,5 +64,11 @@ describe('words', () => {
     expect(say({ from: 60, to: 40 })).toBe(
       'O 16:42 sa pozri na západ, vysoko. Rozžiari sa tam, keď vyletí z tieňa Zeme. Po 6 minútach zhasne na východe v tieni Zeme.',
     );
+  });
+
+  it('counts down in hours, then in seconds', () => {
+    expect(countdown(2 * 3_600_000 + 5 * 60_000)).toBe('2 h 5 min');
+    expect(countdown(65_000)).toBe('1:05');
+    expect(countdown(1)).toBe('0:01');
   });
 });

@@ -52,6 +52,7 @@ export const SK: Messages = {
     Mars: 'Mars',
     Jupiter: 'Jupiter',
     Saturn: 'Saturn',
+    Polaris: 'Polárka',
   },
   moonPhases: [
     'Nov',
@@ -147,7 +148,7 @@ export const SK: Messages = {
       'Väčšina vyzerá ako obyčajná hviezda, ktorá sa hýbe. Treba tmavé miesto a trochu trpezlivosti.',
     updated: (time) => `Dráhy družíc z ${time}.`,
     old: 'Sú staré niekoľko dní, preto sa časy môžu líšiť o minúty.',
-    sources: { satellites: 'Družice:', weather: 'Oblačnosť a miesta:' },
+    sources: { satellites: 'Družice:', weather: 'Oblačnosť a miesta:', asteroids: 'Asteroidy:' },
   },
 
   calendar: 'Do kalendára',
@@ -182,6 +183,19 @@ export const SK: Messages = {
     moonlight: 'Mnohé zakryje svetlo Mesiaca.',
     pair: (a, b) => `${a} a ${b}`,
     pairDetail: (where, time) => `Vedľa seba ${where}, najlepšie okolo ${time}.`,
+  },
+
+  live: {
+    startsIn: (time) => `Začne o ${time}`,
+    now: (where, height) => `Práve letí, ${height} ${where}`,
+    over: 'Už preletela',
+  },
+
+  asteroids: {
+    title: 'Asteroidy nablízku',
+    note: 'Najbližšie z tohto týždňa. Všetky Zem minú a voľným okom ich nevidno.',
+    distance: (times) => `${times}-násobok vzdialenosti Mesiaca`,
+    size: (from, to) => `Priemer od ${from} do ${to} m`,
   },
 
   chart: {

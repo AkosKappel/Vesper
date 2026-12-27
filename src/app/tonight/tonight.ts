@@ -27,8 +27,10 @@ import { Pass, PassForecast } from '../sky/pass';
 import { Calculator } from '../sky/calculator';
 import { bestPass, verdict } from '../sky/verdict';
 import { calendarDay, clock, instruction, isStation, passName } from '../sky/words';
+import { Asteroids } from './asteroids';
 import { ComingNights } from './coming-nights';
 import { NightTimeline } from './night-timeline';
+import { PassCountdown } from './pass-countdown';
 import { PassList } from './pass-list';
 import { SkyEvents } from './sky-events';
 import { SkyView } from './sky-view';
@@ -41,7 +43,9 @@ const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
 
 @Component({
   imports: [
+    Asteroids,
     CalendarButton,
+    PassCountdown,
     ComingNights,
     SkyEvents,
     LanguageSwitch,

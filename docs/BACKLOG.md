@@ -34,7 +34,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | V-02 | Clouds | 🔴 P1 | ✅ Done | 2026-12-27. Forecast of the hour nearest to the highest point. Passes stay when it fails. |
 | V-03 | Sky chart | 🔴 P1 | ✅ Done | 2026-12-27. Panorama with path, times and a text equivalent. Shows passes that begin or end in the shadow. |
 | V-04 | Verdict | 🔴 P1 | ✅ Done | 2026-12-27. A space station is preferred to fainter satellites, then height against clouds. |
-| V-05 | Brightness | 🟠 P2 | ⬜ To do | Estimate from distance and sunlit part. Needs a source of standard magnitudes with a clear licence ([RISK-2](ARCHITECTURE.md#risks)). |
+| V-05 | Brightness | 🟠 P2 | ⛔ Blocked | 2026-12-27: no source of standard magnitudes with a clear licence was found, and values for single satellites differ between websites. The page shows none instead of guessing ([RISK-2](ARCHITECTURE.md#risks)). Waits for a source. |
 | V-06 | Night vision | 🟠 P2 | ✅ Done | 2026-12-27. All colours turn red, remembered in the browser. |
 | V-07 | Languages | 🔴 P1 | ✅ Done | 2026-12-27. English and Slovak in typed message files (DEC-13). Follows the browser, can be changed on every page and is remembered. |
 | V-08 | End-to-end tests and Lighthouse in CI | 🟠 P2 | ⬜ To do | Playwright with axe, saved answers instead of live data. |
@@ -46,8 +46,8 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | S-01 | Moon | 🔴 P1 | ✅ Done | 2026-12-27. Phase, lit part, rising and setting, and whether its light hides faint stars. Agrees with Horizons. |
 | S-02 | Planets | 🔴 P1 | ✅ Done | 2026-12-27. When each planet is at least 10 degrees high in the dark, brightest first, and what stands next to it. Agrees with Horizons. Without a space station the headline names the brightest planet (DEC-14). |
 | S-03 | Timeline of the night | 🔴 P1 | ✅ Done | 2026-12-27. One row per light, with a sentence and a bar. Horizontal on phones too: the bars stay comparable and the page shorter. |
-| S-04 | Asteroids | 🟠 P2 | ⬜ To do | Close approaches this week, in Moon distances. Clearly marked as not visible to the eye. |
-| S-05 | Stars on the sky chart | 🔵 P3 | ⬜ To do | The brightest ones, for orientation. |
+| S-04 | Asteroids | 🟠 P2 | ✅ Done | 2026-12-27. The five closest of the next 7 days from `/api/asteroids`, which Cloudflare keeps for a day. The section disappears when JPL does not answer. |
+| S-05 | Stars on the sky chart | 🔵 P3 | ✅ Done | 2026-12-27. About thirty bright stars, the Moon and planets behind the path, at the moment the satellite is highest. Only the brightest are named, where there is room. |
 
 ## Phase 4: Planning and launch
 
@@ -60,7 +60,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-05 | Monitoring | 🟠 P2 | ⬜ To do | Must notice satellite data that stopped updating, not only a page that is down. |
 | L-06 | Search engines and sharing | 🟠 P2 | ⬜ To do | Page descriptions, share image, `robots.txt` and sitemap. |
 | L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
-| L-08 | Live mode | 🟠 P2 | ⬜ To do | From idea I-09. Countdown to the chosen pass and a dot that moves along the path. |
+| L-08 | Live mode | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-09. Countdown to the chosen pass, then a dot on the path and where to look at that second. |
 
 ## Ideas
 

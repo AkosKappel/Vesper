@@ -7,6 +7,24 @@
     >
   </div>
 
+  @for (light of lights(); track light.name) {
+    <span
+      class="light"
+      [class]="'light-' + light.kind"
+      [class.max-sm:hidden]="light.behindLabel"
+      [style.left.%]="light.x"
+      [style.top.%]="light.y"
+    >
+      @if (light.label) {
+        <span
+          class="absolute top-2 left-0 -translate-x-1/2 text-xs text-paper/85"
+          [class.max-sm:hidden]="!light.onPhone"
+          >{{ light.label }}</span
+        >
+      }
+    </span>
+  }
+
   @for (item of [pass()]; track item.id) {
     <svg
       class="absolute inset-0 size-full overflow-visible"
@@ -54,6 +72,10 @@
         {{ fadesOut() ? messages().chart.fades : messages().chart.gone }}
       </p>
     </div>
+  }
+
+  @if (live(); as point) {
+    <span class="live" [style.left.%]="point.x" [style.top.%]="point.y"></span>
   }
 </div>
 

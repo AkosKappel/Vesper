@@ -13,6 +13,14 @@ const BRATISLAVA = '/?name=Bratislava&lat=48.15&lon=17.11&tz=Europe%2FBratislava
 const NOW = new Date('2026-12-27T16:00:00Z');
 const LATER = testPass({ at: '2026-12-27T18:19:00Z', top: 30 });
 
+const ASTEROID = {
+  name: '2026 YP2',
+  time: '2026-12-29T12:22:00Z',
+  distance: 414_491,
+  smallest: 10,
+  largest: 23,
+};
+
 describe('app', () => {
   let http: HttpTestingController;
 
@@ -26,7 +34,7 @@ describe('app', () => {
         provideRouter(routes),
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: Clock, useValue: { now: signal(NOW) } },
+        { provide: Clock, useValue: { now: signal(NOW), second: signal(NOW) } },
         {
           provide: Calculator,
           useValue: {
@@ -46,7 +54,10 @@ describe('app', () => {
       [...page.querySelectorAll('button')].find((item) => item.textContent?.includes(text));
     const settle = async () => {
       // The answers, the calculation and the page follow each other.
-      await new Promise((resolve) => setTimeout(resolve));
+      for (let round = 0; round < 3; round++) {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        http.match('/api/asteroids').forEach((request) => request.flush([ASTEROID]));
+      }
       await harness.fixture.whenStable();
     };
     return { page, button, settle };
@@ -84,6 +95,8 @@ describe('app', () => {
 
     expect(page.querySelector('h1')?.textContent).toBe('Step outside at 17:42.');
     expect(page.querySelectorAll('app-pass-list li')).toHaveLength(2);
+    expect(page.querySelector('app-pass-countdown')?.textContent).toContain('42:00');
+    expect(page.querySelector('app-asteroids')?.textContent).toContain('1.1 times as far');
   });
 
   it('explains the pass that is chosen', async () => {

@@ -72,6 +72,32 @@
     @apply relative overflow-hidden rounded-full bg-dusk/50;
   }
 
+  /* Moon, planets and stars behind the pass. */
+  .light {
+    @apply absolute size-0 whitespace-nowrap;
+  }
+
+  .light::before {
+    @apply absolute -translate-1/2 rounded-full bg-paper content-[''];
+  }
+
+  .light-star::before {
+    @apply size-[3px] opacity-80;
+  }
+
+  .light-planet::before {
+    @apply size-1.5;
+  }
+
+  .light-moon::before {
+    @apply size-4 bg-mist;
+  }
+
+  /* The satellite itself, while it passes. */
+  .live {
+    @apply absolute size-3.5 -translate-1/2 rounded-full bg-ember ring-6 ring-ember/40;
+  }
+
   .mark {
     @apply absolute size-0 text-sm whitespace-nowrap;
   }
@@ -86,6 +112,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .live {
+    transition: all 1s linear;
+  }
+
   .reveal-left {
     animation: reveal-left 900ms ease-out;
   }

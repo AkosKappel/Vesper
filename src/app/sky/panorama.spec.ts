@@ -1,5 +1,5 @@
 import { EN } from '../language/en';
-import { across, compass, trackPath } from './panorama';
+import { across, compass, pointAt, trackPath } from './panorama';
 
 describe('panorama', () => {
   it('puts west on the right when facing south', () => {
@@ -29,5 +29,18 @@ describe('panorama', () => {
 
   it('shows only the compass points in view', () => {
     expect(compass(180, EN.compass).map(({ label }) => label)).toEqual(['E', 'SE', 'S', 'SW', 'W']);
+  });
+
+  it('follows a satellite between two points, across north', () => {
+    const at = (seconds: number) => new Date(1_800_000_000_000 + seconds * 1000);
+    const track = [
+      { time: at(0), azimuth: 350, altitude: 20 },
+      { time: at(10), azimuth: 10, altitude: 40 },
+    ];
+
+    expect(pointAt(track, at(5))).toEqual({ time: at(5), azimuth: 0, altitude: 30 });
+    expect(pointAt(track, at(0))?.altitude).toBe(20);
+    expect(pointAt(track, at(-1))).toBeNull();
+    expect(pointAt(track, at(11))).toBeNull();
   });
 });

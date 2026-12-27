@@ -1,8 +1,16 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Language } from '../language/language';
-import { across, compass, trackPath } from '../sky/panorama';
+import { Clock } from '../clock';
+import { Place } from '../place/place';
+import { lightsAt } from '../sky/lights';
+import { across, compass, pointAt, trackPath } from '../sky/panorama';
 import { entersShadow, leavesShadow, Pass, SkyPoint } from '../sky/pass';
 import { clock } from '../sky/words';
+
+interface Position {
+  x: number;
+  y: number;
+}
 
 /** The sky as seen when facing the highest point of a pass. Decorative: the caption says the same. */
 @Component({
@@ -12,9 +20,10 @@ import { clock } from '../sky/words';
 })
 export class SkyView {
   protected readonly messages = inject(Language).messages;
+  private readonly second = inject(Clock).second;
 
   readonly pass = input.required<Pass>();
-  readonly timeZone = input.required<string>();
+  readonly place = input.required<Place>();
 
   private readonly facing = computed(() => this.pass().highest.azimuth);
   protected readonly compass = computed(() => compass(this.facing(), this.messages().compass));
@@ -34,7 +43,47 @@ export class SkyView {
   protected readonly startLabel = computed(() => this.labelSide(this.start(), this.toTheRight()));
   protected readonly endLabel = computed(() => this.labelSide(this.end(), !this.toTheRight()));
 
-  private distance({ x, y }: { x: number; y: number }): number {
+  /** Where the satellite is right now, during its pass. */
+  protected readonly live = computed(() => {
+    const point = pointAt(this.pass().track, this.second());
+    return point && this.mark(point);
+  });
+
+  protected readonly lights = computed(() => {
+    const { track, highest } = this.pass();
+    const inView = lightsAt(highest.time, this.place())
+      .map((light) => ({ ...light, ...this.position(light), label: this.labelOf(light.name) }))
+      .filter(({ x }) => x > 2 && x < 98);
+
+    // Names give way to the labels of the pass, to its path and to brighter lights.
+    const taken = [
+      this.start(),
+      this.highest(),
+      this.end(),
+      ...track.map((point) => this.position(point)),
+    ];
+    const isFree = (light: Position, width: number, height: number) =>
+      taken.every(({ x, y }) => Math.abs(x - light.x) > width || Math.abs(y - light.y) > height);
+
+    return inView
+      .sort((a, b) => a.magnitude - b.magnitude)
+      .map((light) => {
+        const named = light.magnitude < 0.6 || light.name === 'Polaris';
+        // The same text takes more of a narrow screen.
+        const onPhone = isFree(light, 20, 10) && light.x > 10 && light.x < 90;
+        const visible = named && isFree(light, 8, 10) && light.x > 4 && light.x < 96;
+        const behindLabel = !isFree(light, 18, 7);
+        if (visible) taken.push(light);
+        return { ...light, label: visible ? light.label : null, onPhone, behindLabel };
+      });
+  });
+
+  private labelOf(name: string): string {
+    const { bodies } = this.messages();
+    return name in bodies ? bodies[name as keyof typeof bodies] : name;
+  }
+
+  private distance({ x, y }: Position): number {
     return Math.hypot(x - this.highest().x, y - this.highest().y);
   }
 
@@ -46,9 +95,13 @@ export class SkyView {
 
   private mark(point: SkyPoint) {
     return {
-      x: across(point.azimuth, this.facing()),
-      y: 100 - (point.altitude / 90) * 100,
-      time: clock(point.time, this.timeZone()),
+      ...this.position(point),
+      time: clock(point.time, this.place().timeZone),
     };
+  }
+
+  /** In percent from the upper left corner. */
+  private position({ azimuth, altitude }: Pick<SkyPoint, 'azimuth' | 'altitude'>): Position {
+    return { x: across(azimuth, this.facing()), y: 100 - (altitude / 90) * 100 };
   }
 }

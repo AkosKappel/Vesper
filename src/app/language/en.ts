@@ -38,6 +38,7 @@ export const EN = {
     Mars: 'Mars',
     Jupiter: 'Jupiter',
     Saturn: 'Saturn',
+    Polaris: 'North Star',
   },
   /** From new moon, in steps of an eighth. */
   moonPhases: [
@@ -137,7 +138,7 @@ export const EN = {
       'Most look like an ordinary star that moves. You need a dark place and a little patience.',
     updated: (time: string) => `Orbits from ${time}.`,
     old: 'They are several days old, so times may be off by minutes.',
-    sources: { satellites: 'Satellites:', weather: 'Clouds and places:' },
+    sources: { satellites: 'Satellites:', weather: 'Clouds and places:', asteroids: 'Asteroids:' },
   },
 
   calendar: 'Add to calendar',
@@ -173,6 +174,19 @@ export const EN = {
     moonlight: 'Moonlight will hide many of them.',
     pair: (a: string, b: string) => `${a} and ${b}`,
     pairDetail: (where: string, time: string) => `Side by side ${where}, best around ${time}.`,
+  },
+
+  live: {
+    startsIn: (time: string) => `Starts in ${time}`,
+    now: (where: string, height: string) => `Passing now, ${height} ${where}`,
+    over: 'Gone',
+  },
+
+  asteroids: {
+    title: 'Asteroids passing by',
+    note: 'The closest of this week. All of them miss the Earth and are far too faint for the eye.',
+    distance: (times: string) => `${times} times as far as the Moon`,
+    size: (from: string, to: string) => `Between ${from} and ${to} m across`,
   },
 
   chart: {
