@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { fromEvent, map, merge } from 'rxjs';
 import { CalendarButton } from '../calendar/calendar-button';
 import { Clock } from '../clock';
@@ -22,7 +22,8 @@ import { spaceWeatherResource } from '../data/space-weather';
 import { Language } from '../language/language';
 import { Footer } from '../layout/footer';
 import { Icon } from '../layout/icon';
-import { fromParams, Place } from '../place/place';
+import { ShareButton } from '../layout/share-button';
+import { fromParams, Place, toParams } from '../place/place';
 import { auroraDuring } from '../sky/aurora';
 import { moonDuring, planetsDuring } from '../sky/bodies';
 import { nightAt, sameNight } from '../sky/night';
@@ -37,7 +38,6 @@ import { NightTimeline } from './night-timeline';
 import { PassFinder } from './pass-finder';
 import { PassCountdown } from './pass-countdown';
 import { PassList } from './pass-list';
-import { ShareButton } from './share-button';
 import { Sightings } from './sightings';
 import { SkyEvents } from './sky-events';
 import { NightWeather } from './night-weather';
@@ -226,6 +226,10 @@ export class Tonight {
 
   protected select(pass: Pass): void {
     this.chosen.set(pass.id);
+  }
+
+  protected shared(pass: Pass): Params {
+    return { ...toParams(this.place()), pass: pass.id };
   }
 
   protected retry(): void {

@@ -12,6 +12,9 @@ const colors = (element: Element) => {
 const starColor = (index: number) =>
   index < 0.2 ? '#d5e0ff' : index < 0.9 ? '#fff8ef' : index < 1.3 ? '#ffe2bd' : '#ffc896';
 
+/** How the lights that are not stars look. */
+const LIGHTS = { sun: [11, 'horizon'], moon: [9, 'mist'], planet: [4, 'paper'] } as const;
+
 const starRadius = (magnitude: number, zoom: number) =>
   Math.max(0.6, (5.1 - magnitude) * 0.6) * zoom;
 
@@ -59,8 +62,7 @@ export function drawSky(
   context.fillStyle = glow;
   context.fillRect(0, 0, width, height);
 
-  // Bright twilight hides the fainter stars.
-  const faintest = scene.sun > -12 ? 4.6 + (scene.sun + 12) * 0.4 : 5;
+  const { faintest } = scene;
 
   context.lineWidth = 1;
   for (const { constellation, points } of scene.lines) {
@@ -90,9 +92,11 @@ export function drawSky(
     if (point && inside(point)) dot(point, starRadius(star.magnitude, zoom), starColor(star.color));
   }
 
+  const hides = ({ id, kind, magnitude }: SkyObject) =>
+    kind === 'star' && magnitude > faintest && id !== selected;
   const spots: Spot[] = [];
   for (const object of scene.objects) {
-    if (!isUp(object) || (object.kind === 'star' && object.magnitude > faintest)) continue;
+    if (!isUp(object) || hides(object)) continue;
     const point = project(object.at);
     if (!point || !inside(point)) continue;
     spots.push({ ...point, object });
@@ -105,7 +109,8 @@ export function drawSky(
       context.arc(point.x, point.y, 5, 0, 2 * Math.PI);
       context.stroke();
     } else if (object.kind !== 'constellation') {
-      dot(point, object.kind === 'moon' ? 9 : 4, color(object.kind === 'moon' ? 'mist' : 'paper'));
+      const [radius, fill] = LIGHTS[object.kind];
+      dot(point, radius, color(fill));
     }
   }
 

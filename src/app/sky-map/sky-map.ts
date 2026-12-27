@@ -19,13 +19,15 @@ import { starResource } from '../data/stars';
 import { Language } from '../language/language';
 import { Combobox } from '../layout/combobox';
 import { Icon } from '../layout/icon';
+import { ShareButton } from '../layout/share-button';
 import { PhoneAim } from '../phone-aim';
-import { fromParams, Place } from '../place/place';
+import { fromParams, Place, toParams } from '../place/place';
 import { scaleOf, Size, toDirection, View } from '../sky/dome';
+import { localDay, nextDay, timeAt } from '../sky/local-time';
 import { nightAt, sameNight } from '../sky/night';
 import { clock, direction, height } from '../sky/words';
 import { drawSky, Spot } from './draw-sky';
-import { isUp, sceneAt, whereText } from './sky-scene';
+import { ALL_STARS, isUp, sceneAt, whereText } from './sky-scene';
 
 const MINUTE = 60_000;
 /** The horizon has to stay a circle below the view, and the zenith has no left and right. */
@@ -38,12 +40,19 @@ const NEAR = 28;
 /** Pixels a finger may move during a tap. */
 const STILL = 8;
 
+/** The positions stay right to a small part of a degree for longer, but the clocks do not. */
+const FIRST_DAY = '1900-01-01';
+const LAST_DAY = '2100-12-31';
+
 const clamp = (value: number, least: number, most: number) =>
   Math.min(most, Math.max(least, value));
 
+/** Written alike, days compare like words. */
+const isDay = (day: string) => day >= FIRST_DAY && day <= LAST_DAY;
+
 /** The whole sky of a place on a canvas, to look around at any time of the night. */
 @Component({
-  imports: [Combobox, Icon],
+  imports: [Combobox, Icon, ShareButton],
   providers: [PhoneAim],
   selector: 'app-sky-map',
   templateUrl: './sky-map.html',
@@ -64,11 +73,23 @@ export class SkyMap {
 
   /** Where the Sun stays up, the day ahead can still be looked at. */
   private readonly night = computed(() => nightAt(this.now(), this.place()), { equal: sameNight });
-  protected readonly range = computed(() => {
+  private readonly tonight = computed(() => {
     const night = this.night();
     const start = 'dark' in night ? night.start.getTime() : this.now().getTime();
     const end = 'dark' in night ? night.end.getTime() : start + 1440 * MINUTE;
     return { start, minutes: Math.round((end - start) / MINUTE) };
+  });
+  /** A link can also name the time, of tonight or of any other day. */
+  private readonly linked = Date.parse(this.params()['at']);
+  /** Null for tonight. Another day is shown from midnight to midnight. */
+  protected readonly day = signal(this.linkedDay());
+  protected readonly range = computed(() => {
+    const day = this.day();
+    if (!day) return this.tonight();
+    const { timeZone } = this.place();
+    const start = timeAt(day, '00:00', timeZone).getTime();
+    const end = timeAt(nextDay(day), '00:00', timeZone).getTime();
+    return { start, minutes: Math.round((end - start) / MINUTE) - 1 };
   });
   private readonly nowMinute = computed(() =>
     Math.round((this.now().getTime() - this.range().start) / MINUTE),
@@ -79,23 +100,38 @@ export class SkyMap {
     clamp(this.chosenMinute() ?? this.nowMinute(), 0, this.range().minutes),
   );
   protected readonly canBeNow = computed(
-    () => this.nowMinute() >= 0 && this.chosenMinute() !== null,
+    () => !this.day() && this.nowMinute() >= 0 && this.chosenMinute() !== null,
   );
   private readonly time = computed(() => new Date(this.range().start + this.minute() * MINUTE));
   protected readonly timeText = computed(() => clock(this.time(), this.place().timeZone));
+  protected readonly dayText = computed(() => {
+    const { locale } = this.messages();
+    const { timeZone } = this.place();
+    return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone }).format(this.time());
+  });
+  /** For the inputs, which also offer the day that is shown now. */
+  protected readonly dayValue = computed(() => localDay(this.time(), this.place().timeZone));
+  protected readonly firstDay = FIRST_DAY;
+  protected readonly lastDay = LAST_DAY;
+  protected readonly link = computed(() => ({
+    ...toParams(this.place()),
+    at: this.time().toISOString(),
+  }));
 
   protected readonly stars = starResource();
-  private readonly scene = computed(() =>
-    this.stars.hasValue()
-      ? sceneAt(
-          this.time(),
-          this.place(),
-          this.stars.value(),
-          this.messages(),
-          this.language.code(),
-        )
-      : null,
-  );
+  private readonly scene = computed(() => {
+    if (!this.stars.hasValue()) return null;
+    const scene = sceneAt(
+      this.time(),
+      this.place(),
+      this.stars.value(),
+      this.messages(),
+      this.language.code(),
+    );
+    // On another day the question is what stood in the sky, not what could be seen.
+    return this.day() ? { ...scene, faintest: ALL_STARS } : scene;
+  });
+  protected readonly daylight = computed(() => !!this.day() && (this.scene()?.sun ?? -90) > -6);
   protected readonly groups = computed(() => {
     const up = this.scene()?.objects.filter(isUp) ?? [];
     const byName = up
@@ -103,7 +139,7 @@ export class SkyMap {
       .sort((a, b) => a.name.localeCompare(b.name, this.language.code()));
     const text = this.text();
     return [
-      { title: text.solarSystem, options: up.filter(({ kind }) => /moon|planet/.test(kind)) },
+      { title: text.solarSystem, options: up.filter(({ kind }) => /sun|moon|planet/.test(kind)) },
       { title: text.constellations, options: byName },
       { title: text.targets, options: up.filter(({ kind }) => kind === 'target') },
       { title: text.stars, options: up.filter(({ kind }) => kind === 'star') },
@@ -190,10 +226,30 @@ export class SkyMap {
     });
   }
 
-  /** A link can also name the time. */
+  private linkedDay(): string | null {
+    const minute = (this.linked - this.tonight().start) / MINUTE;
+    if (Number.isNaN(minute) || (minute >= 0 && minute <= this.tonight().minutes)) return null;
+    const day = localDay(new Date(this.linked), this.place().timeZone);
+    return isDay(day) ? day : null;
+  }
+
   private linkedMinute(): number | null {
-    const minute = (Date.parse(this.params()['at']) - this.range().start) / MINUTE;
+    const minute = (this.linked - this.range().start) / MINUTE;
     return minute >= 0 && minute <= this.range().minutes ? Math.round(minute) : null;
+  }
+
+  /** The inputs send an empty text while something is missing. */
+  protected setTime(day: string, clock: string): void {
+    if (!isDay(day) || !clock) return;
+    const time = timeAt(day, clock, this.place().timeZone).getTime();
+    this.phone.stop();
+    this.day.set(day);
+    this.chosenMinute.set(Math.round((time - this.range().start) / MINUTE));
+  }
+
+  protected toTonight(): void {
+    this.day.set(null);
+    this.chosenMinute.set(null);
   }
 
   protected setMinute(value: string): void {

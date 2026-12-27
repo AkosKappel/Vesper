@@ -50,7 +50,11 @@
           <app-pass-countdown class="mt-4 block text-lg" [pass]="pass" />
           <div class="mt-4 flex flex-wrap items-center gap-3">
             <app-calendar-button [pass]="pass" [place]="place()" />
-            <app-share-button [pass]="pass" [place]="place()" />
+            <app-share-button
+              [params]="shared(pass)"
+              [title]="passName(pass, messages())"
+              [text]="instruction() ?? ''"
+            />
           </div>
           <app-pass-finder class="mt-3 block empty:hidden" [pass]="pass" />
         </section>

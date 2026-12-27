@@ -44,6 +44,7 @@ export const EN = {
   },
 
   bodies: {
+    Sun: 'Sun',
     Earth: 'Earth',
     Moon: 'Moon',
     Mercury: 'Mercury',
@@ -294,7 +295,7 @@ export const EN = {
     find: 'Find',
     choose: 'Search stars and planets',
     nothing: 'Nothing with this name is up at this time.',
-    solarSystem: 'Moon and planets',
+    solarSystem: 'Sun, Moon and planets',
     constellations: 'Constellations',
     stars: 'Bright stars',
     targets: 'For binoculars',
@@ -302,6 +303,15 @@ export const EN = {
     now: 'Now',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
+    day: 'Another day',
+    dayTitle: 'The sky of any day',
+    dayHint: 'Your birthday, a wedding, or a night you are planning.',
+    date: 'Date',
+    hour: 'Hour and minute',
+    tonight: 'Back to tonight',
+    daylight: 'By day the Sun hides the stars. This is what stood behind the blue sky.',
+    share: (place: string, day: string, time: string) =>
+      `The sky ${place && `over ${place} `}on ${day} at ${time}.`,
     phone: 'Follow my phone',
     stopPhone: 'Stop following',
     phoneFailed: 'The phone does not tell where it points.',
@@ -315,6 +325,7 @@ export const EN = {
       'Easy to see, also from a town.',
       'Needs a darker place.',
     ],
+    sun: 'Our star. Never look at it without protection.',
     planet: 'A planet. It shines steadily, stars twinkle.',
     moon: (percent: number) => `${percent}% of it is lit.`,
     constellation: ({ meaning }: { name: string; meaning?: string }) =>

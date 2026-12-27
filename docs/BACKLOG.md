@@ -97,6 +97,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | --- | --- | --- | --- | --- |
 | G-01 | Names on the Moon | 🔴 P1 | ✅ Done | 2026-12-27. From idea I-18. On the drawn Moon, with the height of the Sun at each place. |
 | G-02 | Globes of the Moon, Mars and the Earth | 🔴 P1 | ✅ Done | 2026-12-27. From idea I-18. three.js, on its own page only (DEC-22). |
+| G-03 | The sky of any day | 🔴 P1 | ✅ Done | 2026-12-27. From idea I-19. Day and time at the place, 1900 to 2100, with a link to share. |
 
 ## Ideas
 
@@ -115,7 +116,6 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | I-26 | Subscribed calendar | High | Medium | One address for a calendar app that always holds the coming passes. The Worker would calculate them, which may not fit into 10 ms |
 | I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
 | **Learning and sharing** | | | | |
-| I-19 | The sky at your birth | High | Small | The sky map for any date and place, to share. The calculations exist, the map only needs a date |
 | I-20 | The solar system from above | Medium | Medium | Where the planets are now and why Mars is bright or faint. three.js is there |
 | I-21 | Tonight's satellites on the globe | High | Medium | Only those of tonight's passes, with the shadow of the Earth: shows why they light up and fade |
 | I-22 | City lights on the globe | Medium | Small | The night side of the Earth with NASA's Black Marble (GIBS, checked). Also shows where it is dark |

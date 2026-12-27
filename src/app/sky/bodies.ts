@@ -24,7 +24,7 @@ const STEP = 5 * MINUTE;
 /** Degrees between two lights that look like a pair, about three fingers at arm's length. */
 const CLOSE = 5;
 
-export function positionOf(body: Light, time: Date, place: Coordinates): SkyPoint {
+export function positionOf(body: Light | 'Sun', time: Date, place: Coordinates): SkyPoint {
   const observer = new Observer(place.latitude, place.longitude, 0);
   const { ra, dec } = Equator(Body[body], time, observer, true, true);
   const { azimuth, altitude } = Horizon(time, observer, ra, dec);

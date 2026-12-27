@@ -93,6 +93,29 @@ test.describe('online', () => {
     await expect(map).not.toHaveAccessibleName(/looking south,/);
   });
 
+  test('the sky of a birthday is shared', async ({ page, context }) => {
+    await page.addInitScript(() => delete (Navigator.prototype as { share?: unknown }).share);
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(BRATISLAVA.replace('/?', '/sky?'));
+    await page.getByRole('button', { name: 'Another day' }).click();
+    await page.getByLabel('Date').fill('1999-08-11');
+    await page.getByLabel('Hour and minute').fill('12:47');
+    await expect(page.locator('main')).toContainText('11 August 1999');
+    await expect(page.locator('main')).toContainText('By day the Sun hides the stars.');
+    await expectAccessible(page);
+    await page.getByRole('button', { name: 'Share' }).click();
+    await expect(page.getByText('Link copied')).toBeVisible();
+
+    await page.goto(await page.evaluate(() => navigator.clipboard.readText()));
+    await expect(page.getByLabel('Time', { exact: true })).toHaveAttribute(
+      'aria-valuetext',
+      '12:47',
+    );
+    await page.getByRole('combobox', { name: 'Find' }).fill('sun');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main')).toContainText('Our star.');
+  });
+
   test('a target for binoculars opens on the map at its best time', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.getByRole('link', { name: /On the sky map.*Pleiades/ }).click();

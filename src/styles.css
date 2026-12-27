@@ -122,6 +122,10 @@
     @apply absolute inset-x-0 bottom-full z-20 mb-2 max-h-80 overflow-y-auto overscroll-contain rounded-2xl bg-raised p-1.5 shadow-2xl ring-1 shadow-black/50 ring-paper/15;
   }
 
+  .field {
+    @apply mt-1 block min-h-11 w-full rounded-xl bg-ground/60 px-3 text-base text-paper ring-1 ring-mist/40 scheme-dark;
+  }
+
   .chip {
     @apply min-h-9 rounded-full bg-ground/50 px-3.5 text-sm font-medium ring-1 ring-mist/40 transition hover:ring-ember;
   }

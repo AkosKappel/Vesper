@@ -14,6 +14,21 @@
       (wheel)="wheel($event)"
       (keydown)="key($event)"
     ></canvas>
+    @if (day()) {
+      <p class="pointer-events-none absolute top-3 left-5 max-w-3/5 text-pretty sm:left-8">
+        <span class="block text-lg leading-tight font-semibold">{{ dayText() }}</span>
+        <span class="text-sm text-paper/85">{{ place().name }}</span>
+      </p>
+    } @else if (phone.available) {
+      <button
+        type="button"
+        class="button-quiet absolute top-3 left-3 bg-ground/80 sm:left-6"
+        (click)="phone.state() === 'on' ? phone.stop() : phone.start()"
+      >
+        <app-icon class="size-4" name="phone" />
+        {{ phone.state() === 'on' ? text().stopPhone : text().phone }}
+      </button>
+    }
     <div class="absolute top-3 right-3 grid gap-2 sm:right-6">
       <button
         type="button"
@@ -59,7 +74,9 @@
               ? text().failed
               : phone.state() === 'failed'
                 ? text().phoneFailed
-                : text().hint
+                : daylight()
+                  ? text().daylight
+                  : text().hint
           }}
         </p>
       }
@@ -102,16 +119,57 @@
           [value]="selected()?.id ?? null"
           (choose)="find($event)"
         />
-        @if (phone.available) {
-          <button
-            type="button"
-            class="button-quiet"
-            (click)="phone.state() === 'on' ? phone.stop() : phone.start()"
-          >
-            <app-icon class="size-4" name="phone" />
-            {{ phone.state() === 'on' ? text().stopPhone : text().phone }}
-          </button>
-        }
+        <button type="button" class="button-quiet" popovertarget="day">
+          <app-icon class="size-4" name="calendar" />{{ text().day }}
+        </button>
+        <div
+          #menu
+          id="day"
+          popover
+          role="group"
+          aria-labelledby="day-title"
+          class="menu max-w-80 p-4"
+        >
+          <h2 id="day-title" class="font-semibold">{{ text().dayTitle }}</h2>
+          <p class="text-sm text-pretty text-mist">{{ text().dayHint }}</p>
+          <div class="mt-3 flex gap-2">
+            <label class="grow text-sm text-mist">
+              {{ text().date }}
+              <input
+                #date
+                type="date"
+                class="field"
+                [min]="firstDay"
+                [max]="lastDay"
+                [value]="dayValue()"
+                (change)="setTime(date.value, hour.value)"
+              />
+            </label>
+            <label class="text-sm text-mist">
+              {{ text().hour }}
+              <input
+                #hour
+                type="time"
+                class="field"
+                [value]="timeText()"
+                (change)="setTime(date.value, hour.value)"
+              />
+            </label>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <app-share-button
+              path="/sky"
+              [params]="link()"
+              [title]="text().title"
+              [text]="text().share(place().name ?? '', dayText(), timeText())"
+            />
+            @if (day()) {
+              <button type="button" class="button-quiet" (click)="toTonight(); menu.hidePopover()">
+                {{ text().tonight }}
+              </button>
+            }
+          </div>
+        </div>
       </div>
     </div>
   </div>

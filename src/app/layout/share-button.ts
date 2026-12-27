@@ -1,10 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { Router } from '@angular/router';
-import { Icon } from '../layout/icon';
+import { Params, Router } from '@angular/router';
 import { Language } from '../language/language';
-import { Place, toParams } from '../place/place';
-import { Pass } from '../sky/pass';
-import { instruction, passName } from '../sky/words';
+import { Icon } from './icon';
 
 /** Opens the share menu of the device. Where there is none, the link is copied. */
 @Component({
@@ -20,23 +17,22 @@ import { instruction, passName } from '../sky/words';
   `,
 })
 export class ShareButton {
-  readonly pass = input.required<Pass>();
-  readonly place = input.required<Place>();
+  /** Page of the app that the link opens, with its parameters. */
+  readonly path = input('/');
+  readonly params = input.required<Params>();
+  readonly title = input.required<string>();
+  readonly text = input.required<string>();
 
   private readonly router = inject(Router);
   protected readonly messages = inject(Language).messages;
   protected readonly copied = signal(false);
 
   protected async share(): Promise<void> {
-    const [pass, place] = [this.pass(), this.place()];
-    const address = this.router.createUrlTree(['/'], {
-      queryParams: { ...toParams(place), pass: pass.id },
-    });
+    const address = this.router.createUrlTree([this.path()], { queryParams: this.params() });
     const url = location.origin + this.router.serializeUrl(address);
     try {
       if ('share' in navigator) {
-        const text = instruction(pass, place.timeZone, this.messages());
-        await navigator.share({ title: passName(pass, this.messages()), text, url });
+        await navigator.share({ title: this.title(), text: this.text(), url });
       } else {
         await (navigator as Navigator).clipboard.writeText(url);
         this.copied.set(true);

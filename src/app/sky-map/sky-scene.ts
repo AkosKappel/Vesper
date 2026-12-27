@@ -8,9 +8,12 @@ import { Direction, skyAt, toDirection, toVector, Vector } from '../sky/dome';
 import { Coordinates, sunAltitude } from '../sky/night';
 import { direction, height } from '../sky/words';
 
+/** Fainter than any star of the catalogue. */
+export const ALL_STARS = 5;
+
 export interface SkyObject {
   id: string;
-  kind: 'moon' | 'planet' | 'star' | 'constellation' | 'target';
+  kind: 'sun' | 'moon' | 'planet' | 'star' | 'constellation' | 'target';
   name: string;
   /** What it is, for someone who has just tapped it. */
   detail: string;
@@ -28,6 +31,8 @@ export interface SkyScene {
   lines: { constellation: string; points: Vector[] }[];
   /** Degrees, for the brightness of the sky. */
   sun: number;
+  /** Magnitude of the faintest stars that twilight does not hide. */
+  faintest: number;
 }
 
 /** Everything in the sky of a place at one moment, also what is below the horizon. */
@@ -55,6 +60,16 @@ export function sceneAt(
       at: toVector(positionOf(body, time, place)),
     };
   });
+  const sun: SkyObject = {
+    id: 'Sun',
+    kind: 'sun',
+    name: bodies.Sun,
+    detail: say.sun,
+    magnitude: -27,
+    color: 0,
+    at: toVector(positionOf('Sun', time, place)),
+  };
+  const sunHeight = sunAltitude(time, place);
   const placed = stars.map((star) => ({ ...star, at: locate(...star.position) }));
   const named = placed.flatMap(({ name, constellation, ...star }): SkyObject[] => {
     if (!name) return [];
@@ -85,7 +100,7 @@ export function sceneAt(
     return { id, kind: 'target', name, detail, magnitude: 3, color: 0, at: locate(ra, dec) };
   });
   return {
-    objects: [...near, ...named, ...figures, ...targets],
+    objects: [sun, ...near, ...named, ...figures, ...targets],
     stars: placed.filter(({ name }) => !name),
     lines: constellations.flatMap(({ id, lines }) =>
       lines.map((line) => ({
@@ -93,7 +108,8 @@ export function sceneAt(
         points: line.map((position) => locate(...position)),
       })),
     ),
-    sun: sunAltitude(time, place),
+    sun: sunHeight,
+    faintest: sunHeight > -12 ? 4.6 - (sunHeight + 12) * 0.4 : ALL_STARS,
   };
 }
 
