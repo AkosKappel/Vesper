@@ -14,3 +14,12 @@
   Cache-Control: public, max-age=31536000, immutable
 /media/*
   Cache-Control: public, max-age=31536000, immutable
+# Pictures that change once in years. A changed one gets another name.
+/globes/*
+  Cache-Control: public, max-age=2592000
+/planets/*
+  Cache-Control: public, max-age=2592000
+/moon.webp
+  Cache-Control: public, max-age=2592000
+/world.svg
+  Cache-Control: public, max-age=2592000

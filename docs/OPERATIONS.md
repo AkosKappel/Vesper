@@ -28,6 +28,16 @@ The local store starts empty, also after the KV id in `wrangler.jsonc` changes. 
 | Address | `https://vesper.akoskappel.dev`, a custom domain set in `wrangler.jsonc` |
 | Deploys | Every push to `main`, after the checks, browser tests and Lighthouse have passed ([ci.yml](../.github/workflows/ci.yml)). By hand: `pnpm build && pnpm exec wrangler deploy` |
 
+## Caching
+
+| What | How long | Where |
+| --- | --- | --- |
+| Scripts, styles, fonts | A year, the name changes with the content | `public/_headers` |
+| Surfaces of the globes, planets, the Moon, the world map | 30 days. A changed picture needs a new name | `public/_headers` |
+| Satellites | 30 minutes in the browser, 30 in KV near the visitor | `worker/index.ts` |
+| Asteroids | 6 hours in the browser | `worker/index.ts` |
+| Everything seen once, for offline use | Until replaced | `public/sw.js` |
+
 ## Free plan limits
 
 Checked 2026-12-27 ([Workers](https://developers.cloudflare.com/workers/platform/limits/), [KV](https://developers.cloudflare.com/kv/platform/limits/)). Those per day and the schedules apply to the whole account, which Movie Night and the portfolio assistant share.

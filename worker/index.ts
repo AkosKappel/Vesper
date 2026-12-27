@@ -39,7 +39,8 @@ async function answer(request: Request, env: Env): Promise<Response> {
 }
 
 async function satellites(env: Env): Promise<Response> {
-  const data = await env.DATA.get(KEY);
+  // Kept close to the visitor for as long as browsers keep it: the data changes every 6 hours.
+  const data = await env.DATA.get(KEY, { cacheTtl: 1800 });
   if (!data) return problem(503, 'No satellite data yet');
   return new Response(data, {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=1800' },
