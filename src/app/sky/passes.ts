@@ -90,6 +90,7 @@ export function findPasses({ satellites, place, dark }: PassRequest): Pass[] {
       id: `${satellite.NORAD_CAT_ID}-${Math.round(start / 60_000)}`,
       satellite: satellite.NORAD_CAT_ID,
       name: satellite.OBJECT_NAME,
+      train: satellite.TRAIN,
       start: track[0],
       highest,
       end: track[track.length - 1],

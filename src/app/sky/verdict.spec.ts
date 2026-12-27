@@ -80,6 +80,16 @@ describe('bestPass', () => {
     expect(bestPass([testPass({ top: 80, cloudCover: 90 }), clear])).toBe(clear);
   });
 
+  it('prefers a Starlink train to other satellites, but not to a space station', () => {
+    const train = testPass({ satellite: 2, train: 20, top: 30 });
+    const faint = testPass({ satellite: 1, top: 85 });
+    const station = testPass({ top: 20 });
+
+    expect(bestPass([faint, train])).toBe(train);
+    expect(bestPass([faint, train, station])).toBe(station);
+    expect(verdict(NIGHT, [train], [], NOW, 'UTC', EN).detail).toContain('A Starlink train');
+  });
+
   it('prefers a space station to a higher faint satellite', () => {
     const station = testPass({ top: 30 });
 

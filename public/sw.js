@@ -3,7 +3,7 @@
 // first and taken from the cache when there is no answer in time.
 const CACHE = 'vesper';
 const PATIENCE = 4000;
-const DATA = ['https://api.open-meteo.com', self.location.origin];
+const DATA = ['https://api.open-meteo.com', 'https://services.swpc.noaa.gov', self.location.origin];
 
 const isHashed = ({ origin, pathname }) =>
   origin === self.location.origin && /-[A-Z0-9]{8}\.(js|css|woff2)$/.test(pathname);

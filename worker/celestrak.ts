@@ -1,6 +1,8 @@
 import type { Satellite } from '../src/app/sky/satellite';
+import { findTrains } from './trains';
 
-const SOURCE = 'https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv';
+const source = (group: string) =>
+  `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=csv`;
 
 const TEXT = ['OBJECT_NAME', 'OBJECT_ID', 'EPOCH'];
 const NUMBERS = [
@@ -37,11 +39,22 @@ export function parseSatellites(csv: string): Satellite[] {
 }
 
 /** One attempt only: CelesTrak blocks addresses that repeat failed requests. */
-export async function fetchSatellites(): Promise<Satellite[]> {
-  const response = await fetch(SOURCE);
+async function download(group: string): Promise<Satellite[]> {
+  const response = await fetch(source(group));
   if (!response.ok) throw new Error(`CelesTrak answered with status ${response.status}`);
 
   const satellites = parseSatellites(await response.text());
   if (satellites.length === 0) throw new Error('CelesTrak sent no satellites');
   return satellites;
+}
+
+/** The brightest satellites and the fresh Starlink trains, without which the rest still works. */
+export async function fetchSatellites(): Promise<Satellite[]> {
+  const brightest = await download('visual');
+  try {
+    return [...brightest, ...findTrains(await download('last-30-days'), new Date())];
+  } catch (error) {
+    console.error(error);
+    return brightest;
+  }
 }

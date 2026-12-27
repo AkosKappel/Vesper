@@ -18,15 +18,17 @@ import { CalendarButton } from '../calendar/calendar-button';
 import { Clock } from '../clock';
 import { clearestCover, cloudCoverAt, cloudResource } from '../data/clouds';
 import { satelliteResource } from '../data/satellites';
+import { spaceWeatherResource } from '../data/space-weather';
 import { Language } from '../language/language';
 import { LanguageSwitch } from '../language/language-switch';
 import { fromParams, Place } from '../place/place';
+import { auroraDuring } from '../sky/aurora';
 import { moonDuring, planetsDuring } from '../sky/bodies';
 import { Night, nightAt, NoNight } from '../sky/night';
 import { Pass, PassForecast } from '../sky/pass';
 import { Calculator } from '../sky/calculator';
 import { bestPass, verdict } from '../sky/verdict';
-import { calendarDay, clock, instruction, isStation, passName } from '../sky/words';
+import { calendarDay, clock, instruction, isHighlight, passName } from '../sky/words';
 import { Asteroids } from './asteroids';
 import { ComingNights } from './coming-nights';
 import { NightTimeline } from './night-timeline';
@@ -95,6 +97,16 @@ export class Tonight {
     const dark = this.realNight()?.dark;
     return dark ? planetsDuring(dark, this.place()) : [];
   });
+  private readonly spaceWeather = spaceWeatherResource();
+  /** Unknown is the same as none: without a forecast nothing is promised. */
+  protected readonly aurora = computed(() => {
+    const dark = this.realNight()?.dark;
+    const aurora =
+      dark &&
+      this.spaceWeather.hasValue() &&
+      auroraDuring(dark, this.place(), this.spaceWeather.value());
+    return aurora && aurora.end > this.now() ? aurora : null;
+  });
   private readonly planetsAhead = computed(() =>
     this.planets()
       .filter(({ end }) => end > this.now())
@@ -124,8 +136,8 @@ export class Tonight {
       .filter(({ end }) => end.time > this.now())
       .map((pass) => ({ ...pass, cloudCover: cloudCoverAt(this.forecast(), pass.highest.time) }));
   });
-  protected readonly stations = computed(() => this.ahead().filter(isStation));
-  protected readonly others = computed(() => this.ahead().filter((pass) => !isStation(pass)));
+  protected readonly highlights = computed(() => this.ahead().filter(isHighlight));
+  protected readonly others = computed(() => this.ahead().filter((pass) => !isHighlight(pass)));
 
   protected readonly failed = computed(() => !!(this.satellites.error() ?? this.passes.error()));
   protected readonly loading = computed(

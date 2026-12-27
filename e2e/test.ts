@@ -47,6 +47,9 @@ export const test = base.extend<{ cloudCover: number }>({
     await context.route('https://geocoding-api.open-meteo.com/**', (route) =>
       route.fulfill({ json: PLACES }),
     );
+    await context.route('https://services.swpc.noaa.gov/**', (route) =>
+      route.fulfill({ json: [{ time_tag: '2026-12-27T18:00:00', kp: 8 }] }),
+    );
     await context.route('**/api/asteroids', (route) => route.fulfill({ json: ASTEROIDS }));
     await page.clock.install({ time: EVENING });
 

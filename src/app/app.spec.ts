@@ -21,6 +21,8 @@ const ASTEROID = {
   largest: 23,
 };
 
+const STORM = [{ time_tag: '2026-12-27T18:00:00', kp: 8.33 }];
+
 describe('app', () => {
   let http: HttpTestingController;
 
@@ -56,6 +58,7 @@ describe('app', () => {
       for (let round = 0; round < 3; round++) {
         await new Promise((resolve) => setTimeout(resolve, 10));
         http.match('/api/asteroids').forEach((request) => request.flush([ASTEROID]));
+        http.match(({ url }) => url.includes('noaa')).forEach((request) => request.flush(STORM));
       }
       await harness.fixture.whenStable();
     };
@@ -96,6 +99,7 @@ describe('app', () => {
     expect(page.querySelectorAll('app-pass-list li')).toHaveLength(2);
     expect(page.querySelector('app-pass-countdown')?.textContent).toContain('42:00');
     expect(page.querySelector('app-asteroids')?.textContent).toContain('1.1 times as far');
+    expect(page.textContent).toContain('Possible from 19:00 to 22:00, low in the north.');
   });
 
   it('explains the pass that is chosen', async () => {

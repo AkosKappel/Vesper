@@ -51,7 +51,7 @@
       @if (passMarks().length) {
         <li class="timeline-row">
           <div>
-            <h3 class="font-medium">{{ text().stations }}</h3>
+            <h3 class="font-medium">{{ text().highlights }}</h3>
             <p class="text-sm text-mist">{{ passText() }}</p>
           </div>
           <div aria-hidden="true" class="timeline-track h-3">
@@ -61,6 +61,22 @@
                 [style.left.%]="mark.x"
               ></span>
             }
+          </div>
+        </li>
+      }
+
+      @if (auroraRow(); as row) {
+        <li class="timeline-row">
+          <div>
+            <h3 class="font-medium">{{ row.name }}</h3>
+            <p class="text-sm text-mist">{{ row.text }}</p>
+          </div>
+          <div aria-hidden="true" class="timeline-track h-3">
+            <span
+              class="absolute inset-y-0 rounded-full bg-aurora"
+              [style.left.%]="row.bar.left"
+              [style.width.%]="row.bar.width"
+            ></span>
           </div>
         </li>
       }

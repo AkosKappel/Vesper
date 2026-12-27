@@ -61,6 +61,8 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-06 | Search engines and sharing | 🟠 P2 | ✅ Done | 2026-12-27. Description, share image, canonical address, sitemap and `robots.txt`. The share texts are English only, because crawlers do not run the app. |
 | L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
 | L-08 | Live mode | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-09. Countdown to the chosen pass, then a dot on the path and where to look at that second. |
+| L-09 | Northern lights | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-06. NOAA's forecast of the Kp index and the magnetic latitude of the place. Appears only when there is a chance: in Slovakia from about Kp 7.5, in northern Norway every dark night. |
+| L-10 | Fresh Starlink trains | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-07. A second CelesTrak group in the same scheduled job. A launch counts while most of its satellites fly within 30 degrees of the orbit, which lasts a few days. None on 2026-12-27: the last launch had spread over 80 degrees. |
 
 ## Ideas
 
@@ -69,8 +71,6 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | ID | Idea | Value | Effort | Notes |
 | --- | --- | --- | --- | --- |
 | **Reasons to look up** | | | | |
-| I-06 | Northern lights | High | Medium | NOAA's forecast of the Kp index (checked), turned into "possible from your latitude". Rare in Slovakia, so it appears only when there is a chance |
-| I-07 | Fresh Starlink trains | High | Medium | The chain of lights people ask about. Needs another CelesTrak group and a rule for "launched recently"; mind the download rules |
 | I-08 | Rocket launches | Medium | Medium | Launch Library 2 (checked). Few requests per hour are allowed, so through the scheduled job |
 | **During the pass** | | | | |
 | I-04 | Point the phone at the sky | High | Large | Device orientation; needs permission on iOS and drifts. A simple arrow "turn left" may be enough |

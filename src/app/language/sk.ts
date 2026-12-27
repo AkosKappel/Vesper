@@ -40,6 +40,7 @@ export const SK: Messages = {
   names: {
     station: 'Vesmírna stanica',
     chineseStation: 'Čínska vesmírna stanica',
+    train: (count) => `Reťaz ${count} družíc Starlink`,
     hubble: 'Hubblov teleskop',
     rocket: (name) => `Raketový stupeň ${name}`,
     satellite: (name) => `Družica ${name}`,
@@ -86,8 +87,15 @@ export const SK: Messages = {
       covered: 'Celú noc zamračené.',
       clearest: (time) => `Najjasnejšie okolo ${time}.`,
     },
-    stations: 'Vesmírne stanice',
+    highlights: 'Najjasnejšie prelety',
     noPlanets: 'Dnes v noci nevidno žiadnu planétu.',
+  },
+
+  aurora: {
+    name: { north: 'Polárna žiara', south: 'Polárna žiara' },
+    chance: { north: 'Môže sa objaviť polárna žiara.', south: 'Môže sa objaviť polárna žiara.' },
+    low: (from, to, where) => `Možná od ${from} do ${to}, nízko ${where}. Choď niekam do tmy.`,
+    overhead: (from, to) => `Možná od ${from} do ${to}, aj nad hlavou.`,
   },
 
   instruction: {
@@ -121,6 +129,7 @@ export const SK: Messages = {
     planetsHidden: 'Na oblohe sú planéty, ale zrejme ich zakryjú mraky.',
     station: 'Vesmírna stanica',
     chineseStation: 'Čínska vesmírna stanica',
+    train: 'Reťaz družíc Starlink',
     fainter: 'Slabšia družica',
     hidden: (what, time) => `${what} preletí o ${time}, ale zrejme ju zakryjú mraky.`,
     passes: (what, height, where) => `${what} preletí ${height} ${where}.`,
@@ -141,15 +150,20 @@ export const SK: Messages = {
     failed: 'Obloha neodpovedá.',
     failedDetail: 'Údaje o družiciach sa nepodarilo načítať.',
     retry: 'Skúsiť znova',
-    stations: 'Vesmírne stanice dnes v noci',
-    noStations: 'Dnes v noci odtiaľto žiadnu nevidno.',
+    highlights: 'Najjasnejšie prelety dnes v noci',
+    noHighlights: 'Vesmírnu stanicu dnes v noci odtiaľto nevidno.',
     fainter: 'Slabšie družice',
     fainterDetail:
       'Väčšina vyzerá ako obyčajná hviezda, ktorá sa hýbe. Treba tmavé miesto a trochu trpezlivosti.',
     updated: (time) => `Dráhy družíc z ${time}.`,
     offline: 'Si bez pripojenia. Toto je posledná uložená predpoveď.',
     old: 'Sú staré niekoľko dní, preto sa časy môžu líšiť o minúty.',
-    sources: { satellites: 'Družice:', weather: 'Oblačnosť a miesta:', asteroids: 'Asteroidy:' },
+    sources: {
+      satellites: 'Družice:',
+      weather: 'Oblačnosť a miesta:',
+      asteroids: 'Asteroidy:',
+      aurora: 'Polárna žiara:',
+    },
   },
 
   calendar: 'Do kalendára',

@@ -1,4 +1,5 @@
 import { Messages } from '../language/en';
+import { Aurora } from './aurora';
 import { isBright, Moon, PlanetShowing } from './bodies';
 import { SkyEvent } from './events';
 import { Span } from './night';
@@ -61,7 +62,11 @@ const HUBBLE = 20580;
 /** Space stations are far brighter than everything else in the list. */
 export const isStation = ({ satellite }: Pass) => STATIONS.includes(satellite);
 
-export function passName({ satellite, name }: Pass, { names }: Messages): string {
+/** What people go outside for. The rest is faint. */
+export const isHighlight = (pass: Pass) => isStation(pass) || !!pass.train;
+
+export function passName({ satellite, name, train }: Pass, { names }: Messages): string {
+  if (train) return names.train(train);
   if (satellite === STATION) return names.station;
   if (satellite === CHINESE_STATION) return names.chineseStation;
   if (satellite === HUBBLE) return names.hubble;
@@ -137,6 +142,15 @@ export function cloudyHours(
   if (levels.size === 1) return timeline.clouds[cloudLevel(hours[0].cover)];
   const clearest = hours.reduce((best, hour) => (hour.cover < best.cover ? hour : best));
   return timeline.clouds.clearest(clock(clearest.time, timeZone));
+}
+
+export function auroraText(
+  { start, end, overhead, southern }: Aurora,
+  timeZone: string,
+  { aurora, inThe }: Messages,
+): string {
+  const [from, to] = [clock(start, timeZone), clock(end, timeZone)];
+  return overhead ? aurora.overhead(from, to) : aurora.low(from, to, inThe(southern ? 4 : 0));
 }
 
 export function eventText(

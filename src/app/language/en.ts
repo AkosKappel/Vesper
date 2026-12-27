@@ -26,6 +26,7 @@ export const EN = {
   names: {
     station: 'Space station',
     chineseStation: 'Chinese space station',
+    train: (count: number) => `Starlink train of ${count} satellites`,
     hubble: 'Hubble telescope',
     rocket: (name: string) => `Rocket stage ${name}`,
     satellite: (name: string) => `Satellite ${name}`,
@@ -74,8 +75,16 @@ export const EN = {
       covered: 'Cloudy all night.',
       clearest: (time: string) => `Clearest around ${time}.`,
     },
-    stations: 'Space stations',
+    highlights: 'Brightest passes',
     noPlanets: 'No planet can be seen tonight.',
+  },
+
+  aurora: {
+    name: { north: 'Northern lights', south: 'Southern lights' },
+    chance: { north: 'Northern lights are possible.', south: 'Southern lights are possible.' },
+    low: (from: string, to: string, where: string) =>
+      `Possible from ${from} to ${to}, low ${where}. Go somewhere dark.`,
+    overhead: (from: string, to: string) => `Possible from ${from} to ${to}, even overhead.`,
   },
 
   instruction: {
@@ -111,6 +120,7 @@ export const EN = {
     planetsHidden: 'Planets are up, but clouds will probably hide them.',
     station: 'The space station',
     chineseStation: 'The Chinese space station',
+    train: 'A Starlink train',
     fainter: 'A fainter satellite',
     hidden: (what: string, time: string) =>
       `${what} passes at ${time}, but clouds will probably hide it.`,
@@ -131,15 +141,20 @@ export const EN = {
     failed: 'No answer from the sky.',
     failedDetail: 'The satellite data could not be loaded.',
     retry: 'Try again',
-    stations: 'Space stations tonight',
-    noStations: 'None can be seen from here tonight.',
+    highlights: 'Brightest passes tonight',
+    noHighlights: 'No space station can be seen from here tonight.',
     fainter: 'Fainter satellites',
     fainterDetail:
       'Most look like an ordinary star that moves. You need a dark place and a little patience.',
     updated: (time: string) => `Orbits from ${time}.`,
     offline: 'You are offline. This is the last saved forecast.',
     old: 'They are several days old, so times may be off by minutes.',
-    sources: { satellites: 'Satellites:', weather: 'Clouds and places:', asteroids: 'Asteroids:' },
+    sources: {
+      satellites: 'Satellites:',
+      weather: 'Clouds and places:',
+      asteroids: 'Asteroids:',
+      aurora: 'Northern lights:',
+    },
   },
 
   calendar: 'Add to calendar',

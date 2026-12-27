@@ -1,10 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { CloudForecast, cloudCoverAt } from '../data/clouds';
 import { Language } from '../language/language';
-import { Moon, PlanetShowing, Showing } from '../sky/bodies';
-import { Night } from '../sky/night';
+import { Moon, PlanetShowing } from '../sky/bodies';
+import { Aurora } from '../sky/aurora';
+import { Night, Span } from '../sky/night';
 import { Pass } from '../sky/pass';
-import { clock, cloudyHours, moonText, showingText } from '../sky/words';
+import { auroraText, clock, cloudyHours, moonText, showingText } from '../sky/words';
 import { MoonPhase } from './moon-phase';
 
 const HOUR = 3_600_000;
@@ -23,6 +24,7 @@ export class NightTimeline {
   readonly planets = input.required<PlanetShowing[]>();
   readonly passes = input.required<Pass[]>();
   readonly clouds = input.required<CloudForecast | undefined>();
+  readonly aurora = input.required<Aurora | null>();
 
   protected readonly messages = inject(Language).messages;
   protected readonly text = computed(() => this.messages().timeline);
@@ -83,6 +85,16 @@ export class NightTimeline {
     const { showing } = this.moon();
     return showing && this.bar(showing);
   });
+  protected readonly auroraRow = computed(() => {
+    const aurora = this.aurora();
+    return (
+      aurora && {
+        name: this.messages().aurora.name[aurora.southern ? 'south' : 'north'],
+        text: auroraText(aurora, this.timeZone(), this.messages()),
+        bar: this.bar(aurora),
+      }
+    );
+  });
   protected readonly darkBar = computed(() => {
     const { dark } = this.night();
     return dark && this.clip(this.across(dark.start), this.across(dark.end));
@@ -100,7 +112,7 @@ export class NightTimeline {
     return x > 0 && x < 100 ? x : null;
   });
 
-  private bar({ start, end }: Showing) {
+  private bar({ start, end }: Span) {
     return this.clip(this.across(start), this.across(end));
   }
 

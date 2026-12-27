@@ -13,6 +13,8 @@ export interface Pass {
   satellite: number;
   /** Name in the satellite catalogue. */
   name: string;
+  /** Number of satellites in a chain that passes together. */
+  train?: number;
   start: SkyPoint;
   highest: SkyPoint;
   end: SkyPoint;

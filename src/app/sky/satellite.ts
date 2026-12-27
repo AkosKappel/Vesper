@@ -13,6 +13,8 @@ export interface Satellite {
   BSTAR: number;
   MEAN_MOTION_DOT: number;
   MEAN_MOTION_DDOT: number;
+  /** Number of satellites when this one stands for a chain of them. */
+  TRAIN?: number;
 }
 
 export interface SatelliteData {

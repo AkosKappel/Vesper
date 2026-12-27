@@ -34,6 +34,9 @@
         <h1 class="headline">{{ verdict().headline }}</h1>
         <p class="mt-5 max-w-md text-lg text-pretty text-paper/85 lg:text-xl">
           {{ verdict().detail }}
+          @if (aurora(); as lights) {
+            {{ messages().aurora.chance[lights.southern ? 'south' : 'north'] }}
+          }
         </p>
       }
     </div>
@@ -56,18 +59,18 @@
       <app-pass-countdown [pass]="pass" />
     </div>
 
-    <section aria-labelledby="stations" class="px-5 pt-10 sm:px-8">
-      <h2 id="stations" class="mb-3 text-lg font-semibold">{{ text().stations }}</h2>
-      @if (stations().length) {
+    <section aria-labelledby="highlights" class="px-5 pt-10 sm:px-8">
+      <h2 id="highlights" class="mb-3 text-lg font-semibold">{{ text().highlights }}</h2>
+      @if (highlights().length) {
         <app-pass-list
           class="-mx-4 block sm:mx-0"
-          [passes]="stations()"
+          [passes]="highlights()"
           [selected]="pass.id"
           [timeZone]="place().timeZone"
           (choose)="select($event)"
         />
       } @else {
-        <p class="text-mist">{{ text().noStations }}</p>
+        <p class="text-mist">{{ text().noHighlights }}</p>
       }
     </section>
 
@@ -106,8 +109,9 @@
         [timeZone]="place().timeZone"
         [moon]="moon()!"
         [planets]="planets()"
-        [passes]="stations()"
+        [passes]="highlights()"
         [clouds]="forecast()"
+        [aurora]="aurora()"
       />
 
       <div class="grid gap-14 px-5 pt-14 sm:px-8 lg:grid-cols-2 lg:gap-10">
@@ -145,6 +149,8 @@
     <a class="underline" href="https://open-meteo.com">Open-Meteo</a>.
     {{ text().sources.asteroids }}
     <a class="underline" href="https://cneos.jpl.nasa.gov">NASA JPL</a>.
+    {{ text().sources.aurora }}
+    <a class="underline" href="https://www.swpc.noaa.gov">NOAA</a>.
   </p>
   <app-language-switch class="mt-4 block" />
 </footer>

@@ -52,6 +52,19 @@ describe('worker', () => {
     expect(await response.json()).toMatchObject({ satellites: [{ NORAD_CAT_ID: 25544 }] });
   });
 
+  it('works without the list of new launches', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.stubGlobal('fetch', async (url: string) =>
+      url.includes('last-30-days') ? new Response('', { status: 403 }) : new Response(CSV),
+    );
+    const { get, update } = setup();
+    await update();
+
+    expect(await (await get('/api/satellites')).json()).toMatchObject({
+      satellites: [{ NORAD_CAT_ID: 25544 }],
+    });
+  });
+
   it.each([
     ['an error', () => new Response('blocked', { status: 403 })],
     ['a page without satellites', () => new Response('<html>Maintenance</html>')],
