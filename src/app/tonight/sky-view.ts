@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { across, compass, trackPath } from '../sky/panorama';
-import { Pass, SkyPoint } from '../sky/pass';
+import { entersShadow, leavesShadow, Pass, SkyPoint } from '../sky/pass';
 import { clock } from '../sky/words';
 
 /** The sky as seen when facing the highest point of a pass. Decorative: the caption says the same. */
@@ -21,11 +21,25 @@ export class SkyView {
   protected readonly end = computed(() => this.mark(this.pass().end));
   protected readonly toTheRight = computed(() => this.end().x > this.start().x);
 
-  /** Below the arc, unless the pass ends near its highest point, where the arc is in the way. */
-  protected readonly endLabelOnTheRight = computed(() => {
-    const nearTheMiddle = Math.abs(this.end().x - 50) < 25;
-    return this.toTheRight() === nearTheMiddle;
-  });
+  protected readonly fadesIn = computed(() => leavesShadow(this.pass()));
+  protected readonly fadesOut = computed(() => entersShadow(this.pass()));
+
+  /** A pass that begins or ends at its highest point needs no third label there. */
+  protected readonly showHighest = computed(
+    () => Math.min(this.distance(this.start()), this.distance(this.end())) > 8,
+  );
+  protected readonly startLabel = computed(() => this.labelSide(this.start(), this.toTheRight()));
+  protected readonly endLabel = computed(() => this.labelSide(this.end(), !this.toTheRight()));
+
+  private distance({ x, y }: { x: number; y: number }): number {
+    return Math.hypot(x - this.highest().x, y - this.highest().y);
+  }
+
+  /** Under the arc, unless the point is near the middle, where the arc would be in the way. */
+  private labelSide({ x }: { x: number }, arcOnTheRight: boolean): string {
+    const nearTheMiddle = Math.abs(x - 50) < 25;
+    return arcOnTheRight !== nearTheMiddle ? 'left-4' : 'right-4 text-right';
+  }
 
   private mark(point: SkyPoint) {
     return {

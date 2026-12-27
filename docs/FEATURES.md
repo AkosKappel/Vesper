@@ -6,11 +6,11 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 
 | Feature | Phase | Status | Backlog |
 | --- | --- | --- | --- |
-| [Place](#place) | 1 | Planned | F-07 |
-| [Passes](#passes) | 1 | Planned | F-01, F-04 to F-06, F-08, V-05 |
-| [Clouds](#clouds) | 2 | Planned | V-02 |
+| [Place](#place) | 1 | In progress | F-07 |
+| [Passes](#passes) | 1 | In progress | F-01, F-04 to F-06, F-08, V-05 |
+| [Clouds](#clouds) | 2 | In progress | V-02 |
 | [Sky chart](#sky-chart) | 2 | In progress | V-03, S-05 |
-| [Verdict](#verdict) | 2 | Planned | V-04 |
+| [Verdict](#verdict) | 2 | In progress | V-04 |
 | [Night vision](#night-vision) | 2 | In progress | V-06 |
 | [Moon and planets](#moon-and-planets) | 3 | Planned | S-01, S-02 |
 | [Timeline](#timeline) | 3 | Planned | S-03 |
@@ -27,10 +27,10 @@ Search by name, or use the device's location after a click. The place is in the 
 
 ## Passes
 
-Satellites that can be seen from the place tonight, in order of time, the space station highlighted.
+Satellites that can be seen from the place tonight, in order of time. The space stations come first; the many fainter satellites are folded away below them. Finished passes disappear.
 
 - Each shows when it appears, where, how high it climbs, where it disappears and for how long it is visible.
-- A satellite that fades in the middle of the sky says so: it entered the Earth's shadow.
+- A satellite that fades in the middle of the sky says so: it entered the Earth's shadow. One that lights up there says so too.
 - Only passes that reach at least 10 degrees above the horizon count.
 - The age of the orbit data is shown. Data older than three days carries a warning.
 - A night without passes says so and is not an error.
@@ -50,7 +50,7 @@ The horizon as you see it when facing the pass, with compass points below and he
 
 ## Verdict
 
-One sentence on top: whether tonight is worth it and what to see first, for example "Worth it: the space station crosses high in the south at 18:42, and the sky should be clear."
+The headline: whether to go outside and when, for example "Step outside at 18:42. The space station passes high in the south. The sky should be clear."
 
 - The rules are written by hand and unit tested, so every verdict can be explained.
 - It never promises more than the data: uncertain clouds lead to a cautious sentence.

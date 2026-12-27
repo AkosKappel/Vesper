@@ -1,44 +1,129 @@
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { NightVision } from '../night-vision';
-import { SAMPLE_NIGHT } from '../samples/tonight';
-import { Pass } from '../sky/pass';
-import { clock, clouds, direction, height } from '../sky/words';
+import {
+  afterRenderEffect,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  linkedSignal,
+  resource,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Clock } from '../clock';
+import { cloudCoverAt, cloudResource } from '../data/clouds';
+import { satelliteResource } from '../data/satellites';
+import { NightVisionToggle } from '../night-vision-toggle';
+import { fromParams, Place } from '../place/place';
+import { Night, nightAt, NoNight } from '../sky/night';
+import { Pass, PassForecast } from '../sky/pass';
+import { PassFinder } from '../sky/pass-finder';
+import { bestPass, verdict } from '../sky/verdict';
+import { calendarDay, clock, instruction, isStation, passName } from '../sky/words';
+import { PassList } from './pass-list';
 import { SkyView } from './sky-view';
 
+/** Predictions from older orbits can be wrong by minutes. */
+const OLD_DATA = 3 * 86_400_000;
+
+const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
+  'dark' in a && 'dark' in b && Math.abs(a.start.getTime() - b.start.getTime()) < 60_000;
+
 @Component({
-  imports: [SkyView],
+  imports: [NightVisionToggle, PassList, RouterLink, SkyView],
   selector: 'app-tonight',
   templateUrl: './tonight.html',
 })
 export class Tonight {
-  protected readonly nightVision = inject(NightVision);
-  protected readonly night = SAMPLE_NIGHT;
-  protected readonly selected = signal(this.night.passes[0]);
+  private readonly finder = inject(PassFinder);
+  private readonly params = toSignal(inject(ActivatedRoute).queryParams, { requireSync: true });
+  private readonly now = inject(Clock).now;
 
-  /** The afterglow is strongest at the start of the night and never quite gone. */
-  protected readonly glow = computed(() =>
-    Math.min(1, Math.max(0.35, 1 + (this.selected().sunAltitude + 12) / 18)),
+  /** The route's guard lets only valid places in. The last one stays while leaving the page. */
+  protected readonly place = linkedSignal<Place | null, Place>({
+    source: () => fromParams(this.params()),
+    computation: (place, previous) => place ?? previous!.value,
+  });
+
+  protected readonly satellites = satelliteResource();
+  private readonly clouds = cloudResource(this.place);
+
+  private readonly night = computed(() => nightAt(this.now(), this.place()), { equal: sameNight });
+
+  private readonly passes = resource({
+    params: () => {
+      const night = this.night();
+      if (!this.satellites.hasValue() || !('dark' in night) || !night.dark) return undefined;
+      return {
+        satellites: this.satellites.value().satellites,
+        place: this.place(),
+        dark: night.dark,
+      };
+    },
+    loader: ({ params, abortSignal }) => this.finder.find(params, abortSignal),
+  });
+
+  /** Everything that can still be seen tonight. */
+  private readonly ahead = computed<PassForecast[]>(() => {
+    const passes: Pass[] = this.passes.hasValue() ? this.passes.value() : [];
+    const forecast = this.clouds.hasValue() ? this.clouds.value() : undefined;
+    return passes
+      .filter(({ end }) => end.time > this.now())
+      .map((pass) => ({ ...pass, cloudCover: cloudCoverAt(forecast, pass.highest.time) }));
+  });
+  protected readonly stations = computed(() => this.ahead().filter(isStation));
+  protected readonly others = computed(() => this.ahead().filter((pass) => !isStation(pass)));
+
+  protected readonly failed = computed(() => !!(this.satellites.error() ?? this.passes.error()));
+  protected readonly loading = computed(
+    () => this.satellites.isLoading() || this.passes.isLoading() || this.clouds.isLoading(),
+  );
+  protected readonly verdict = computed(() =>
+    verdict(this.night(), this.ahead(), this.now(), this.place().timeZone),
   );
 
-  private readonly sky = viewChild.required('sky', { read: ElementRef<HTMLElement> });
+  protected readonly passName = passName;
+  private readonly chosen = signal<string | null>(null);
+  protected readonly selected = computed(
+    () => this.ahead().find(({ id }) => id === this.chosen()) ?? bestPass(this.ahead()),
+  );
+  protected readonly instruction = computed(() => {
+    const pass = this.selected();
+    return pass && instruction(pass, this.place().timeZone);
+  });
+
+  /** The afterglow is strongest at dusk and dawn and never quite gone. */
+  protected readonly glow = computed(() => {
+    const sun = this.selected()?.sunAltitude ?? -12;
+    return Math.min(1, Math.max(0.35, 1 + (sun + 12) / 18));
+  });
+
+  protected readonly updated = computed(() => {
+    if (!this.satellites.hasValue()) return null;
+    const time = new Date(this.satellites.value().updated);
+    const { timeZone } = this.place();
+    return {
+      text: `${calendarDay(time, timeZone)}, ${clock(time, timeZone)}`,
+      old: this.now().getTime() - time.getTime() > OLD_DATA,
+    };
+  });
+
+  private readonly sky = viewChild('sky', { read: ElementRef<HTMLElement> });
+
+  constructor() {
+    // On a phone the chart may have scrolled out of view when a pass in the list is chosen.
+    afterRenderEffect(() => {
+      if (this.chosen()) this.sky()?.nativeElement.scrollIntoView({ block: 'nearest' });
+    });
+  }
 
   protected select(pass: Pass): void {
-    this.selected.set(pass);
-    this.sky().nativeElement.scrollIntoView({ block: 'nearest' });
+    this.chosen.set(pass.id);
   }
 
-  protected time(date: Date): string {
-    return clock(date, this.night.timeZone);
-  }
-
-  protected instruction({ start, highest, end, fades }: Pass): string {
-    const minutes = Math.round((end.time.getTime() - start.time.getTime()) / 60_000);
-    const last = fades ? 'fades into shadow' : 'sinks';
-    const path = highest.altitude < 25 ? 'stays low' : `climbs ${height(highest.altitude)}`;
-    return `Look ${direction(start.azimuth)} at ${this.time(start.time)}. It ${path} in the ${direction(highest.azimuth)} and ${last} in the ${direction(end.azimuth)}, ${minutes} minutes later.`;
-  }
-
-  protected summary({ highest, cloudCover }: Pass): string {
-    return `${clouds(cloudCover)}, ${height(highest.altitude)} in the ${direction(highest.azimuth)}`;
+  protected retry(): void {
+    if (this.satellites.error()) this.satellites.reload();
+    else this.passes.reload();
   }
 }

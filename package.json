@@ -7,7 +7,7 @@
     "dev:api": "wrangler dev",
     "build": "ng build",
     "preview": "ng build && wrangler dev",
-    "typecheck": "wrangler types && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.worker.json",
+    "typecheck": "wrangler types && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.webworker.json && tsc --noEmit -p tsconfig.worker.json",
     "check": "prettier --check . && ng lint",
     "check:fix": "prettier --write . && ng lint --fix",
     "test": "ng test --watch=false && vitest run --dir worker"
@@ -20,7 +20,9 @@
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "astronomy-engine": "^2.1.19",
     "rxjs": "~7.8.0",
+    "satellite.js": "^7.2.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {

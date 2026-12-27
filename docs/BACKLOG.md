@@ -16,24 +16,24 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
 | F-00 | Repository, app and documentation | 🔴 P1 | ✅ Done | 2026-12-27. Angular without zone.js, Tailwind CSS, ESLint, Prettier, Vitest, a Worker with one placeholder answer. |
-| F-01 | Satellite data job | 🔴 P1 | ⬜ To do | Scheduled Worker fetches CelesTrak's `visual` group as CSV into KV; `/api/satellites` serves it with its age. See [API.md](API.md#celestrak). |
+| F-01 | Satellite data job | 🔴 P1 | ✅ Done | 2026-12-27. Every 6 hours, one attempt, old data stays after a failure. Run once locally against the live address: 156 satellites. |
 | F-02 | First deployment, settle RISK-1 | 🔴 P1 | ⬜ To do | Needs the owner's OK. Watch for a few days whether CelesTrak answers the Worker ([RISK-1](ARCHITECTURE.md#risks)). |
 | F-03 | GitHub repository and CI | 🔴 P1 | 🚧 In progress | 2026-12-27: repository created by the owner. Left: check, typecheck, test and build; deployment from `main` afterwards. |
-| F-04 | Night at a place | 🔴 P1 | ⬜ To do | Sunset, sunrise and the start of darkness, with the special cases in [SPEC.md](SPEC.md#what-tonight-means). |
-| F-05 | Pass calculation | 🔴 P1 | ⬜ To do | Pure functions, [rules](ARCHITECTURE.md#when-a-satellite-is-visible). Checked against JPL Horizons. |
-| F-06 | Calculate in a Web Worker | 🔴 P1 | ⬜ To do | Measure the whole `visual` group on a slow phone profile first and record the result. |
-| F-07 | Choose a place | 🔴 P1 | ⬜ To do | Search by name, or the device's location after a click. Kept in the URL and remembered. |
-| F-08 | List of tonight's passes | 🔴 P1 | ⬜ To do | Time, direction in words, height, duration. Loading, empty and error states. |
+| F-04 | Night at a place | 🔴 P1 | ✅ Done | 2026-12-27. Checked against Horizons for Bratislava; polar day, polar night and bright summer nights are tested. |
+| F-05 | Pass calculation | 🔴 P1 | ✅ Done | 2026-12-27. Two passes of the space station agree with Horizons within 5 seconds at start and end, the moment of leaving the shadow included. |
+| F-06 | Calculate in a Web Worker | 🔴 P1 | 🚧 In progress | 2026-12-27: built. A December night in Bratislava with 156 satellites takes about 0.4 seconds on the development machine, after skipping steps far below the horizon, with identical results at five places. Left: measure on a real phone after F-02; the goal is one second. |
+| F-07 | Choose a place | 🔴 P1 | ✅ Done | 2026-12-27. Search by name, or the device's location after a click. The time zone is part of the URL. |
+| F-08 | List of tonight's passes | 🔴 P1 | ✅ Done | 2026-12-27. Space stations first, the many fainter satellites folded away (DEC-12). |
 | F-09 | Security headers and content security policy | 🟠 P2 | ⬜ To do | `public/_headers`. |
 
 ## Phase 2: First version
 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
-| V-01 | Choose the visual direction | 🔴 P1 | 🚧 In progress | 2026-12-27: [Dusk](DESIGN.md#direction-dusk) built as the main page with an invented evening (`src/app/samples`). Left: the owner's opinion. |
-| V-02 | Clouds | 🔴 P1 | ⬜ To do | Hourly cloud cover from Open-Meteo, joined to each pass. |
-| V-03 | Sky chart | 🔴 P1 | 🚧 In progress | 2026-12-27: panorama with path, times and a text equivalent, on sample data. Left: real passes. |
-| V-04 | Verdict | 🔴 P1 | ⬜ To do | One sentence from written rules, unit tested. |
+| V-01 | Choose the visual direction | 🔴 P1 | ✅ Done | 2026-12-27. [Dusk](DESIGN.md#direction-dusk), approved by the owner. |
+| V-02 | Clouds | 🔴 P1 | ✅ Done | 2026-12-27. Forecast of the hour nearest to the highest point. Passes stay when it fails. |
+| V-03 | Sky chart | 🔴 P1 | ✅ Done | 2026-12-27. Panorama with path, times and a text equivalent. Shows passes that begin or end in the shadow. |
+| V-04 | Verdict | 🔴 P1 | ✅ Done | 2026-12-27. A space station is preferred to fainter satellites, then height against clouds. |
 | V-05 | Brightness | 🟠 P2 | ⬜ To do | Estimate from distance and sunlit part. Needs a source of standard magnitudes with a clear licence ([RISK-2](ARCHITECTURE.md#risks)). |
 | V-06 | Night vision | 🟠 P2 | ✅ Done | 2026-12-27. All colours turn red, remembered in the browser. |
 | V-07 | Languages | 🔴 P1 | ⬜ To do | English and Slovak (DEC-10). Compare Angular's own localisation with a runtime library first. |
@@ -58,6 +58,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-03 | Install and offline use | 🟠 P2 | ⬜ To do | Opens in a field without signal, with the last data and its age. |
 | L-04 | README with screenshots, case study | 🔴 P1 | ⬜ To do | The case study is in the portfolio repository. |
 | L-05 | Monitoring | 🟠 P2 | ⬜ To do | Must notice satellite data that stopped updating, not only a page that is down. |
+| L-06 | Search engines and sharing | 🟠 P2 | ⬜ To do | Page descriptions, share image, `robots.txt` and sitemap. |
 
 ## Ideas
 

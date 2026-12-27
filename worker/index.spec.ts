@@ -1,9 +1,72 @@
-import { expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { parseSatellites } from './celestrak';
 import worker from './index';
 
-it('answers an unknown API address with a JSON 404', async () => {
-  const response = worker.fetch();
+const CSV = `OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r
+ISS (ZARYA),1998-067A,2026-12-26T16:04:20.616384,15.50007816,.0006566,51.6322,67.3895,170.3643,189.7473,0,U,25544,999,60159,.10664E-3,.5637E-4,0\r
+BROKEN,2000-001A,2026-12-26T16:04:20.616384,,.0006566,51.6,67.3,170.3,189.7,0,U,100001,999,1,0,0,0\r
+`;
 
-  expect(response.status).toBe(404);
-  expect(await response.json()).toEqual({ error: 'Not found' });
+function setup(stored: string | null = null) {
+  const values = new Map(stored ? [['satellites', stored]] : []);
+  const env = {
+    DATA: {
+      get: async (key: string) => values.get(key) ?? null,
+      put: async (key: string, value: string) => void values.set(key, value),
+    },
+  } as unknown as Env;
+  const get = (path: string, init?: RequestInit) =>
+    worker.fetch(new Request(`https://vesper.test${path}`, init) as never, env);
+  const update = () => worker.scheduled({} as ScheduledController, env);
+  return { get, update };
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('satellite file', () => {
+  it('reads numbers and drops incomplete rows', () => {
+    const satellites = parseSatellites(CSV);
+
+    expect(satellites).toHaveLength(1);
+    expect(satellites[0]).toMatchObject({
+      OBJECT_NAME: 'ISS (ZARYA)',
+      NORAD_CAT_ID: 25544,
+      BSTAR: 0.00010664,
+    });
+  });
+});
+
+describe('worker', () => {
+  it('serves what the scheduled job stored', async () => {
+    vi.stubGlobal('fetch', async () => new Response(CSV));
+    const { get, update } = setup();
+
+    expect((await get('/api/satellites')).status).toBe(503);
+    await update();
+    const response = await get('/api/satellites');
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ satellites: [{ NORAD_CAT_ID: 25544 }] });
+  });
+
+  it.each([
+    ['an error', () => new Response('blocked', { status: 403 })],
+    ['a page without satellites', () => new Response('<html>Maintenance</html>')],
+  ])('keeps the old data and asks only once when CelesTrak sends %s', async (_name, answer) => {
+    const fetch = vi.fn(async () => answer());
+    vi.stubGlobal('fetch', fetch);
+    const { get, update } = setup('{"old":true}');
+
+    await expect(update()).rejects.toThrow('CelesTrak');
+
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(await (await get('/api/satellites')).json()).toEqual({ old: true });
+  });
+
+  it('refuses unknown addresses and methods', async () => {
+    const { get } = setup();
+
+    expect((await get('/api/unknown')).status).toBe(404);
+    expect((await get('/api/satellites', { method: 'POST' })).status).toBe(405);
+  });
 });

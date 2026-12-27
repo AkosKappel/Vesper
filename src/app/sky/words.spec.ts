@@ -1,4 +1,5 @@
-import { clock, clouds, direction, height } from './words';
+import { testPass } from '../testing';
+import { clock, clouds, direction, height, instruction, passName } from './words';
 
 describe('words', () => {
   it.each([
@@ -27,5 +28,23 @@ describe('words', () => {
 
     expect(clock(time, 'Europe/Bratislava')).toBe('17:42');
     expect(clock(time, 'Asia/Tokyo')).toBe('01:42');
+  });
+
+  it('names what people know and keeps the catalogue name of the rest', () => {
+    expect(passName(testPass())).toBe('Space station');
+    expect(passName(testPass({ satellite: 1, name: 'SL-16 R/B' }))).toBe('Rocket stage SL-16');
+    expect(passName(testPass({ satellite: 1, name: 'AJISAI' }))).toBe('Satellite AJISAI');
+  });
+
+  it('gives instructions for a whole pass and for both kinds of shadow', () => {
+    const say = (pass: Parameters<typeof testPass>[0]) => instruction(testPass(pass), 'UTC');
+
+    expect(say({})).toBe(
+      'Look west at 16:42. It climbs high in the south. It sinks in the east, 6 minutes later.',
+    );
+    expect(say({ to: 40 })).toContain("It fades into the Earth's shadow in the east");
+    expect(say({ from: 60 })).toBe(
+      "Look west, high, at 16:42. It lights up there as it leaves the Earth's shadow. It sinks in the east, 6 minutes later.",
+    );
   });
 });

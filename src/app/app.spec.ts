@@ -1,14 +1,133 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { Clock } from './clock';
+import { PassFinder } from './sky/pass-finder';
+import { testPass } from './testing';
 
-describe('routes', () => {
-  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter(routes)] }));
+const BRATISLAVA = '/?name=Bratislava&lat=48.15&lon=17.11&tz=Europe%2FBratislava';
+const NOW = new Date('2026-12-27T16:00:00Z');
+const LATER = testPass({ at: '2026-12-27T18:19:00Z', top: 30 });
 
-  it.each(['/', '/unknown-page'])('shows the start page at %s', async (url) => {
+describe('app', () => {
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.removeAttribute('data-night-vision');
+    Element.prototype.scrollIntoView = () => undefined;
+    const over = testPass({ at: '2026-12-27T15:45:00Z' });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: Clock, useValue: { now: signal(NOW) } },
+        { provide: PassFinder, useValue: { find: async () => [over, testPass(), LATER] } },
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  async function open(url: string) {
     const harness = await RouterTestingHarness.create(url);
+    harness.detectChanges();
+    const page = harness.routeNativeElement!;
+    const button = (text: string) =>
+      [...page.querySelectorAll('button')].find((item) => item.textContent?.includes(text));
+    const settle = async () => {
+      // The answers, the calculation and the page follow each other.
+      await new Promise((resolve) => setTimeout(resolve));
+      await harness.fixture.whenStable();
+    };
+    return { page, button, settle };
+  }
 
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBeTruthy();
+  const answerClouds = (percent: number) =>
+    http
+      .expectOne(({ url }) => url.includes('open-meteo'))
+      .flush({
+        hourly: {
+          time: [16, 17, 18, 19].map((hour) => Date.UTC(2026, 11, 27, hour) / 1000),
+          cloud_cover: [percent, percent, percent, percent],
+        },
+      });
+  const answerSatellites = () =>
+    http.expectOne('/api/satellites').flush({ updated: NOW.toISOString(), satellites: [] });
+
+  it('asks for a place on the first visit and returns to it on the next', async () => {
+    const { page } = await open('/');
+    expect(page.querySelector('label')?.textContent).toBe('Town or city');
+
+    await TestBed.inject(Router).navigateByUrl(BRATISLAVA);
+    await TestBed.inject(Router).navigateByUrl('/');
+    expect(TestBed.inject(Router).url).toContain('name=Bratislava');
+
+    await TestBed.inject(Router).navigateByUrl('/?lat=999&lon=17&tz=UTC');
+    expect(TestBed.inject(Router).url).toBe('/place');
+  });
+
+  it('answers with the best pass that is still to come', async () => {
+    const { page, settle } = await open(BRATISLAVA);
+    answerSatellites();
+    answerClouds(10);
+    await settle();
+
+    expect(page.querySelector('h1')?.textContent).toBe('Step outside at 17:42.');
+    expect(page.querySelectorAll('app-pass-list li')).toHaveLength(2);
+  });
+
+  it('explains the pass that is chosen', async () => {
+    const { page, button, settle } = await open(BRATISLAVA);
+    answerSatellites();
+    answerClouds(10);
+    await settle();
+
+    button('19:19')?.click();
+    await settle();
+
+    expect(button('19:19')?.getAttribute('aria-pressed')).toBe('true');
+    expect(page.textContent).toContain('Look west at 19:19.');
+  });
+
+  it('still lists passes when the forecast fails', async () => {
+    const { page, settle } = await open(BRATISLAVA);
+    answerSatellites();
+    http
+      .expectOne(({ url }) => url.includes('open-meteo'))
+      .flush('', { status: 500, statusText: 'Error' });
+    await settle();
+
+    expect(page.querySelector('h1')?.textContent).toBe('Step outside at 17:42.');
+    expect(page.textContent).toContain('Clouds unknown');
+  });
+
+  it('offers another try when the satellites fail', async () => {
+    const { page, button, settle } = await open(BRATISLAVA);
+    answerClouds(10);
+    http.expectOne('/api/satellites').flush('', { status: 503, statusText: 'Unavailable' });
+    await settle();
+    expect(page.querySelector('h1')?.textContent).toBe('No answer from the sky.');
+
+    button('Try again')?.click();
+    await new Promise((resolve) => setTimeout(resolve));
+    answerSatellites();
+    await settle();
+
+    expect(page.querySelector('h1')?.textContent).toBe('Step outside at 17:42.');
+  });
+
+  it('remembers night vision', async () => {
+    const { button, settle } = await open('/place');
+
+    button('Night vision')?.click();
+    await settle();
+
+    expect(document.documentElement.hasAttribute('data-night-vision')).toBe(true);
+    expect(localStorage.getItem('night-vision')).toBe('on');
   });
 });

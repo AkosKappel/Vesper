@@ -29,8 +29,8 @@ While developing, work with a saved file, not with the live address.
 
 | Address | For |
 | --- | --- |
-| `https://api.open-meteo.com/v1/forecast` with `hourly=cloud_cover`, `timezone=auto` | Clouds, and the time zone of the place |
-| `https://geocoding-api.open-meteo.com/v1/search` | Place search |
+| `https://api.open-meteo.com/v1/forecast` with `hourly=cloud_cover`, `timeformat=unixtime` | Clouds |
+| `https://geocoding-api.open-meteo.com/v1/search` | Place search, with the time zone of each place |
 
 [Terms](https://open-meteo.com/en/terms): free for non-commercial use, below 10,000 requests a day, 5,000 an hour and 600 a minute. It must be credited.
 
@@ -48,6 +48,6 @@ Close approaches of asteroids. Values arrive as text in arrays, with the column 
 
 | Address | Status | Answer |
 | --- | --- | --- |
-| `GET /api/satellites` | Planned (F-01) | Time of the last update and the orbits, as JSON for `satellite.js` |
+| `GET /api/satellites` | Works | `{ "updated", "satellites" }`: time of the download and the orbits for `satellite.js`. Cached for 30 minutes. 503 before the first download |
 | `GET /api/asteroids` | Planned (S-04) | Close approaches of the next 7 days |
 | Anything else under `/api/` | Works | 404 with `{ "error": "Not found" }` |

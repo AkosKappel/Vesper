@@ -1,6 +1,6 @@
 # Architecture
 
-How the app is planned, as of 2026-12-27. Built so far: the main page with an invented evening, and a Worker with a placeholder answer. Correct this document in the same commit as the code.
+As of 2026-12-27. Everything is built except the asteroids from NASA JPL. Correct this document in the same commit as the code.
 
 ## Overview
 
@@ -28,7 +28,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 
 | State | Place |
 | --- | --- |
-| Place, chosen night | URL |
+| Place with its time zone | URL |
 | Last place, night vision | `localStorage` |
 | Satellite data, clouds, asteroids | `httpResource` in a service |
 | Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
@@ -44,7 +44,7 @@ Folders appear when they are needed.
 src/app/
   tonight/   main page
   sky/       calculations: night, passes, visibility, verdict. No Angular, no network
-  samples/   invented evening, until real passes replace it
+  place/     choosing, checking and remembering a place
   data/      services that fetch and check outside data
 worker/      the Cloudflare Worker: API and scheduled job
 ```
@@ -57,7 +57,9 @@ All three must hold at the same moment:
 2. It is in sunlight, outside the Earth's shadow.
 3. The Sun is at least 6 degrees below the horizon at the place.
 
-The night is walked through in steps of 30 seconds for each satellite. The moments when a condition changes are then narrowed down to a second. A pass is the longest stretch in which all three hold.
+The night is walked through in steps of 30 seconds for each satellite. Below the horizon, the steps a satellite needs at least to climb back up are skipped. The moments when a condition changes are then narrowed down to a second. A pass is a stretch of at least 30 seconds in which all three hold, so a satellite that crosses the shadow can have two.
+
+The angles are geometric: bending of light in the air is ignored, which is less than 0.1 degrees at 10 degrees.
 
 `satellite.js` provides the orbit, the direction seen from the place and the shadow.
 
@@ -71,6 +73,8 @@ Agreed, added when first needed:
 | `astronomy-engine` | Sunset, twilight, Moon and planets | 1 |
 | `@fontsource-variable/bricolage-grotesque` | The typeface | In use |
 
+`satellite.js` also carries a WebAssembly version that Vesper does not use. It refers to Node modules, which `externalDependencies` in `angular.json` leaves alone. The build contains two extra files that no page loads.
+
 The sky chart is plain SVG. There is no component or chart library.
 
 ## Risks
@@ -79,7 +83,7 @@ The sky chart is plain SVG. There is no component or chart library.
 | --- | --- | --- |
 | RISK-1 | CelesTrak blocks by IP address, and Workers share their addresses with other customers | Deploy early and watch (F-02). If blocked, a scheduled GitHub Action or the home server fetches the file and writes it to KV |
 | RISK-2 | CelesTrak has no brightness, and a list of standard magnitudes needs a clear licence | Without one, a small own table for the best known satellites; the others show no brightness |
-| RISK-3 | The calculation is too slow on weak phones | Measure first (F-06). Then larger steps, or skip satellites that never rise at the place |
+| RISK-3 | The calculation is too slow on weak phones | Measured in F-06. If a real phone is too slow, coarser tracks for the fainter satellites, calculated when one is chosen |
 | RISK-4 | The space station changes its orbit and predictions are off by minutes | Fresh data several times a day, its age shown, no exact times for distant days |
 
 ## Testing

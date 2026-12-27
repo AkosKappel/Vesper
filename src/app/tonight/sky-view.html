@@ -24,24 +24,31 @@
       />
     </svg>
 
-    <div class="mark" [style.left.%]="start().x" [style.top.%]="start().y">
-      <p [class]="toTheRight() ? 'left-4' : 'right-4 text-right'" class="absolute -top-2.5">
-        <strong>{{ start().time }}</strong> appears
-      </p>
-    </div>
-    <div class="mark mark-highest" [style.left.%]="highest().x" [style.top.%]="highest().y">
-      <p class="absolute bottom-3 left-0 -translate-x-1/2 text-center">
-        <strong>{{ highest().time }}</strong> highest
-      </p>
-    </div>
     <div
       class="mark"
-      [class.mark-faded]="item.fades"
+      [class.mark-faded]="fadesIn()"
+      [style.left.%]="start().x"
+      [style.top.%]="start().y"
+    >
+      <p class="absolute -top-2.5" [class]="startLabel()">
+        <strong>{{ start().time }}</strong> {{ fadesIn() ? 'lights up' : 'appears' }}
+      </p>
+    </div>
+    @if (showHighest()) {
+      <div class="mark" [style.left.%]="highest().x" [style.top.%]="highest().y">
+        <p class="absolute bottom-3 left-0 -translate-x-1/2 text-center">
+          <strong>{{ highest().time }}</strong> highest
+        </p>
+      </div>
+    }
+    <div
+      class="mark"
+      [class.mark-faded]="fadesOut()"
       [style.left.%]="end().x"
       [style.top.%]="end().y"
     >
-      <p [class]="endLabelOnTheRight() ? 'left-4' : 'right-4 text-right'" class="absolute -top-2.5">
-        <strong>{{ end().time }}</strong> {{ item.fades ? 'fades' : 'gone' }}
+      <p class="absolute -top-2.5" [class]="endLabel()">
+        <strong>{{ end().time }}</strong> {{ fadesOut() ? 'fades' : 'gone' }}
       </p>
     </div>
   }

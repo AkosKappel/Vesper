@@ -31,12 +31,20 @@
     @apply bg-ground text-paper antialiased;
   }
 
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ember;
   }
 }
 
 @layer components {
+  .headline {
+    @apply max-w-[14ch] text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-6xl lg:max-w-none lg:text-8xl;
+  }
+
   .dusk {
     background: linear-gradient(var(--color-night), var(--color-dusk) 70%);
   }

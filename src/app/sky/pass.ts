@@ -9,15 +9,25 @@ export interface SkyPoint {
 /** The part of a satellite's flight that can be seen from the place. */
 export interface Pass {
   id: string;
+  /** Number in the satellite catalogue. */
+  satellite: number;
+  /** Name in the satellite catalogue. */
   name: string;
   start: SkyPoint;
   highest: SkyPoint;
   end: SkyPoint;
   track: SkyPoint[];
-  /** The satellite enters the Earth's shadow before it reaches the horizon. */
-  fades: boolean;
-  /** Percent of the sky covered, null when there is no forecast. */
-  cloudCover: number | null;
   /** Height of the Sun in degrees, always negative during a pass. */
   sunAltitude: number;
 }
+
+export interface PassForecast extends Pass {
+  /** Percent of the sky covered, null when there is no forecast. */
+  cloudCover: number | null;
+}
+
+/** Passes end 10 degrees above the horizon. Higher up it is the Earth's shadow that ends them. */
+const SHADOW_FROM = 12;
+
+export const leavesShadow = ({ start }: Pass) => start.altitude > SHADOW_FROM;
+export const entersShadow = ({ end }: Pass) => end.altitude > SHADOW_FROM;
