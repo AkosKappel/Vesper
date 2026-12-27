@@ -10,4 +10,8 @@ None.
 
 ## Fixed
 
-None yet.
+| Date | Severity | Bug | What it teaches |
+| --- | --- | --- | --- |
+| 2026-12-27 | S3 | The service worker did not know the hashed name of the sky map's file, because names of lazy files also have lowercase letters. Old versions stayed in the cache | Look at the real file names of a build after adding a lazy page |
+| 2026-12-27 | S3 | The sky map had no stars offline when it was not opened before | Files that are not part of the first page belong in the list in `offline.ts` |
+| 2026-12-27 | S3 | Slovak texts doubled a preposition ("na na sever") and gave Jupiter's moons the wrong gender | `towards` and `inThe` carry their preposition. A name in a sentence needs a noun beside it that decides the gender |

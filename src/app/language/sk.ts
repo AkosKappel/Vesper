@@ -77,7 +77,7 @@ export const SK: Messages = {
   showing: (from, to, where, highest) => `Od ${from} do ${to}, najvyššie ${where} o ${highest}.`,
   near: { moon: 'Blízko Mesiaca.', planet: (name) => `Blízko je aj ${name}.` },
   moon: {
-    lit: (phase, percent) => `${phase}, osvetlený na ${percent} %.`,
+    lit: (phase, percent) => `${phase}, osvetlených ${percent}\u00a0%.`,
     rises: (time) => `Vychádza o ${time}.`,
     sets: (time) => `Zapadá o ${time}.`,
     down: 'Dnes v noci nevyjde.',
@@ -114,7 +114,7 @@ export const SK: Messages = {
     jupiterDetail: (time) =>
       `Pevne držaný ďalekohľad ich ukáže ako drobné bodky v rade. Toto je ich poradie okolo ${time}:`,
     jupiterMoons: { io: 'Io', europa: 'Európa', ganymede: 'Ganymedes', callisto: 'Kallisto' },
-    hidden: (name) => `${name} je priblízko pri Jupiteri, nevidno ho.`,
+    hidden: (name) => `Mesiac ${name} je priblízko pri Jupiteri, nevidno ho.`,
     moon: 'Mesiac',
     moonDetail:
       'Pozri sa na hranicu svetla a tieňa. Slnko je tam nízko, a tak krátery a pohoria vyniknú.',
@@ -147,7 +147,7 @@ export const SK: Messages = {
     open: 'Otvoriť mapu oblohy',
     back: 'Späť na dnešnú noc',
     label: (where, height) =>
-      `Mapa oblohy, pohľad na ${where}, ${height}. Šípky ju otáčajú, plus a mínus približujú.`,
+      `Mapa oblohy, pohľad ${where}, ${height}. Šípky ju otáčajú, plus a mínus približujú.`,
     find: 'Nájsť',
     choose: 'Vyber si, čo je nad obzorom',
     solarSystem: 'Mesiac a planéty',
@@ -172,7 +172,7 @@ export const SK: Messages = {
       'Treba tmavšie miesto.',
     ],
     planet: 'Planéta. Svieti pokojne, hviezdy blikajú.',
-    moon: (percent) => `Osvetlených je ${percent} %.`,
+    moon: (percent) => `Osvetlených je ${percent}\u00a0%.`,
     constellation: ({ name }) => `Súhvezdie, latinsky ${name}.`,
   },
 
@@ -183,14 +183,15 @@ export const SK: Messages = {
     open: 'Obloha bude celú noc prevažne otvorená.',
     clearest: (from, to) => `Najjasnejšie bude od ${from} do ${to}.`,
     thin: 'Len tenké vysoké mraky: jasné svetlá cez ne presvitnú.',
-    rain: (percent) => `Môže pršať alebo snežiť (${percent} %).`,
+    rain: (percent) => `Môže pršať alebo snežiť (${percent}\u00a0%).`,
     fog: 'Môže byť hmla.',
     cold: (degrees, wind) =>
       `Najchladnejšie bude pocitovo ${degrees}\u00a0°C, vietor do ${wind}\u00a0km/h.`,
     byHour: 'Po hodinách',
     time: 'Čas',
     clouds: 'Mraky',
-    layers: (low, middle, high) => `nízke ${low} %, stredné ${middle} %, vysoké ${high} %`,
+    layers: (low, middle, high) =>
+      `nízke ${low}\u00a0%, stredné ${middle}\u00a0%, vysoké ${high}\u00a0%`,
     legend: 'Prúžky zdola nahor: nízke, stredné a vysoké mraky. Najviac zakryjú nízke.',
     feelsLike: 'Pocitovo',
     wind: 'Vietor (km/h)',
@@ -296,7 +297,7 @@ export const SK: Messages = {
     note: 'Čo odtiaľto uvidíš v najbližších týždňoch a zatmenia na rok dopredu.',
     solar: (total) => (total ? 'Úplné zatmenie Slnka' : 'Čiastočné zatmenie Slnka'),
     solarDetail: (percent, time) =>
-      `Mesiac zakryje ${percent} % Slnka o ${time}. Nikdy sa nepozeraj na Slnko bez okuliarov na zatmenie.`,
+      `Mesiac zakryje ${percent}\u00a0% Slnka o ${time}. Nikdy sa nepozeraj na Slnko bez okuliarov na zatmenie.`,
     lunar: (total) => (total ? 'Úplné zatmenie Mesiaca' : 'Čiastočné zatmenie Mesiaca'),
     lunarDetail: (time) => `Mesiac prechádza tieňom Zeme, najhlbšie o ${time}.`,
     showers: {
@@ -320,11 +321,11 @@ export const SK: Messages = {
   live: {
     startsIn: (time) => `Začne o ${time}`,
     now: (where, height) => `Práve letí, ${height} ${where}`,
-    over: 'Už preletela',
+    over: 'Už je po prelete',
   },
 
   finder: {
-    start: 'Nájdi ju telefónom',
+    start: 'Nájsť telefónom',
     stop: 'Zavrieť',
     hint: 'Drž telefón pred sebou, akoby si fotil.',
     left: 'Otoč sa doľava',
@@ -346,7 +347,8 @@ export const SK: Messages = {
   asteroids: {
     title: 'Asteroidy nablízku',
     note: 'Najbližšie z tohto týždňa. Všetky Zem minú a voľným okom ich nevidno.',
-    distance: (times) => `${times}-násobok vzdialenosti Mesiaca`,
+    distance: (times) =>
+      times === '1' ? 'Rovnako ďaleko ako Mesiac' : `${times}-násobok vzdialenosti Mesiaca`,
     size: (from, to) => `Priemer od ${from} do ${to} m`,
   },
 
@@ -364,7 +366,7 @@ export const SK: Messages = {
     heading: 'Odkiaľ sa budeš dívať?',
     intro: 'Vesper ti povie, kedy tvojou oblohou preletí vesmírna stanica a ďalšie družice.',
     label: 'Mesto alebo obec',
-    found: (count) => `Počet nájdených miest: ${count}`,
+    found,
     notFound: 'Také miesto sme nenašli. Skontroluj názov alebo skús väčšie mesto.',
     searchFailed: 'Vyhľadávanie neodpovedá. Skús to o chvíľu.',
     recent: 'Nedávne miesta',
@@ -377,4 +379,10 @@ export const SK: Messages = {
 
 function after(minutes: number): string {
   return minutes === 1 ? 'O minútu' : `Po ${minutes} minútach`;
+}
+
+/** Slovak has three forms: 1 miesto, 2 to 4 miesta, 5 or more miest. */
+function found(count: number): string {
+  if (count === 1) return 'Našlo sa 1 miesto';
+  return count >= 2 && count <= 4 ? `Našli sa ${count} miesta` : `Našlo sa ${count} miest`;
 }

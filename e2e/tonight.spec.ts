@@ -180,4 +180,8 @@ test('the night is still there without a connection', async ({ page, context }) 
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Step outside/);
   await expect(page.getByText('You are offline')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Open the sky map' }).click();
+  await page.getByLabel('Find').selectOption({ label: 'Capella' });
+  await expect(page.getByRole('heading', { name: 'Capella' })).toBeVisible();
 });

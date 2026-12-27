@@ -52,3 +52,4 @@ Vesper is Latin for evening, and an old name for Venus as the evening star. The 
 - Short and friendly, without exclamation marks or superlatives.
 - Everyday words: "space station" before "ISS", "how high" before "elevation".
 - Heights get a comparison: 10 degrees is a fist at arm's length.
+- Slovak has three plural forms (1, 2 to 4, 5 or more). A text with a count is a function, with a test in `language.spec.ts`.

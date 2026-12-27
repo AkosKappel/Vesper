@@ -6,7 +6,7 @@ const PATIENCE = 4000;
 const DATA = ['https://api.open-meteo.com', 'https://services.swpc.noaa.gov', self.location.origin];
 
 const isHashed = ({ origin, pathname }) =>
-  origin === self.location.origin && /-[A-Z0-9]{8}\.(js|css|woff2)$/.test(pathname);
+  origin === self.location.origin && /-[\w-]{8}\.(js|css|woff2)$/.test(pathname);
 const isWanted = (url) => DATA.includes(url.origin) && url.pathname !== '/api/health';
 
 self.addEventListener('install', () => self.skipWaiting());

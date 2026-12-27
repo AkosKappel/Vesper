@@ -339,7 +339,8 @@ export const EN = {
   asteroids: {
     title: 'Asteroids passing by',
     note: 'The closest of this week. All of them miss the Earth and are far too faint for the eye.',
-    distance: (times: string) => `${times} times as far as the Moon`,
+    distance: (times: string) =>
+      times === '1' ? 'As far as the Moon' : `${times} times as far as the Moon`,
     size: (from: string, to: string) => `Between ${from} and ${to} m across`,
   },
 

@@ -30,8 +30,10 @@ export class PhoneAim {
   /** Safari counts from where the phone was at first. This turns it to the north. */
   private offset: number | null = null;
 
+  private readonly destroyRef = inject(DestroyRef);
+
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.stop());
+    this.destroyRef.onDestroy(() => this.stop());
   }
 
   async start(): Promise<void> {
@@ -45,6 +47,8 @@ export class PhoneAim {
       this.progress.set('failed');
       return;
     }
+    // The visitor may have left while the question was open.
+    if (this.destroyRef.destroyed) return;
     this.progress.set('on');
     addEventListener(this.eventName, this.listen);
     setTimeout(() => {

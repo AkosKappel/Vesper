@@ -2,6 +2,7 @@
   "name": "Vesper: the sky tonight",
   "short_name": "Vesper",
   "description": "See what is worth looking up for tonight.",
+  "lang": "en",
   "id": "/",
   "start_url": "/",
   "display": "standalone",

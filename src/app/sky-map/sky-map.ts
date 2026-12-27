@@ -148,6 +148,8 @@ export class SkyMap {
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('sky');
   private readonly size = signal<Size>({ width: 0, height: 0 });
+  /** A canvas does not draw itself again when the typeface arrives. */
+  private readonly fontReady = signal(false);
   private spots: Spot[] = [];
   private readonly fingers = new Map<number, { x: number; y: number }>();
   /** How far the fingers have moved since the first came down. */
@@ -156,6 +158,8 @@ export class SkyMap {
   constructor() {
     const title = inject(Title);
     effect(() => title.setTitle(`${this.text().title} | Vesper`));
+
+    void document.fonts.ready.then(() => this.fontReady.set(true));
 
     let observer: ResizeObserver | undefined;
     inject(DestroyRef).onDestroy(() => observer?.disconnect());
@@ -172,6 +176,7 @@ export class SkyMap {
     afterRenderEffect(() => {
       const scene = this.scene();
       const size = this.size();
+      this.fontReady();
       if (!scene || !size.width) return;
       this.spots = drawSky(
         this.canvas().nativeElement,
