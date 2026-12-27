@@ -89,6 +89,9 @@ describe('worker', () => {
   });
 
   it('reports missing data to the monitoring', async () => {
+    // Uptime monitors ask with HEAD.
+    const head = await setup().get('/api/health', { method: 'HEAD' });
+    expect([head.status, await head.text()]).toEqual([503, '']);
     expect((await setup().get('/api/health')).status).toBe(503);
   });
 

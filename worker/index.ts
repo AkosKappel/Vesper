@@ -9,18 +9,10 @@ const OLD = 24 * 3_600_000;
 // Only /api/* reaches the Worker; Cloudflare serves the Angular app as static files.
 export default {
   async fetch(request, env) {
-    if (request.method !== 'GET') return problem(405, 'Method not allowed');
-
-    switch (new URL(request.url).pathname) {
-      case '/api/satellites':
-        return satellites(env);
-      case '/api/asteroids':
-        return asteroids();
-      case '/api/health':
-        return health(env);
-      default:
-        return problem(404, 'Not found');
-    }
+    if (request.method === 'GET') return answer(request, env);
+    // Monitors often ask with HEAD: the same answer without its content.
+    if (request.method === 'HEAD') return new Response(null, await answer(request, env));
+    return problem(405, 'Method not allowed');
   },
 
   // When the download fails, the error is logged and the previous data stays.
@@ -32,6 +24,19 @@ export default {
     await env.DATA.put(KEY, JSON.stringify(data));
   },
 } satisfies ExportedHandler<Env>;
+
+async function answer(request: Request, env: Env): Promise<Response> {
+  switch (new URL(request.url).pathname) {
+    case '/api/satellites':
+      return satellites(env);
+    case '/api/asteroids':
+      return asteroids();
+    case '/api/health':
+      return health(env);
+    default:
+      return problem(404, 'Not found');
+  }
+}
 
 async function satellites(env: Env): Promise<Response> {
   const data = await env.DATA.get(KEY);
