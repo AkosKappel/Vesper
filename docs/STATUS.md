@@ -2,20 +2,22 @@
 
 *Updated 2026-12-27*
 
-**Phase:** 1, Foundation ([roadmap](ROADMAP.md)). The app works locally with real data: satellites, night, passes, clouds, place and verdict. Not deployed. The code is on [GitHub](https://github.com/AkosKappel/Vesper).
+**Phase:** 1, Foundation ([roadmap](ROADMAP.md)). The app works locally with real data: satellites, night, passes, clouds, place and verdict. It is live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev). The code is on [GitHub](https://github.com/AkosKappel/Vesper).
 
 ## Next step
 
-F-02, the first deployment, because it settles the biggest risk ([RISK-1](ARCHITECTURE.md#risks)). F-03 (CI) and F-09 (security headers) belong before it. Then V-07, the languages.
+V-07, the languages. Meanwhile, watch whether CelesTrak answers the scheduled job ([RISK-1](ARCHITECTURE.md#risks), F-02).
 
 ## Waiting for the owner
 
 | What | Needed for |
 | --- | --- |
-| OK for the first deployment | F-02 |
+| Cloudflare API token as a GitHub secret, for deployment from `main` | F-03 |
+| Opening the live app on a real phone, for its speed | F-06 |
 
 ## Done so far
 
 - 2026-12-27: idea, name, stack and hosting chosen; app created; documentation written; specification approved.
 - 2026-12-27: design direction Dusk, night vision.
 - 2026-12-27: real data on the main page, calculations checked against JPL Horizons.
+- 2026-12-27: CI, security headers, first deployment.

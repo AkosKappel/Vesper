@@ -6,12 +6,12 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 
 | Feature | Phase | Status | Backlog |
 | --- | --- | --- | --- |
-| [Place](#place) | 1 | In progress | F-07 |
-| [Passes](#passes) | 1 | In progress | F-01, F-04 to F-06, F-08, V-05 |
-| [Clouds](#clouds) | 2 | In progress | V-02 |
-| [Sky chart](#sky-chart) | 2 | In progress | V-03, S-05 |
-| [Verdict](#verdict) | 2 | In progress | V-04 |
-| [Night vision](#night-vision) | 2 | In progress | V-06 |
+| [Place](#place) | 1 | Shipped | F-07 |
+| [Passes](#passes) | 1 | Shipped | F-01, F-04 to F-06, F-08, V-05 |
+| [Clouds](#clouds) | 2 | Shipped | V-02 |
+| [Sky chart](#sky-chart) | 2 | Shipped | V-03, S-05 |
+| [Verdict](#verdict) | 2 | Shipped | V-04 |
+| [Night vision](#night-vision) | 2 | Shipped | V-06 |
 | [Moon and planets](#moon-and-planets) | 3 | Planned | S-01, S-02 |
 | [Timeline](#timeline) | 3 | Planned | S-03 |
 | [Asteroids](#asteroids) | 3 | Planned | S-04 |

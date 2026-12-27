@@ -17,7 +17,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | --- | --- | --- | --- | --- |
 | F-00 | Repository, app and documentation | 🔴 P1 | ✅ Done | 2026-12-27. Angular without zone.js, Tailwind CSS, ESLint, Prettier, Vitest, a Worker with one placeholder answer. |
 | F-01 | Satellite data job | 🔴 P1 | ✅ Done | 2026-12-27. Every 6 hours, one attempt, old data stays after a failure. Run once locally against the live address: 156 satellites. |
-| F-02 | First deployment, settle RISK-1 | 🔴 P1 | ⬜ To do | Needs the owner's OK. Watch for a few days whether CelesTrak answers the Worker ([RISK-1](ARCHITECTURE.md#risks)). |
+| F-02 | First deployment, settle RISK-1 | 🔴 P1 | 🚧 In progress | 2026-12-27: deployed. The first data was copied from a local download. Left: see for a few days whether CelesTrak answers the scheduled job ([RISK-1](ARCHITECTURE.md#risks)). |
 | F-03 | GitHub repository and CI | 🔴 P1 | 🚧 In progress | 2026-12-27: audit, check, typecheck, test and build run for every push. Left: deployment from `main`, which needs the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the owner. |
 | F-04 | Night at a place | 🔴 P1 | ✅ Done | 2026-12-27. Checked against Horizons for Bratislava; polar day, polar night and bright summer nights are tested. |
 | F-05 | Pass calculation | 🔴 P1 | ✅ Done | 2026-12-27. Two passes of the space station agree with Horizons within 5 seconds at start and end, the moment of leaving the shadow included. |

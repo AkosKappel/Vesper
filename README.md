@@ -6,6 +6,8 @@ Author: **Ákos Kappel**
 
 See what is worth looking up for tonight. Pick a place and Vesper shows when the space station and other bright satellites cross your sky, where to look, and whether the clouds will let you see them.
 
+**Live:** [vesper.akoskappel.dev](https://vesper.akoskappel.dev)
+
 **Status:** in development. The [roadmap](docs/ROADMAP.md) shows the phases.
 
 ## Stack

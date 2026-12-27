@@ -11,8 +11,7 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"],
   },
-  // Created by the first deployment, which also writes its id here.
-  "kv_namespaces": [{ "binding": "DATA" }],
+  "kv_namespaces": [{ "binding": "DATA", "id": "8b046dbebb374ea086fbd79a7178c0a2" }],
   "triggers": { "crons": ["17 */6 * * *"] },
   "observability": { "enabled": true },
 }
