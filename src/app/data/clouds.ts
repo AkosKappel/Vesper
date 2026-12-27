@@ -16,7 +16,7 @@ export function cloudResource(place: () => Coordinates) {
         hourly: 'cloud_cover',
         timeformat: 'unixtime',
         past_days: 1,
-        forecast_days: 3,
+        forecast_days: 7,
       },
     }),
     { parse: parseClouds },

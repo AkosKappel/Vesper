@@ -55,6 +55,7 @@
     <div aria-live="polite" class="px-5 pt-6 sm:px-8 lg:pt-8">
       <h2 class="text-2xl font-semibold tracking-tight">{{ passName(pass, messages()) }}</h2>
       <p class="mt-1 max-w-2xl text-pretty text-mist lg:text-lg">{{ instruction() }}</p>
+      <app-calendar-button class="mt-4 block" [pass]="pass" [place]="place()" />
     </div>
 
     <section aria-labelledby="stations" class="px-5 pt-10 sm:px-8">
@@ -110,6 +111,18 @@
         [passes]="stations()"
         [clouds]="forecast()"
       />
+
+      <div class="grid gap-14 px-5 pt-14 sm:px-8 lg:grid-cols-2 lg:gap-10">
+        @if (satellites.hasValue()) {
+          <app-coming-nights
+            [place]="place()"
+            [tonight]="night.start"
+            [satellites]="satellites.value().satellites"
+            [clouds]="forecast()"
+          />
+        }
+        <app-sky-events [place]="place()" [from]="night.start" />
+      </div>
     }
   }
 </main>

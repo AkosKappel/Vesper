@@ -6,7 +6,7 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { Clock } from './clock';
-import { PassFinder } from './sky/pass-finder';
+import { Calculator } from './sky/calculator';
 import { testPass } from './testing';
 
 const BRATISLAVA = '/?name=Bratislava&lat=48.15&lon=17.11&tz=Europe%2FBratislava';
@@ -27,7 +27,12 @@ describe('app', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: Clock, useValue: { now: signal(NOW) } },
-        { provide: PassFinder, useValue: { find: async () => [over, testPass(), LATER] } },
+        {
+          provide: Calculator,
+          useValue: {
+            run: async (name: string) => (name === 'passes' ? [over, testPass(), LATER] : []),
+          },
+        },
       ],
     });
     http = TestBed.inject(HttpTestingController);

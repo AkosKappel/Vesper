@@ -140,6 +140,41 @@ export const EN = {
     sources: { satellites: 'Satellites:', weather: 'Clouds and places:' },
   },
 
+  calendar: 'Add to calendar',
+
+  nights: {
+    title: 'The coming nights',
+    note: 'The best space station pass of each night. Times can still shift by a few minutes.',
+    none: 'No space station',
+  },
+
+  events: {
+    title: 'Worth waiting for',
+    note: 'What this place will see in the coming weeks, and eclipses up to a year ahead.',
+    solar: (total: boolean): string => (total ? 'Total solar eclipse' : 'Partial solar eclipse'),
+    solarDetail: (percent: number, time: string) =>
+      `The Moon covers ${percent}% of the Sun at ${time}. Never look at the Sun without eclipse glasses.`,
+    lunar: (total: boolean): string => (total ? 'Total lunar eclipse' : 'Partial lunar eclipse'),
+    lunarDetail: (time: string) =>
+      `The Moon passes through the Earth's shadow, deepest at ${time}.`,
+    showers: {
+      quadrantids: 'Quadrantids',
+      lyrids: 'Lyrids',
+      etaAquariids: 'Eta Aquariids',
+      deltaAquariids: 'Delta Aquariids',
+      perseids: 'Perseids',
+      orionids: 'Orionids',
+      leonids: 'Leonids',
+      geminids: 'Geminids',
+      ursids: 'Ursids',
+    },
+    showerDetail: (rate: number, time: string) =>
+      `Meteor shower, up to ${rate} an hour from a very dark place. Best around ${time}.`,
+    moonlight: 'Moonlight will hide many of them.',
+    pair: (a: string, b: string) => `${a} and ${b}`,
+    pairDetail: (where: string, time: string) => `Side by side ${where}, best around ${time}.`,
+  },
+
   chart: {
     halfway: 'halfway up',
     appears: 'appears',

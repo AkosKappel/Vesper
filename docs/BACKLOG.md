@@ -53,12 +53,14 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 
 | ID | Task | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
-| L-01 | The coming nights | 🔴 P1 | ⬜ To do | Best passes of the next days. Limited by how fast orbit data ages. |
-| L-02 | Calendar export | 🟠 P2 | ⬜ To do | An `.ics` file per event. |
+| L-01 | The coming nights | 🔴 P1 | ✅ Done | 2026-12-27. The best space station pass of the next five nights with its clouds. Later nights would promise more than the orbit data can hold. |
+| L-02 | Calendar export | 🟠 P2 | ✅ Done | 2026-12-27. An `.ics` file with a reminder ten minutes before, for tonight's chosen pass and the coming nights. |
 | L-03 | Install and offline use | 🟠 P2 | ⬜ To do | Opens in a field without signal, with the last data and its age. |
 | L-04 | README with screenshots, case study | 🔴 P1 | ⬜ To do | The case study is in the portfolio repository. |
 | L-05 | Monitoring | 🟠 P2 | ⬜ To do | Must notice satellite data that stopped updating, not only a page that is down. |
 | L-06 | Search engines and sharing | 🟠 P2 | ⬜ To do | Page descriptions, share image, `robots.txt` and sitemap. |
+| L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
+| L-08 | Live mode | 🟠 P2 | ⬜ To do | From idea I-09. Countdown to the chosen pass and a dot that moves along the path. |
 
 ## Ideas
 
@@ -67,13 +69,10 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | ID | Idea | Value | Effort | Notes |
 | --- | --- | --- | --- | --- |
 | **Reasons to look up** | | | | |
-| I-05 | Special events | High | Small | Eclipses, close pairs of the Moon and planets, supermoons, solstices. `astronomy-engine` calculates them, no new source. The next one for Bratislava is a partial solar eclipse on 2027-08-02, with 47% of the Sun covered. Solar eclipses need a clear warning about eye protection |
-| I-03 | Meteor showers | High | Small | A yearly table of about ten showers, combined with the Moon's light and the height of the radiant |
 | I-06 | Northern lights | High | Medium | NOAA's forecast of the Kp index (checked), turned into "possible from your latitude". Rare in Slovakia, so it appears only when there is a chance |
 | I-07 | Fresh Starlink trains | High | Medium | The chain of lights people ask about. Needs another CelesTrak group and a rule for "launched recently"; mind the download rules |
 | I-08 | Rocket launches | Medium | Medium | Launch Library 2 (checked). Few requests per hour are allowed, so through the scheduled job |
 | **During the pass** | | | | |
-| I-09 | Live mode | High | Small | A countdown, then a dot that moves along the path in real time. All data is already in the page |
 | I-04 | Point the phone at the sky | High | Large | Device orientation; needs permission on iOS and drifts. A simple arrow "turn left" may be enough |
 | I-01 | Notification before a pass | High | Large | Web push needs stored subscriptions and a schedule per place. Calendar export (L-02) covers most of it |
 | I-10 | Where is the station now | Medium | Small | One line such as "over Brazil", or a small map |
@@ -88,4 +87,4 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | I-16 | Share a pass | Medium | Small | The phone's own share menu, with a link that opens that pass |
 | I-17 | My sightings | Medium | Medium | Mark a pass as seen, with a count and a list. In the browser only, no account |
 
-Recommended first: I-09, I-05 and I-03. They add the most for the least work and need no new source. S-01 (Moon) should come before I-03 and I-11, which build on it.
+I-03, I-05 and I-09 became L-07 and L-08.

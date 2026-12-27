@@ -1,5 +1,7 @@
 import { Messages } from '../language/en';
 import { isBright, Moon, PlanetShowing } from './bodies';
+import { SkyEvent } from './events';
+import { Span } from './night';
 import { entersShadow, leavesShadow, Pass, PassForecast } from './pass';
 
 /** One of eight directions, clockwise from north. */
@@ -32,13 +34,32 @@ export function calendarDay(time: Date, timeZone: string, { locale }: Messages):
   return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone }).format(time);
 }
 
+/** With the weekday, for days that are not today. */
+export function fullDay(time: Date, timeZone: string, { locale }: Messages): string {
+  return new Intl.DateTimeFormat(locale, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone,
+  }).format(time);
+}
+
+/** Both days of a night, such as "31 December to 1 January" in the form of the language. */
+export function nightDays({ start, end }: Span, timeZone: string, { locale }: Messages): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'long',
+    timeZone,
+  }).formatRange(start, end);
+}
+
 export const STATION = 25544;
 export const CHINESE_STATION = 48274;
+export const STATIONS = [STATION, CHINESE_STATION];
 const HUBBLE = 20580;
 
 /** Space stations are far brighter than everything else in the list. */
-export const isStation = ({ satellite }: Pass) =>
-  satellite === STATION || satellite === CHINESE_STATION;
+export const isStation = ({ satellite }: Pass) => STATIONS.includes(satellite);
 
 export function passName({ satellite, name }: Pass, { names }: Messages): string {
   if (satellite === STATION) return names.station;
@@ -116,4 +137,34 @@ export function cloudyHours(
   if (levels.size === 1) return timeline.clouds[cloudLevel(hours[0].cover)];
   const clearest = hours.reduce((best, hour) => (hour.cover < best.cover ? hour : best));
   return timeline.clouds.clearest(clock(clearest.time, timeZone));
+}
+
+export function eventText(
+  event: SkyEvent,
+  timeZone: string,
+  { events: say, bodies, inThe }: Messages,
+): { title: string; detail: string } {
+  const time = clock(event.time, timeZone);
+  switch (event.kind) {
+    case 'solar-eclipse':
+      return {
+        title: say.solar(event.covered >= 1),
+        detail: say.solarDetail(Math.round(event.covered * 100), time),
+      };
+    case 'lunar-eclipse':
+      return { title: say.lunar(event.total), detail: say.lunarDetail(time) };
+    case 'shower': {
+      const rate = Math.max(5, Math.round(event.rate / 10) * 10);
+      const detail = say.showerDetail(rate, time);
+      return {
+        title: say.showers[event.shower],
+        detail: event.moonlight ? `${detail} ${say.moonlight}` : detail,
+      };
+    }
+    case 'pair':
+      return {
+        title: say.pair(bodies[event.pair[0]], bodies[event.pair[1]]),
+        detail: say.pairDetail(inThe(direction(event.azimuth)), time),
+      };
+  }
 }

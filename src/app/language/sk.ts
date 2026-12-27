@@ -150,6 +150,40 @@ export const SK: Messages = {
     sources: { satellites: 'Družice:', weather: 'Oblačnosť a miesta:' },
   },
 
+  calendar: 'Do kalendára',
+
+  nights: {
+    title: 'Najbližšie noci',
+    note: 'Najlepší prelet vesmírnej stanice každú noc. Časy sa ešte môžu posunúť o pár minút.',
+    none: 'Bez vesmírnej stanice',
+  },
+
+  events: {
+    title: 'Oplatí sa počkať',
+    note: 'Čo odtiaľto uvidíš v najbližších týždňoch a zatmenia na rok dopredu.',
+    solar: (total) => (total ? 'Úplné zatmenie Slnka' : 'Čiastočné zatmenie Slnka'),
+    solarDetail: (percent, time) =>
+      `Mesiac zakryje ${percent} % Slnka o ${time}. Nikdy sa nepozeraj na Slnko bez okuliarov na zatmenie.`,
+    lunar: (total) => (total ? 'Úplné zatmenie Mesiaca' : 'Čiastočné zatmenie Mesiaca'),
+    lunarDetail: (time) => `Mesiac prechádza tieňom Zeme, najhlbšie o ${time}.`,
+    showers: {
+      quadrantids: 'Kvadrantidy',
+      lyrids: 'Lyridy',
+      etaAquariids: 'Éta Akvaridy',
+      deltaAquariids: 'Delta Akvaridy',
+      perseids: 'Perzeidy',
+      orionids: 'Orionidy',
+      leonids: 'Leonidy',
+      geminids: 'Geminidy',
+      ursids: 'Ursidy',
+    },
+    showerDetail: (rate, time) =>
+      `Meteorický roj, z veľmi tmavého miesta až ${rate} meteorov za hodinu. Najlepšie okolo ${time}.`,
+    moonlight: 'Mnohé zakryje svetlo Mesiaca.',
+    pair: (a, b) => `${a} a ${b}`,
+    pairDetail: (where, time) => `Vedľa seba ${where}, najlepšie okolo ${time}.`,
+  },
+
   chart: {
     halfway: 'v polovici',
     appears: 'zjaví sa',

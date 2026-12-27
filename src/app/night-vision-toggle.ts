@@ -8,7 +8,7 @@ import { NightVision } from './night-vision';
   template: `
     <button
       type="button"
-      class="flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium ring-1 ring-mist/40 transition-colors hover:bg-paper/10 aria-pressed:bg-dusk aria-pressed:text-ember"
+      class="button-quiet aria-pressed:bg-dusk aria-pressed:text-ember"
       [attr.aria-pressed]="nightVision.on()"
       (click)="nightVision.toggle()"
     >

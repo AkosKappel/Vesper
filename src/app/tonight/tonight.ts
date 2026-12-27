@@ -13,6 +13,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CalendarButton } from '../calendar/calendar-button';
 import { Clock } from '../clock';
 import { clearestCover, cloudCoverAt, cloudResource } from '../data/clouds';
 import { satelliteResource } from '../data/satellites';
@@ -23,11 +24,13 @@ import { fromParams, Place } from '../place/place';
 import { moonDuring, planetsDuring } from '../sky/bodies';
 import { Night, nightAt, NoNight } from '../sky/night';
 import { Pass, PassForecast } from '../sky/pass';
-import { PassFinder } from '../sky/pass-finder';
+import { Calculator } from '../sky/calculator';
 import { bestPass, verdict } from '../sky/verdict';
 import { calendarDay, clock, instruction, isStation, passName } from '../sky/words';
+import { ComingNights } from './coming-nights';
 import { NightTimeline } from './night-timeline';
 import { PassList } from './pass-list';
+import { SkyEvents } from './sky-events';
 import { SkyView } from './sky-view';
 
 /** Predictions from older orbits can be wrong by minutes. */
@@ -37,12 +40,22 @@ const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
   'dark' in a && 'dark' in b && Math.abs(a.start.getTime() - b.start.getTime()) < 60_000;
 
 @Component({
-  imports: [LanguageSwitch, NightTimeline, NightVisionToggle, PassList, RouterLink, SkyView],
+  imports: [
+    CalendarButton,
+    ComingNights,
+    SkyEvents,
+    LanguageSwitch,
+    NightTimeline,
+    NightVisionToggle,
+    PassList,
+    RouterLink,
+    SkyView,
+  ],
   selector: 'app-tonight',
   templateUrl: './tonight.html',
 })
 export class Tonight {
-  private readonly finder = inject(PassFinder);
+  private readonly calculator = inject(Calculator);
   private readonly params = toSignal(inject(ActivatedRoute).queryParams, { requireSync: true });
   protected readonly messages = inject(Language).messages;
   protected readonly text = computed(() => this.messages().tonight);
@@ -98,7 +111,7 @@ export class Tonight {
         dark: night.dark,
       };
     },
-    loader: ({ params, abortSignal }) => this.finder.find(params, abortSignal),
+    loader: ({ params, abortSignal }) => this.calculator.run('passes', params, abortSignal),
   });
 
   /** Everything that can still be seen tonight. */
