@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { placeSearchResource } from '../data/places';
 import { Language } from '../language/language';
 import { LanguageSwitch } from '../language/language-switch';
-import { toParams } from './place';
+import { forgetPlace, Place, recentPlaces, toParams } from './place';
 
 @Component({
   imports: [LanguageSwitch, RouterLink],
@@ -32,12 +32,20 @@ export class ChoosePlace {
     return count ? this.text().found(count) : this.text().notFound;
   });
 
+  protected readonly recent = signal(recentPlaces());
+  protected readonly nameOf = ({ name }: Place) => name ?? this.language.messages().tonight.here;
+
   protected readonly locating = signal(false);
   protected readonly locationFailed = signal(false);
 
   constructor() {
     const title = inject(Title);
     effect(() => title.setTitle(this.text().title));
+  }
+
+  protected forget(place: Place): void {
+    forgetPlace(place);
+    this.recent.set(recentPlaces());
   }
 
   protected useLocation(): void {

@@ -1,4 +1,4 @@
-import { fromParams, lastPlace, rememberPlace, toParams } from './place';
+import { forgetPlace, fromParams, recentPlaces, rememberPlace, toParams } from './place';
 
 const PLACE = {
   name: 'Košice',
@@ -27,11 +27,22 @@ describe('place', () => {
 
   it('is remembered, and damaged storage is ignored', () => {
     rememberPlace(PLACE);
-    expect(lastPlace()?.name).toBe('Košice');
+    expect(recentPlaces()[0].name).toBe('Košice');
 
     for (const damaged of ['{', 'null', '[]']) {
-      localStorage.setItem('place', damaged);
-      expect(lastPlace()).toBeNull();
+      localStorage.setItem('places', damaged);
+      expect(recentPlaces()).toEqual([]);
     }
+  });
+
+  it('lists the last places once each, newest first, and forgets them', () => {
+    localStorage.clear();
+    for (let latitude = 1; latitude <= 8; latitude++) rememberPlace({ ...PLACE, latitude });
+    rememberPlace({ ...PLACE, latitude: 5 });
+
+    expect(recentPlaces().map(({ latitude }) => latitude)).toEqual([5, 8, 7, 6, 4, 3]);
+
+    forgetPlace({ ...PLACE, latitude: 5 });
+    expect(recentPlaces()[0].latitude).toBe(8);
   });
 });

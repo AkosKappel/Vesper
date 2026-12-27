@@ -12,7 +12,7 @@ export function testPass(
     { time: new Date(start + 360_000), azimuth: 90, altitude: to },
   ];
   return {
-    id: at,
+    id: `25544-${start / 60_000}`,
     satellite: 25544,
     name: 'ISS (ZARYA)',
     start: track[0],

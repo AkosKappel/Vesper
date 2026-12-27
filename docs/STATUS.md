@@ -13,7 +13,7 @@ The owner's feedback on the finished version. Then the case study (L-04) and a c
 | What | Needed for |
 | --- | --- |
 | Feedback on the whole app | Next round of changes |
-| Opening the live app on a real phone: speed, and "Add to home screen" | F-06, L-03 |
+| Opening the live app on a real phone: speed, "Add to home screen", and "Find it with your phone" | F-06, L-03, L-18 |
 | A monitor that asks for `https://vesper.akoskappel.dev/api/health` | L-05 |
 
 ## Done so far
@@ -24,3 +24,4 @@ The owner's feedback on the finished version. Then the case study (L-04) and a c
 - 2026-12-27: CI, security headers, first deployment.
 - 2026-12-27: Slovak, ideas for further features.
 - 2026-12-27: Moon, planets, timeline, coming nights, calendar, special events, asteroids, stars, live mode, offline use, sharing, browser tests, Lighthouse and deployment in CI.
+- 2026-12-27: night vision removed; northern lights, Starlink trains, world map, best night, felt temperature, sharing, sightings, recent places and the phone finder added.

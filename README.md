@@ -42,6 +42,8 @@ Everything about the project is in [docs](docs/README.md): specification, roadma
 - Satellite orbits: [CelesTrak](https://celestrak.org)
 - Weather and place names: [Open-Meteo](https://open-meteo.com)
 - Asteroids: [NASA JPL](https://ssd-api.jpl.nasa.gov)
+- Northern lights: [NOAA](https://www.swpc.noaa.gov)
+- World map: [Natural Earth](https://www.naturalearthdata.com)
 
 ## License
 

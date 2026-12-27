@@ -1,0 +1,37 @@
+@if (available) {
+  @if (state() === 'on') {
+    <div class="flex max-w-md items-center gap-4 rounded-2xl bg-dusk p-4">
+      <span
+        aria-hidden="true"
+        class="grid size-14 shrink-0 place-items-center rounded-full"
+        [class]="step() === 'there' ? 'bg-ember' : 'bg-ground/60'"
+      >
+        @if (arrow() !== null) {
+          <svg
+            viewBox="0 0 24 24"
+            class="size-7 fill-none stroke-ember transition-transform"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            [style.transform]="'rotate(' + arrow() + 'deg)'"
+          >
+            <path d="M4 12h16M13 5l7 7-7 7" />
+          </svg>
+        }
+      </span>
+      <div class="grow">
+        <p role="status" class="text-xl font-semibold">{{ (step() && text()[step()!]) || '…' }}</p>
+        <p class="text-sm text-mist">{{ text().hint }}</p>
+      </div>
+      <button type="button" class="button-quiet" (click)="stop()">{{ text().stop }}</button>
+    </div>
+  } @else {
+    <button type="button" class="button-quiet" (click)="start()">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
+        <path d="M12 2 5 21l7-4.5L19 21z" />
+      </svg>
+      {{ text().start }}
+    </button>
+    <p role="alert" class="text-sm text-mist">{{ state() === 'failed' ? text().failed : '' }}</p>
+  }
+}

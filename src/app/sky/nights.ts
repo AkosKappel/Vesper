@@ -3,7 +3,8 @@ import { Pass } from './pass';
 import { findPasses } from './passes';
 import { Satellite } from './satellite';
 
-const DAY = 86_400_000;
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 
 export interface NightsRequest {
   satellites: Satellite[];
@@ -20,7 +21,8 @@ export interface ComingNight {
 /** The nights after tonight. Those without darkness are left out. */
 export function findNights({ satellites, place, tonight, count }: NightsRequest): ComingNight[] {
   return Array.from({ length: count }, (_, index) => {
-    const night = nightAt(new Date(tonight.getTime() + (index + 1) * DAY), place);
+    // An hour later, because the next night may start a little later than this one.
+    const night = nightAt(new Date(tonight.getTime() + (index + 1) * DAY + HOUR), place);
     if (!('dark' in night) || !night.dark) return [];
     return [{ night, passes: findPasses({ satellites, place, dark: night.dark }) }];
   }).flat();

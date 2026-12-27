@@ -25,16 +25,20 @@ import { fromParams, Place } from '../place/place';
 import { auroraDuring } from '../sky/aurora';
 import { moonDuring, planetsDuring } from '../sky/bodies';
 import { Night, nightAt, NoNight } from '../sky/night';
-import { Pass, PassForecast } from '../sky/pass';
+import { isSamePass, Pass, PassForecast } from '../sky/pass';
 import { Calculator } from '../sky/calculator';
 import { bestPass, verdict } from '../sky/verdict';
-import { calendarDay, clock, instruction, isHighlight, passName } from '../sky/words';
+import { about, calendarDay, clock, instruction, isHighlight, passName } from '../sky/words';
 import { Asteroids } from './asteroids';
 import { ComingNights } from './coming-nights';
 import { NightTimeline } from './night-timeline';
+import { PassFinder } from './pass-finder';
 import { PassCountdown } from './pass-countdown';
 import { PassList } from './pass-list';
+import { ShareButton } from './share-button';
+import { Sightings } from './sightings';
 import { SkyEvents } from './sky-events';
+import { StationMap } from './station-map';
 import { SkyView } from './sky-view';
 
 /** Predictions from older orbits can be wrong by minutes. */
@@ -48,13 +52,17 @@ const sameNight = (a: Night | NoNight, b: Night | NoNight) =>
     Asteroids,
     CalendarButton,
     PassCountdown,
+    PassFinder,
     ComingNights,
     SkyEvents,
     LanguageSwitch,
     NightTimeline,
     PassList,
     RouterLink,
+    ShareButton,
+    Sightings,
     SkyView,
+    StationMap,
   ],
   selector: 'app-tonight',
   templateUrl: './tonight.html',
@@ -129,10 +137,20 @@ export class Tonight {
     loader: ({ params, abortSignal }) => this.calculator.run('passes', params, abortSignal),
   });
 
+  private readonly tonights = computed<Pass[]>(() =>
+    this.passes.hasValue() ? this.passes.value() : [],
+  );
+  /** To ask whether it was seen: the last bright pass that is over or has begun. */
+  protected readonly recentPass = computed(
+    () =>
+      this.tonights()
+        .filter((pass) => isHighlight(pass) && pass.start.time <= this.now())
+        .at(-1) ?? null,
+  );
+
   /** Everything that can still be seen tonight. */
   private readonly ahead = computed<PassForecast[]>(() => {
-    const passes: Pass[] = this.passes.hasValue() ? this.passes.value() : [];
-    return passes
+    return this.tonights()
       .filter(({ end }) => end.time > this.now())
       .map((pass) => ({ ...pass, cloudCover: valueAt(this.clouds(), pass.highest.time) }));
   });
@@ -155,9 +173,14 @@ export class Tonight {
   );
 
   protected readonly passName = passName;
-  private readonly chosen = signal<string | null>(null);
+  protected readonly about = about;
+  /** A shared link can name a pass. */
+  private readonly chosen = signal<string | null>(this.params()['pass'] ?? null);
   protected readonly selected = computed(
-    () => this.ahead().find(({ id }) => id === this.chosen()) ?? bestPass(this.ahead()),
+    () =>
+      this.ahead().find(({ id }) => id === this.chosen()) ??
+      this.ahead().find(({ id }) => isSamePass(id, this.chosen() ?? '')) ??
+      bestPass(this.ahead()),
   );
   protected readonly instruction = computed(() => {
     const pass = this.selected();

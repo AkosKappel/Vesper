@@ -69,6 +69,8 @@ export class NightTimeline {
   protected readonly darkText = computed(() => {
     const { start, end, dark } = this.night();
     const time = (date: Date) => clock(date, this.timeZone());
+    // In the polar night it is counted from noon to noon.
+    if (this.length() === 24 * HOUR) return this.text().polarNight;
     return this.text().dark(time(start), time(end), dark && time(dark.start));
   });
   protected readonly moonText = computed(() =>

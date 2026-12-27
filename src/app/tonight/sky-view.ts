@@ -70,8 +70,9 @@ export class SkyView {
       .map((light) => {
         const named = light.magnitude < 0.6 || light.name === 'Polaris';
         // The same text takes more of a narrow screen.
-        const onPhone = isFree(light, 20, 10) && light.x > 10 && light.x < 90;
-        const visible = named && isFree(light, 8, 10) && light.x > 4 && light.x < 96;
+        const onPhone = isFree(light, 20, 25) && light.x > 10 && light.x < 90;
+        const visible =
+          named && isFree(light, 8, 15) && light.x > 4 && light.x < 96 && light.y < 92;
         const behindLabel = !isFree(light, 18, 7);
         if (visible) taken.push(light);
         return { ...light, label: visible ? light.label : null, onPhone, behindLabel };

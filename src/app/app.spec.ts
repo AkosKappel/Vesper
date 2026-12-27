@@ -99,7 +99,7 @@ describe('app', () => {
     expect(page.querySelector('h1')?.textContent).toBe('Step outside at 17:42.');
     expect(page.querySelectorAll('app-pass-list li')).toHaveLength(2);
     expect(page.querySelector('app-pass-countdown')?.textContent).toContain('42:00');
-    expect(page.textContent).toContain('It will feel like -3 °C outside.');
+    expect(page.textContent).toContain('It will feel like -3\u00a0°C outside.');
     expect(page.querySelector('app-asteroids')?.textContent).toContain('1.1 times as far');
     expect(page.textContent).toContain('Possible from 19:00 to 22:00, low in the north.');
   });
@@ -157,5 +157,30 @@ describe('app', () => {
     expect(document.documentElement.lang).toBe('sk');
     expect(document.title).toBe('Dnes v noci | Vesper');
     expect(localStorage.getItem('language')).toBe('sk');
+  });
+
+  it('opens the pass of a shared link, although newer orbits moved it a little', async () => {
+    const minute = LATER.start.time.getTime() / 60_000 + 2;
+    const { button, settle } = await open(`${BRATISLAVA}&pass=25544-${minute}`);
+    answerSatellites();
+    answerClouds(10);
+    await settle();
+
+    expect(button('19:19')?.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('asks about the last pass and remembers that it was seen', async () => {
+    const { page, button, settle } = await open(BRATISLAVA);
+    answerSatellites();
+    answerClouds(10);
+    await settle();
+    const sightings = () => page.querySelector('app-sightings')?.textContent;
+    expect(sightings()).toContain('Space station, 16:45. Did you see it?');
+
+    button('I saw it')?.click();
+    await settle();
+
+    expect(sightings()).not.toContain('Did you see it?');
+    expect(sightings()).toContain('Sunday 27 December, 16:45, Bratislava');
   });
 });

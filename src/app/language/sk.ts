@@ -45,6 +45,15 @@ export const SK: Messages = {
     rocket: (name) => `Raketový stupeň ${name}`,
     satellite: (name) => `Družica ${name}`,
   },
+  about: {
+    station:
+      'Je veľká ako futbalové ihrisko a od roku 2000 na nej žijú astronauti. Svieti, lebo tam hore na ňu ešte dopadá slnko.',
+    chineseStation: 'Je menšia ako druhá stanica a žijú na nej čínski astronauti.',
+    train:
+      'Vypustili ich spolu pred pár dňami a ešte letia jedna za druhou. Čoskoro sa rozptýlia a zoslabnú.',
+    hubble: 'Ďalekohľad dlhý ako autobus. Od roku 1990 fotí vzdialené galaxie.',
+    rocket: 'Prázdny stupeň rakety, ktorá vyniesla družicu. Sám zostal na obežnej dráhe.',
+  },
 
   bodies: {
     Moon: 'Mesiac',
@@ -77,6 +86,7 @@ export const SK: Messages = {
 
   timeline: {
     title: 'Noc v skratke',
+    polarNight: 'Slnko nevychádza.',
     sky: 'Obloha',
     dark: (sunset, sunrise, dark) =>
       `Západ slnka ${sunset}, ${dark ? `tma od ${dark}, ` : ''}východ ${sunrise}.`,
@@ -155,7 +165,7 @@ export const SK: Messages = {
     fainter: 'Slabšie družice',
     fainterDetail:
       'Väčšina vyzerá ako obyčajná hviezda, ktorá sa hýbe. Treba tmavé miesto a trochu trpezlivosti.',
-    feelsLike: (degrees) => `Vonku bude pocitovo ${degrees} °C.`,
+    feelsLike: (degrees) => `Vonku bude pocitovo ${degrees}\u00a0°C.`,
     updated: (time) => `Dráhy družíc z ${time}.`,
     offline: 'Si bez pripojenia. Toto je posledná uložená predpoveď.',
     old: 'Sú staré niekoľko dní, preto sa časy môžu líšiť o minúty.',
@@ -168,6 +178,15 @@ export const SK: Messages = {
   },
 
   calendar: 'Do kalendára',
+  share: { button: 'Zdieľať', copied: 'Odkaz skopírovaný' },
+
+  sightings: {
+    title: 'Tvoje pozorovania',
+    note: 'Uložené iba v tomto prehliadači.',
+    question: (what, time) => `${what}, ${time}. Podarilo sa?`,
+    seen: 'Podarilo sa',
+    remove: 'Odstrániť',
+  },
 
   nights: {
     title: 'Najbližšie noci',
@@ -208,6 +227,26 @@ export const SK: Messages = {
     over: 'Už preletela',
   },
 
+  finder: {
+    start: 'Nájdi ju telefónom',
+    stop: 'Zavrieť',
+    hint: 'Drž telefón pred sebou, akoby si fotil.',
+    left: 'Otoč sa doľava',
+    right: 'Otoč sa doprava',
+    up: 'Vyššie',
+    down: 'Nižšie',
+    there: 'Presne tam',
+    failed: 'Tento telefón neprezradí, kam mieri.',
+  },
+
+  map: {
+    title: 'Kde je vesmírna stanica práve teraz',
+    detail: (distance, height) =>
+      `${distance} km od teba a ${height} km nad zemou. Zem obletí asi za hodinu a pol.`,
+    station: 'Vesmírna stanica a jej dráha',
+    you: 'Ty',
+  },
+
   asteroids: {
     title: 'Asteroidy nablízku',
     note: 'Najbližšie z tohto týždňa. Všetky Zem minú a voľným okom ich nevidno.',
@@ -232,6 +271,8 @@ export const SK: Messages = {
     found: (count) => `Počet nájdených miest: ${count}`,
     notFound: 'Také miesto sme nenašli. Skontroluj názov alebo skús väčšie mesto.',
     searchFailed: 'Vyhľadávanie neodpovedá. Skús to o chvíľu.',
+    recent: 'Nedávne miesta',
+    remove: (name) => `Odstrániť ${name}`,
     locate: 'Použiť moju polohu',
     locating: 'Hľadám ťa…',
     locationFailed: 'Tvoja poloha nie je dostupná. Vyhľadaj radšej mesto.',

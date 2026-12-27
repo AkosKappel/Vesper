@@ -28,6 +28,12 @@ export interface PassForecast extends Pass {
   cloudCover: number | null;
 }
 
+/** A link keeps working although newer orbits move the start of its pass by a few minutes. */
+export function isSamePass(a: string, b: string): boolean {
+  const [[satellite, minute], [other, otherMinute]] = [a.split('-'), b.split('-')];
+  return satellite === other && Math.abs(Number(minute) - Number(otherMinute)) <= 10;
+}
+
 /** Passes end 10 degrees above the horizon. Higher up it is the Earth's shadow that ends them. */
 const SHADOW_FROM = 12;
 

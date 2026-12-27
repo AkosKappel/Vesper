@@ -18,11 +18,16 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Special events](#special-events) | 4 | Shipped | L-07 |
 | [Live mode](#live-mode) | 4 | Shipped | L-08 |
 | [Offline use](#offline-use) | 4 | Shipped | L-03 |
+| [Northern lights](#northern-lights) | 4 | Shipped | L-09 |
+| [Starlink trains](#starlink-trains) | 4 | Shipped | L-10 |
+| [Space station now](#space-station-now) | 4 | Shipped | L-13 |
+| [Share, find and remember a pass](#share-find-and-remember-a-pass) | 4 | Shipped | L-16 to L-18 |
 
 ## Place
 
 Search by name, or use the device's location after a click. The place is in the URL, so a night can be shared, and it is remembered for the next visit.
 
+- The last six places are listed on the search page and can be removed.
 - The location is asked for only after a click. Refusing it leads back to the search.
 - Coordinates are rounded to two decimals (about a kilometre) before they enter the URL or leave the browser.
 - An invalid place in the URL leads to the search, not to an error.
@@ -78,6 +83,7 @@ The five closest of the next 7 days, with distance in Moon distances and an esti
 The best space station pass of each of the next five nights with its clouds, and an `.ics` file for any of them, with a reminder ten minutes before.
 
 - Predictions become less exact with every day, and the page says so.
+- The best of these nights is marked, by height and clouds. None is marked when all are covered.
 
 ## Special events
 
@@ -94,3 +100,26 @@ A countdown to the chosen pass. While it lasts, a dot moves along the path and a
 ## Offline use
 
 The app can be installed and opens without a connection. The night is then calculated from the last saved orbits and forecast, and the footer says so.
+
+## Northern lights
+
+A sentence below the headline and a row in the timeline, only when they are possible in the dark at the place. In the southern hemisphere they are called southern lights.
+
+- Without a forecast nothing is said.
+
+## Starlink trains
+
+A freshly launched chain of Starlink satellites counts as one bright pass, with the number of satellites. It is recommended before planets, but after a space station.
+
+- A launch that has already spread out does not count.
+
+## Space station now
+
+A world map with the space station, its next trip around the Earth, the night side and the place, and how far away it is.
+
+## Share, find and remember a pass
+
+- **Share:** the device's share menu, or the link is copied. The link opens that pass.
+- **Find:** on a phone, an arrow leads to the satellite or to where it will appear.
+- **Remember:** after a bright pass the page asks whether it was seen, and keeps a list in the browser.
+- One or two sentences explain what the best known satellites are.

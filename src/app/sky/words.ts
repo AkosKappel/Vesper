@@ -65,12 +65,24 @@ export const isStation = ({ satellite }: Pass) => STATIONS.includes(satellite);
 /** What people go outside for. The rest is faint. */
 export const isHighlight = (pass: Pass) => isStation(pass) || !!pass.train;
 
-export function passName({ satellite, name, train }: Pass, { names }: Messages): string {
+export function passName(
+  { satellite, name, train }: Pick<Pass, 'satellite' | 'name' | 'train'>,
+  { names }: Messages,
+): string {
   if (train) return names.train(train);
   if (satellite === STATION) return names.station;
   if (satellite === CHINESE_STATION) return names.chineseStation;
   if (satellite === HUBBLE) return names.hubble;
   return name.endsWith(' R/B') ? names.rocket(name.slice(0, -4)) : names.satellite(name);
+}
+
+/** What it is, for those worth a sentence. */
+export function about({ satellite, name, train }: Pass, { about: say }: Messages): string | null {
+  if (train) return say.train;
+  if (satellite === STATION) return say.station;
+  if (satellite === CHINESE_STATION) return say.chineseStation;
+  if (satellite === HUBBLE) return say.hubble;
+  return name.endsWith(' R/B') ? say.rocket : null;
 }
 
 /** Tells someone outside where to look, from the first moment to the last. */

@@ -4,7 +4,7 @@ import { SkyPoint } from './pass';
 export const FIELD_OF_VIEW = 220;
 
 /** Difference between two directions, from -180 to 180. */
-function turn(from: number, to: number): number {
+export function turn(from: number, to: number): number {
   return ((((to - from) % 360) + 540) % 360) - 180;
 }
 

@@ -7,7 +7,8 @@ export interface Place extends Coordinates {
   timeZone: string;
 }
 
-const KEY = 'place';
+const KEY = 'places';
+const MOST = 6;
 
 /** About a kilometre: enough for the sky, too little to find a home. */
 const round = (degrees: number) => Math.round(degrees * 100) / 100;
@@ -45,14 +46,25 @@ function isTimeZone(value: unknown): value is string {
   }
 }
 
-export function rememberPlace(place: Place): void {
-  localStorage.setItem(KEY, JSON.stringify(toParams(place)));
-}
-
-export function lastPlace(): Place | null {
+/** The places used last, newest first. */
+export function recentPlaces(): Place[] {
   try {
-    return fromParams(JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {});
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    return Array.isArray(saved) ? saved.flatMap((params) => fromParams(params ?? {}) ?? []) : [];
   } catch {
-    return null;
+    return [];
   }
 }
+
+export function rememberPlace(place: Place): void {
+  save([place, ...recentPlaces().filter((other) => !isSamePlace(other, place))].slice(0, MOST));
+}
+
+export function forgetPlace(place: Place): void {
+  save(recentPlaces().filter((other) => !isSamePlace(other, place)));
+}
+
+const save = (places: Place[]) => localStorage.setItem(KEY, JSON.stringify(places.map(toParams)));
+
+const isSamePlace = (a: Place, b: Place) =>
+  round(a.latitude) === round(b.latitude) && round(a.longitude) === round(b.longitude);

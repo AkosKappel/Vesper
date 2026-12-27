@@ -65,6 +65,12 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-10 | Fresh Starlink trains | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-07. A second CelesTrak group in the same scheduled job. A launch counts while most of its satellites fly within 30 degrees of the orbit, which lasts a few days. None on 2026-12-27: the last launch had spread over 80 degrees. |
 | L-11 | Best night of the week | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-11. The coming night with the best space station pass, by height and clouds, is marked. The Moon does not count: it cannot hide a space station. |
 | L-12 | How cold it will be | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-13. The felt temperature at the start of the chosen pass, so nobody freezes. Cloud layers were left out: how much each one hides would be a guess. |
+| L-13 | Where the space station is now | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-10. A world map with the station, its next trip around the Earth, the night side and the visitor's place. The land is from Natural Earth (public domain), the map plain SVG. |
+| L-14 | Recent places | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-12. The last six places on the search page, each can be removed. Remembered by itself instead of with a save button. |
+| L-15 | About the satellite | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-15. One or two sentences for the space stations, Hubble, Starlink trains and rocket stages. Nothing that changes, such as who is on board. |
+| L-16 | Share a pass | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-16. The device's share menu, or the link is copied. The link opens the same pass, also when newer orbits have moved it by up to ten minutes. |
+| L-17 | My sightings | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-17. After a bright pass the page asks whether it was seen and keeps a list, in the browser only. Only for the space stations and Starlink trains. |
+| L-18 | Point the phone at the sky | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-04. An arrow leads to the satellite, or to where it will appear. Phones only. Tested with made-up sensor values; a real iPhone and Android phone still have to confirm it. |
 
 ## Ideas
 
@@ -75,16 +81,10 @@ Not decided. The owner picks what moves into a phase. Sources marked "checked" a
 | **Reasons to look up** | | | | |
 | I-08 | Rocket launches | Medium | Medium | Launch Library 2 (checked). Few requests per hour are allowed, so through the scheduled job |
 | **During the pass** | | | | |
-| I-04 | Point the phone at the sky | High | Large | Device orientation; needs permission on iOS and drifts. A simple arrow "turn left" may be enough |
 | I-01 | Notification before a pass | High | Large | Web push needs stored subscriptions and a schedule per place. Calendar export (L-02) covers most of it |
-| I-10 | Where is the station now | Medium | Small | One line such as "over Brazil", or a small map |
 | **Planning** | | | | |
-| I-12 | Several saved places | Medium | Small | Home, cottage, parents. In the browser only |
 | I-14 | Dark places nearby | Medium | Large | Needs a light pollution map with a suitable licence |
 | **Learning and sharing** | | | | |
-| I-15 | About the satellite | Medium | Medium | What it is, size, launch year, who is on board. A short own text for the best known ones |
 | I-02 | Photos of tonight's planets | Medium | Small | NASA's image library (checked) |
-| I-16 | Share a pass | Medium | Small | The phone's own share menu, with a link that opens that pass |
-| I-17 | My sightings | Medium | Medium | Mark a pass as seen, with a count and a list. In the browser only, no account |
 
-I-03, I-05 and I-09 became L-07 and L-08.
+The others moved into phase 4.

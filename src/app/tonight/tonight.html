@@ -53,11 +53,16 @@
     <div aria-live="polite" class="px-5 pt-6 sm:px-8 lg:pt-8">
       <h2 class="text-2xl font-semibold tracking-tight">{{ passName(pass, messages()) }}</h2>
       <p class="mt-1 max-w-2xl text-pretty text-mist lg:text-lg">{{ instruction() }}</p>
+      @if (about(pass, messages()); as fact) {
+        <p class="mt-2 max-w-2xl text-pretty text-mist lg:text-lg">{{ fact }}</p>
+      }
     </div>
     <div class="flex flex-wrap items-center gap-x-5 gap-y-3 px-5 pt-4 sm:px-8">
       <app-calendar-button [pass]="pass" [place]="place()" />
+      <app-share-button [pass]="pass" [place]="place()" />
       <app-pass-countdown [pass]="pass" />
     </div>
+    <app-pass-finder class="block px-5 pt-3 empty:hidden sm:px-8" [pass]="pass" />
 
     <section aria-labelledby="highlights" class="px-5 pt-10 sm:px-8">
       <h2 id="highlights" class="mb-3 text-lg font-semibold">{{ text().highlights }}</h2>
@@ -126,6 +131,18 @@
         <app-sky-events [place]="place()" [from]="night.start" />
       </div>
     }
+    @if (satellites.hasValue()) {
+      <app-station-map
+        class="block px-5 pt-14 empty:hidden sm:px-8 lg:max-w-5xl"
+        [satellites]="satellites.value().satellites"
+        [place]="place()"
+      />
+    }
+    <app-sightings
+      class="block px-5 pt-14 empty:hidden sm:px-8"
+      [pass]="recentPass()"
+      [place]="place()"
+    />
     <app-asteroids class="block px-5 pt-14 empty:hidden sm:px-8" [timeZone]="place().timeZone" />
   }
 </main>

@@ -14,7 +14,8 @@ flowchart LR
   cron["Scheduled job"] --> kv
   cron --> celestrak["CelesTrak"]
   worker -->|cached for a day| jpl["NASA JPL"]
-  app -->|clouds, place search| meteo["Open-Meteo"]
+  app -->|weather, place search| meteo["Open-Meteo"]
+  app -->|polar lights| noaa["NOAA"]
 ```
 
 One Cloudflare Worker serves the app as static files and answers `/api/*`. The browser does the calculations.
@@ -22,6 +23,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 - **Orbits in the browser:** the free plan allows 10 ms of processing per request, far too little. It also keeps the place on the visitor's device.
 - **CelesTrak through a scheduled job:** it allows one download per update, however many visitors there are.
 - **Open-Meteo directly:** it allows other sites to call it, and the limits then count per visitor.
+- **NOAA directly:** it allows other sites to call it.
 - **JPL through the Worker:** it does not allow browsers to call it.
 
 ## Where state lives
@@ -29,7 +31,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 | State | Place |
 | --- | --- |
 | Place with its time zone | URL |
-| Last place, language | `localStorage` |
+| Recent places, sightings, language | `localStorage` |
 | Satellite data, clouds, asteroids | `httpResource` in a service |
 | Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
 | Satellite orbits on the server | KV, one entry |
@@ -105,4 +107,5 @@ Tests never call the network.
 
 - No accounts, cookies or secrets. None of the sources needs a key.
 - The rounded coordinates go to Open-Meteo for the forecast and nowhere else.
+- Sightings and recent places stay in the browser. The phone's orientation is read only after a tap and never leaves the page.
 - The Worker calls fixed addresses only and never takes one from a request.

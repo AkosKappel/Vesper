@@ -31,6 +31,15 @@ export const EN = {
     rocket: (name: string) => `Rocket stage ${name}`,
     satellite: (name: string) => `Satellite ${name}`,
   },
+  about: {
+    station:
+      'As big as a football pitch and home to astronauts since 2000. It shines because the Sun still reaches it up there.',
+    chineseStation: 'Smaller than the other station, with Chinese astronauts on board.',
+    train:
+      'They were launched together a few days ago and still fly one behind the other. Soon they will spread out and fade.',
+    hubble: 'A telescope as long as a bus. It has photographed distant galaxies since 1990.',
+    rocket: 'The empty stage of a rocket that carried a satellite up and stayed there itself.',
+  },
 
   bodies: {
     Moon: 'Moon',
@@ -65,6 +74,7 @@ export const EN = {
 
   timeline: {
     title: 'The night at a glance',
+    polarNight: 'The Sun does not rise.',
     sky: 'Sky',
     dark: (sunset: string, sunrise: string, dark: string | null) =>
       `Sunset ${sunset}, ${dark ? `dark from ${dark}, ` : ''}sunrise ${sunrise}.`,
@@ -146,7 +156,7 @@ export const EN = {
     fainter: 'Fainter satellites',
     fainterDetail:
       'Most look like an ordinary star that moves. You need a dark place and a little patience.',
-    feelsLike: (degrees: number) => `It will feel like ${degrees} °C outside.`,
+    feelsLike: (degrees: number) => `It will feel like ${degrees}\u00a0°C outside.`,
     updated: (time: string) => `Orbits from ${time}.`,
     offline: 'You are offline. This is the last saved forecast.',
     old: 'They are several days old, so times may be off by minutes.',
@@ -159,6 +169,15 @@ export const EN = {
   },
 
   calendar: 'Add to calendar',
+  share: { button: 'Share', copied: 'Link copied' },
+
+  sightings: {
+    title: 'Your sightings',
+    note: 'Kept only in this browser.',
+    question: (what: string, time: string) => `${what}, ${time}. Did you see it?`,
+    seen: 'I saw it',
+    remove: 'Remove',
+  },
 
   nights: {
     title: 'The coming nights',
@@ -200,6 +219,26 @@ export const EN = {
     over: 'Gone',
   },
 
+  finder: {
+    start: 'Find it with your phone',
+    stop: 'Stop',
+    hint: 'Hold the phone up as if you were taking a photo.',
+    left: 'Turn left',
+    right: 'Turn right',
+    up: 'Higher',
+    down: 'Lower',
+    there: 'Right there',
+    failed: 'This phone does not tell where it points.',
+  },
+
+  map: {
+    title: 'The space station right now',
+    detail: (distance: string, height: string) =>
+      `${distance} km away from you and ${height} km above the ground. It flies around the Earth in about an hour and a half.`,
+    station: 'Space station and its path',
+    you: 'You',
+  },
+
   asteroids: {
     title: 'Asteroids passing by',
     note: 'The closest of this week. All of them miss the Earth and are far too faint for the eye.',
@@ -224,6 +263,8 @@ export const EN = {
     found: (count: number) => (count === 1 ? '1 place found' : `${count} places found`),
     notFound: 'No place with this name. Check the spelling or try a larger town.',
     searchFailed: 'The search does not answer. Try again in a moment.',
+    recent: 'Recent places',
+    remove: (name: string) => `Remove ${name}`,
     locate: 'Use my location',
     locating: 'Finding you…',
     locationFailed: 'Your location is not available. Search for a town instead.',

@@ -1,0 +1,37 @@
+@if (station(); as here) {
+  <section aria-labelledby="map">
+    <h2 id="map" class="text-2xl font-semibold tracking-tight">{{ text().title }}</h2>
+    <p class="mt-1 max-w-2xl text-pretty text-mist">{{ detail() }}</p>
+    <div
+      aria-hidden="true"
+      class="relative mt-5 aspect-2/1 overflow-hidden rounded-2xl bg-night ring-1 ring-mist/15"
+    >
+      <img src="world.svg" alt="" width="720" height="360" class="absolute inset-0 size-full" />
+      <svg viewBox="0 0 360 180" class="absolute inset-0 size-full">
+        <path [attr.d]="night()" class="fill-ground/60" />
+        <path
+          [attr.d]="path()"
+          class="fill-none stroke-ember/70"
+          stroke-width="2"
+          stroke-dasharray="1 5"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+      <span
+        class="absolute size-2.5 -translate-1/2 rounded-full bg-paper ring-2 ring-ground"
+        [style.left.%]="home().x / 3.6"
+        [style.top.%]="home().y / 1.8"
+      ></span>
+      <span class="live" [style.left.%]="here.x / 3.6" [style.top.%]="here.y / 1.8"></span>
+    </div>
+    <p aria-hidden="true" class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-mist">
+      <span class="flex items-center gap-2">
+        <span class="size-3 rounded-full bg-ember"></span>{{ text().station }}
+      </span>
+      <span class="flex items-center gap-2">
+        <span class="size-2.5 rounded-full bg-paper"></span>{{ text().you }}
+      </span>
+    </p>
+  </section>
+}

@@ -16,6 +16,8 @@ test.describe('online', () => {
     await expect(page.locator('app-coming-nights li')).toHaveCount(5);
     await expect(page.locator('app-sky-events li').first()).toBeVisible();
     await expect(page.getByText('2026 YP2')).toBeVisible();
+    await expect(page.locator('app-station-map section')).toBeVisible();
+    await expect(page.getByText('Northern lights are possible.')).toBeVisible();
     await expectAccessible(page);
 
     // The town is remembered.
@@ -43,6 +45,62 @@ test.describe('online', () => {
       .click();
 
     expect((await download).suggestedFilename()).toMatch(/\.ics$/);
+  });
+
+  test('a pass is shared and opens again from its link', async ({ page, context }) => {
+    // Without a share menu the link is copied, on every system the tests run on.
+    await page.addInitScript(() => delete (Navigator.prototype as { share?: unknown }).share);
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(BRATISLAVA);
+    await page.locator('app-pass-list button').nth(1).click();
+    await page.getByRole('button', { name: 'Share' }).click();
+    await expect(page.getByText('Link copied')).toBeVisible();
+
+    await page.goto(await page.evaluate(() => navigator.clipboard.readText()));
+
+    await expect(page.locator('app-pass-list button').nth(1)).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  test('a seen pass is remembered', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-28T04:12:00Z'));
+    await page.goto(BRATISLAVA);
+    await page.getByRole('button', { name: 'I saw it' }).click();
+    await page.reload();
+
+    await expect(page.locator('app-sightings li')).toHaveText(/Space station/);
+  });
+
+  test('a phone is led to the pass', async ({ page, context, isMobile }) => {
+    test.skip(!isMobile, 'Computers do not offer it');
+    await context.grantPermissions(['accelerometer', 'gyroscope', 'magnetometer']);
+    await page.goto(BRATISLAVA);
+    await page.getByRole('button', { name: 'Find it with your phone' }).click();
+    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
+    const point = (alpha: number, beta: number) =>
+      page.evaluate(
+        (angles) =>
+          dispatchEvent(
+            new DeviceOrientationEvent('deviceorientationabsolute', {
+              ...angles,
+              gamma: 0,
+              absolute: true,
+            }),
+          ),
+        { alpha, beta },
+      );
+
+    // The space station lights up in the east, halfway up.
+    await point(0, 90);
+    await expect(page.getByText('Turn right')).toBeVisible();
+    await page.locator('app-pass-finder').screenshot({ path: 'test-results/finder.png' });
+    await point(258, 90);
+    await expect(page.getByText('Higher')).toBeVisible();
+    await point(258, 128);
+    await expect(page.getByText('Right there')).toBeVisible();
+    await expectAccessible(page);
   });
 
   test('Slovak stays after a reload', async ({ page }) => {
