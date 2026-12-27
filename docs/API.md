@@ -1,0 +1,53 @@
+# API
+
+## Outside data
+
+Checked 2026-12-27 with live requests. No source needs a key.
+
+| Source | For | Called from | Kept for |
+| --- | --- | --- | --- |
+| [CelesTrak](#celestrak) | Satellite orbits | Scheduled job | 6 hours |
+| [Open-Meteo](#open-meteo) | Clouds, place search | Browser | The visit |
+| [NASA JPL](#nasa-jpl) | Asteroids | Worker | 1 day |
+
+### CelesTrak
+
+`https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv`
+
+The `visual` group holds the brightest satellites, about 150, among them the space stations ISS and CSS and the Hubble telescope.
+
+Rules from the [usage policy](https://celestrak.org/usage-policy.php):
+
+- At most one download per update; the data changes every 2 hours. We fetch every 6 hours.
+- CSV instead of JSON, which is about three times larger.
+- After an error, stop instead of trying again: 50 failed requests within 2 hours lead to a block that only a person can lift. The job makes one attempt per run and keeps the old data when it fails.
+- Satellite numbers can have six digits, so the old TLE format is not used.
+
+While developing, work with a saved file, not with the live address.
+
+### Open-Meteo
+
+| Address | For |
+| --- | --- |
+| `https://api.open-meteo.com/v1/forecast` with `hourly=cloud_cover`, `timezone=auto` | Clouds, and the time zone of the place |
+| `https://geocoding-api.open-meteo.com/v1/search` | Place search |
+
+[Terms](https://open-meteo.com/en/terms): free for non-commercial use, below 10,000 requests a day, 5,000 an hour and 600 a minute. It must be credited.
+
+### NASA JPL
+
+`https://ssd-api.jpl.nasa.gov/cad.api` with `dist-max`, `date-min`, `date-max` ([documentation](https://ssd-api.jpl.nasa.gov/doc/cad.html))
+
+Close approaches of asteroids. Values arrive as text in arrays, with the column names in `fields`. It sends no CORS header, so the Worker passes it on.
+
+### JPL Horizons
+
+`https://ssd.jpl.nasa.gov/api/horizons.api`, only for creating expected values in tests. The space station is `COMMAND='-125544'`; quantity 4 is direction and height at the place.
+
+## Our endpoints
+
+| Address | Status | Answer |
+| --- | --- | --- |
+| `GET /api/satellites` | Planned (F-01) | Time of the last update and the orbits, as JSON for `satellite.js` |
+| `GET /api/asteroids` | Planned (S-04) | Close approaches of the next 7 days |
+| Anything else under `/api/` | Works | 404 with `{ "error": "Not found" }` |

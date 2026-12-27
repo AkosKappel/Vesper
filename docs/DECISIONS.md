@@ -1,0 +1,43 @@
+# Decisions
+
+Newest last. A changed decision keeps its entry and points to the one that replaces it.
+
+## DEC-01: What to build
+
+2026-12-27, owner. An app that says what can be seen in the sky tonight. Browsers for countries, books and NASA pictures were considered; they mostly display what an API returns, which other projects of the owner already show.
+
+## DEC-02: Name
+
+2026-12-27, owner. **Vesper**, at `vesper.akoskappel.dev`. Unrelated software uses the name too, which is acceptable for a non-commercial portfolio project. Trademarks were not checked.
+
+## DEC-03: Angular
+
+2026-12-27, owner. The one major framework missing from the owner's projects. Signals suit an app in which place and time drive everything on the page.
+
+## DEC-04: Cloudflare Workers
+
+2026-12-27, owner. App, API and scheduled job in one free project, independent of the home server. Cloudflare Pages has no scheduled jobs, GitHub Pages no backend.
+
+## DEC-05: No server rendering
+
+2026-12-27. The page depends on the visitor's place and the current time, so a server could only render a frame. The free plan's 10 ms per request would also be tight.
+
+## DEC-06: Wrangler instead of the `cf` CLI
+
+2026-12-27. Movie Night uses Cloudflare's newer `cf`. Its Angular support covers only static files, and Vesper also needs its own Worker code. Look again when that changes.
+
+## DEC-07: ESLint and Prettier
+
+2026-12-27, asked by the owner. `angular-eslint` also checks the HTML templates, accessibility included. Oxlint is much faster but [cannot check Angular templates yet](https://oxc.rs/compatibility), and running both would mean two tools for a small project. Prettier is what the Angular CLI sets up.
+
+## DEC-08: No NASA key
+
+2026-12-27. The first idea used `api.nasa.gov`, which needs a key. JPL offers the asteroid data without one, so the app has no secrets.
+
+## DEC-09: Documentation tracked in Git
+
+2026-12-27. The same set of documents as in Movie Night, so that a new session can start from the repository alone.
+
+## DEC-10: English and Slovak
+
+2026-12-27, owner. Two languages are enough for now.

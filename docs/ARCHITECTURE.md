@@ -1,0 +1,96 @@
+# Architecture
+
+How the app is planned, as of 2026-12-27. Built so far: the Angular shell and a Worker with a placeholder answer. Correct this document in the same commit as the code.
+
+## Overview
+
+```mermaid
+flowchart LR
+  subgraph browser["Browser"]
+    app["Angular app"] <-->|place, night| calc["Web Worker<br>orbits, Sun, visibility"]
+  end
+  app -->|/api| worker["Cloudflare Worker"]
+  worker --> kv[("KV")]
+  cron["Scheduled job"] --> kv
+  cron --> celestrak["CelesTrak"]
+  worker -->|cached for a day| jpl["NASA JPL"]
+  app -->|clouds, place search| meteo["Open-Meteo"]
+```
+
+One Cloudflare Worker serves the app as static files and answers `/api/*`. The browser does the calculations.
+
+- **Orbits in the browser:** the free plan allows 10 ms of processing per request, far too little. It also keeps the place on the visitor's device.
+- **CelesTrak through a scheduled job:** it allows one download per update, however many visitors there are.
+- **Open-Meteo directly:** it allows other sites to call it, and the limits then count per visitor.
+- **JPL through the Worker:** it does not allow browsers to call it.
+
+## Where state lives
+
+| State | Place |
+| --- | --- |
+| Place, chosen night | URL |
+| Last place, night mode | `localStorage` |
+| Satellite data, clouds, asteroids | `httpResource` in a service |
+| Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
+| Satellite orbits on the server | KV, one entry |
+
+This covers everything, so there is no separate state library.
+
+## Code layout
+
+Folders appear when they are needed.
+
+```text
+src/app/
+  tonight/   main page
+  sky/       calculations: night, passes, visibility, verdict. No Angular, no network
+  data/      services that fetch and check outside data
+worker/      the Cloudflare Worker: API and scheduled job
+```
+
+## When a satellite is visible
+
+All three must hold at the same moment:
+
+1. It is at least 10 degrees above the horizon.
+2. It is in sunlight, outside the Earth's shadow.
+3. The Sun is at least 6 degrees below the horizon at the place.
+
+The night is walked through in steps of 30 seconds for each satellite. The moments when a condition changes are then narrowed down to a second. A pass is the longest stretch in which all three hold.
+
+`satellite.js` provides the orbit, the direction seen from the place and the shadow.
+
+## Dependencies
+
+Agreed, added when first needed:
+
+| Package | For | Phase |
+| --- | --- | --- |
+| `satellite.js` | Satellite orbits, sunlight and shadow | 1 |
+| `astronomy-engine` | Sunset, twilight, Moon and planets | 1 |
+
+The sky chart is plain SVG. There is no component or chart library.
+
+## Risks
+
+| ID | Risk | Plan |
+| --- | --- | --- |
+| RISK-1 | CelesTrak blocks by IP address, and Workers share their addresses with other customers | Deploy early and watch (F-02). If blocked, a scheduled GitHub Action or the home server fetches the file and writes it to KV |
+| RISK-2 | CelesTrak has no brightness, and a list of standard magnitudes needs a clear licence | Without one, a small own table for the best known satellites; the others show no brightness |
+| RISK-3 | The calculation is too slow on weak phones | Measure first (F-06). Then larger steps, or skip satellites that never rise at the place |
+| RISK-4 | The space station changes its orbit and predictions are off by minutes | Fresh data several times a day, its age shown, no exact times for distant days |
+
+## Testing
+
+- **Calculations:** unit tests with fixed times and saved orbit data. Expected values come from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), which gives the direction of the space station and planets for any place, independently of our libraries. The limits are in [SPEC.md](SPEC.md#quality-bar).
+- **Special cases:** midnight, a change to summer time, Longyearbyen in June and December, the southern hemisphere, the date line.
+- **Worker:** unit tests with saved answers, failures and old data included.
+- **Journeys:** Playwright with axe, from phase 2.
+
+Tests never call the network.
+
+## Security and privacy
+
+- No accounts, cookies or secrets. None of the sources needs a key.
+- The rounded coordinates go to Open-Meteo for the forecast and nowhere else.
+- The Worker calls fixed addresses only and never takes one from a request.

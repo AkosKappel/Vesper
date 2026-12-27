@@ -1,0 +1,45 @@
+# Vesper
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Author: **Ákos Kappel**
+
+See what is worth looking up for tonight. Pick a place and Vesper shows when the space station and other bright satellites cross your sky, where to look, and whether the clouds will let you see them.
+
+**Status:** in development. The [roadmap](docs/ROADMAP.md) shows the phases.
+
+## Stack
+
+Angular with signals and no zone.js, TypeScript and Tailwind CSS. A small Cloudflare Worker serves the app and its API. The orbits are calculated in the browser.
+
+## Run it
+
+Needs Node.js 24 and pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| Command | Does |
+| --- | --- |
+| `pnpm dev` | Angular development server; passes `/api` on to `pnpm dev:api` |
+| `pnpm dev:api` | The Worker on port 8787; needs `pnpm build` once |
+| `pnpm preview` | Builds the app and serves it with the Worker, as in production |
+| `pnpm check` | Prettier and ESLint; `pnpm check:fix` repairs what it can |
+| `pnpm typecheck` | Cloudflare types and TypeScript |
+| `pnpm test` | Unit tests of the app and the Worker |
+
+## Documentation
+
+Everything about the project is in [docs](docs/README.md): specification, roadmap, architecture and decisions.
+
+## Data
+
+- Satellite orbits: [CelesTrak](https://celestrak.org)
+- Weather and place names: [Open-Meteo](https://open-meteo.com)
+- Asteroids: [NASA JPL](https://ssd-api.jpl.nasa.gov)
+
+## License
+
+[MIT](LICENSE)
