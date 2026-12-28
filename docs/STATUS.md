@@ -1,18 +1,19 @@
 # Status
 
-*Updated 2026-12-27*
+*Updated 2026-12-28*
 
 **Phase:** 7, the explorer ([backlog](BACKLOG.md#phase-7-explorer)). Built and live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
 
 ## Next step
 
-The case study (L-04) and a choice from the [ideas](BACKLOG.md#ideas).
+A choice from the [ideas](BACKLOG.md#ideas), and a look at whether the scheduled download stays reliable (F-02).
 
 ## Waiting for the owner
 
 | What | Needed for |
 | --- | --- |
 | Opening the live app on a real phone: speed, "Add to home screen", "Find it with your phone" and "Follow my phone" on the sky map | F-06, L-03, L-18, W-02 |
+| Approving the case study on the portfolio's preview site | L-04 |
 
 ## Done so far
 
@@ -27,3 +28,4 @@ The case study (L-04) and a choice from the [ideas](BACKLOG.md#ideas).
 - 2026-12-27: first feedback round: logo, colours, icons, header and footer, About, Moon and Sun, web calendars, searchable list, motion, accessibility.
 - 2026-12-27: names on the Moon, globes of the Moon, Mars and the Earth; monitoring.
 - 2026-12-27: sky of any day, comets, city lights, polar lights and passes on the globe, sunspots and flares, solar system.
+- 2026-12-28: first scheduled satellite download confirmed, case study written.

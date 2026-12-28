@@ -97,7 +97,7 @@ The sky chart is plain SVG, the sky map a canvas ([DEC-18](DECISIONS.md#dec-18-t
 
 | ID | Risk | Plan |
 | --- | --- | --- |
-| RISK-1 | CelesTrak blocks by IP address, and Workers share their addresses with other customers | Deploy early and watch (F-02). If blocked, a scheduled GitHub Action or the home server fetches the file and writes it to KV |
+| RISK-1 | CelesTrak blocks by IP address, and Workers share their addresses with other customers | Watched since the deployment (F-02): the download on 2026-12-28 worked. If blocked, a scheduled GitHub Action or the home server fetches the file and writes it to KV |
 | RISK-2 | CelesTrak has no brightness, and a list of standard magnitudes needs a clear licence | Without one, a small own table for the best known satellites; the others show no brightness |
 | RISK-3 | The calculation is too slow on weak phones | Measured in F-06. If a real phone is too slow, coarser tracks for the fainter satellites, calculated when one is chosen |
 | RISK-4 | The space station changes its orbit and predictions are off by minutes | Fresh data several times a day, its age shown, no exact times for distant days |

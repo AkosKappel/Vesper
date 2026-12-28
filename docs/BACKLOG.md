@@ -17,7 +17,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | --- | --- | --- | --- | --- |
 | F-00 | Repository, app and documentation | 🔴 P1 | ✅ Done | 2026-12-27. Angular without zone.js, Tailwind CSS, ESLint, Prettier, Vitest, a Worker with one placeholder answer. |
 | F-01 | Satellite data job | 🔴 P1 | ✅ Done | 2026-12-27. Every 6 hours, one attempt, old data stays after a failure. Run once locally against the live address: 156 satellites. |
-| F-02 | First deployment, settle RISK-1 | 🔴 P1 | 🚧 In progress | 2026-12-27: deployed. The first data was copied from a local download. Left: see for a few days whether CelesTrak answers the scheduled job ([RISK-1](ARCHITECTURE.md#risks)). |
+| F-02 | First deployment, settle RISK-1 | 🔴 P1 | 🚧 In progress | 2026-12-27: deployed. The first data was copied from a local download. 2026-12-28: the scheduled job at 00:17 UTC downloaded both files from CelesTrak and stored them, close to the processor time [limit](OPERATIONS.md#free-plan-limits). Left: see for a few days whether it stays reliable ([RISK-1](ARCHITECTURE.md#risks)); `/api/health` fails when the data is older than a day. |
 | F-03 | GitHub repository and CI | 🔴 P1 | ✅ Done | 2026-12-27. Checks, browser tests and Lighthouse, then deployment from `main`. |
 | F-04 | Night at a place | 🔴 P1 | ✅ Done | 2026-12-27. Checked against Horizons for Bratislava; polar day, polar night and bright summer nights are tested. |
 | F-05 | Pass calculation | 🔴 P1 | ✅ Done | 2026-12-27. Two passes of the space station agree with Horizons within 5 seconds at start and end, the moment of leaving the shadow included. |
@@ -56,7 +56,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | L-01 | The coming nights | 🔴 P1 | ✅ Done | 2026-12-27. The best space station pass of the next five nights with its clouds. Later nights would promise more than the orbit data can hold. |
 | L-02 | Calendar export | 🟠 P2 | ✅ Done | 2026-12-27. An `.ics` file with a reminder ten minutes before, for tonight's chosen pass and the coming nights. |
 | L-03 | Install and offline use | 🟠 P2 | ✅ Done | 2026-12-27. Manifest, icons and a hand-written service worker of three rules (DEC-15). Checked without a connection: the whole night is still calculated. Not yet installed on a real phone. |
-| L-04 | README with screenshots, case study | 🔴 P1 | 🚧 In progress | 2026-12-27: README with a screenshot. The case study follows the owner's feedback. |
+| L-04 | README with screenshots, case study | 🔴 P1 | 🚧 In progress | 2026-12-27: README with a screenshot. 2026-12-28: the case study is written as a project page in the portfolio and is on its preview site. Left: the owner's approval to publish it. |
 | L-05 | Monitoring | 🟠 P2 | ✅ Done | 2026-12-27: `/api/health` answers 503 when the satellite data is missing or older than a day. The owner added a monitor in UptimeRobot. It asks with HEAD, which was refused with 405: fixed, deployed, and the monitor runs. |
 | L-06 | Search engines and sharing | 🟠 P2 | ✅ Done | 2026-12-27. Description, share image, canonical address, sitemap and `robots.txt`. The share texts are English only, because crawlers do not run the app. |
 | L-07 | Special events and meteor showers | 🟠 P2 | ✅ Done | 2026-12-27. From ideas I-03 and I-05. Eclipses a year ahead, meteor showers from the calendar of the International Meteor Organization, close pairs of the Moon and planets within 60 days. Checked against Horizons and the calendar. |
