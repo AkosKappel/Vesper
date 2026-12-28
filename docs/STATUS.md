@@ -6,7 +6,7 @@
 
 ## Next step
 
-A choice from the [ideas](BACKLOG.md#ideas), and a look at whether the scheduled download stays reliable (F-02).
+None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 
 ## Waiting for the owner
 
@@ -27,4 +27,4 @@ A choice from the [ideas](BACKLOG.md#ideas), and a look at whether the scheduled
 - 2026-12-27: first feedback round: logo, colours, icons, header and footer, About, Moon and Sun, web calendars, searchable list, motion, accessibility.
 - 2026-12-27: names on the Moon, globes of the Moon, Mars and the Earth; monitoring.
 - 2026-12-27: sky of any day, comets, city lights, polar lights and passes on the globe, sunspots and flares, solar system.
-- 2026-12-28: first scheduled satellite download confirmed, case study published.
+- 2026-12-28: scheduled satellite downloads confirmed, app added to the status page, case study published.

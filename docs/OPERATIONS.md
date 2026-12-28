@@ -54,6 +54,6 @@ Checked 2026-12-27 ([Workers](https://developers.cloudflare.com/workers/platform
 
 - [x] CelesTrak, Open-Meteo and NASA JPL are credited on the page
 - [x] Security headers and content security policy set
-- [ ] CelesTrak answers the scheduled job reliably (RISK-1)
+- [x] CelesTrak answers the scheduled job, and monitoring notices when it stops (RISK-1)
 - [x] Monitoring asks for `/api/health` with GET or HEAD, which notices old satellite data
-- [ ] App added to the home server's status page and the infra documentation
+- [x] App added to the home server's status page and the infra documentation
