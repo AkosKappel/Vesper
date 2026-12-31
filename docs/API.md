@@ -86,6 +86,8 @@ Surfaces of the globes in `public/globes`, 4096 x 2048 pixels, longitude 0 in th
 | `lights.webp` | Black Marble from NASA GIBS, only its lights: the red part above 19% |
 | `earth.webp` | Blue Marble from [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/) |
 
+Photos of the landings in `public/photos`, at most 1600 pixels wide or high. The name of a file is the number of the photo in [NASA's image library](https://images.nasa.gov), where each was downloaded on 2026-12-31. Credits are in `src/app/explore/missions.ts`. Of `pia23727` the black edges were cut off. Hours on the Moon and last signals are rounded from published mission data.
+
 ### USGS
 
 Names, positions and sizes of places on the Moon and Mars are from the [Gazetteer of Planetary Nomenclature](https://planetarynames.wr.usgs.gov) (in the public domain), downloaded once on 2026-12-27. The texts are our own, in `src/app/explore/landmarks.ts`.

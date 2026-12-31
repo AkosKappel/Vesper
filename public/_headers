@@ -17,6 +17,8 @@
 # Pictures that change once in years. A changed one gets another name.
 /globes/*
   Cache-Control: public, max-age=2592000
+/photos/*
+  Cache-Control: public, max-age=2592000
 /planets/*
   Cache-Control: public, max-age=2592000
 /moon.webp

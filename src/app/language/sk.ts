@@ -247,8 +247,8 @@ export const SK: Messages = {
     failed:
       'Tento glóbus sa na tvojom zariadení nedá zobraziť. Zoznam aj tak povie o každom mieste.',
     hints: {
-      Moon: 'Ťahaním otočíš Mesiac. Na oblohe vidíš stále tú istú stranu, tu si pozrieš aj druhú.',
-      Mars: 'Ťahaním otočíš Mars. Na oblohe je to iba červenkastá bodka, aj v dobrom ďalekohľade malý kotúč.',
+      Moon: 'Ťahaním otočíš Mesiac. Na oblohe vidíš stále tú istú stranu, tu si pozrieš aj druhú. Pristátia majú fotky.',
+      Mars: 'Ťahaním otočíš Mars. Na oblohe je to iba červenkastá bodka, aj v dobrom ďalekohľade malý kotúč. Pristátia majú fotky.',
       Earth: 'Zem práve teraz, deň aj noc.',
     },
     layers: 'Čo zobraziť',
@@ -281,6 +281,18 @@ export const SK: Messages = {
       lightsUp: (time) => `O ${time} vyjde z tieňa Zeme a rozsvieti sa.`,
       fades: (time) => `O ${time} sa ponorí do tieňa Zeme a zhasne.`,
       stays: 'Počas celého preletu zostáva na slnku.',
+    },
+    photos: {
+      title: 'Fotky',
+      open: (caption) => `Otvoriť fotku: ${caption}`,
+      close: 'Zavrieť',
+      previous: 'Predchádzajúca fotka',
+      next: 'Ďalšia fotka',
+      count: (index, count) => `${index} z ${count}`,
+      landed: (date) => `Pristátie ${date}`,
+      hours: (hours) => `${hours} hodín na Mesiaci`,
+      lastSignal: (month) => `posledný signál: ${month}`,
+      working: 'stále pracuje',
     },
     onGlobe: 'Na glóbuse',
     kinds: {

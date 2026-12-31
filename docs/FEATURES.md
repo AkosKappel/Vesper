@@ -27,9 +27,9 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Binoculars and camera](#binoculars-and-camera) | 5 | Shipped | W-03 |
 | [Moon and Sun](#moon-and-sun) | 6 | Shipped | R-05, G-06 |
 | [About](#about) | 6 | Shipped | R-03 |
-| [Globes](#globes) | 7 | Shipped | G-01, G-02, G-04, G-08 |
+| [Globes](#globes) | 7 | Shipped | G-01, G-02, G-04, G-08, G-10 |
 | [Solar system](#solar-system) | 7 | Shipped | G-07 |
-| [Eclipses](#eclipses) | 7 | In progress | G-09 |
+| [Eclipses](#eclipses) | 7 | Shipped | G-09 |
 
 ## Place
 
@@ -186,6 +186,7 @@ The Moon, Mars and the Earth to turn, at `/explore`, with seas, craters, volcano
 - Up to twelve of tonight's passes can be chosen, also from the main page. The globe then turns to that time and shows the shadow of the Earth: the path is orange in sunlight and blue in the shadow, which is why a satellite lights up or fades.
 - Names that would cover each other are left out until there is room.
 - A link can name the world and the place (`world`, `show`).
+- **Photos:** landings by NASA show their date, crew and length of stay or last signal, and up to three photos. They open on the whole screen and are turned by finger, arrow keys or buttons, each with its caption and credit. Landings of other countries have none, because no photos with a clear licence were looked for yet.
 - Without WebGL the page says so, and the list still tells about every place.
 
 ## Solar system

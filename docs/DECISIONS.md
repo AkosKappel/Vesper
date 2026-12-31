@@ -111,3 +111,7 @@ The surfaces are files in the app instead of map tiles from NASA: three requests
 ## DEC-25: Comets are listed even when none can be seen
 
 2026-12-27. Most of the time no comet is bright. Hiding the list would look like a missing feature, so the five best of the coming year stay in it, and each says that it is too faint now and when it should be best. Nothing on the main page mentions them.
+
+## DEC-25: Chosen photos in the app
+
+2026-12-31. The photos of the landings are files in the app, about 4 MB together, and each is loaded only when its landing is chosen. Asking NASA's image library live would find thousands, but many are drawings, charts or duplicates, their captions are long and in English only, and NASA would learn what each visitor looks at. The photos were picked by eye, and their short captions are our own in both languages. A rover's newest pictures were left out for the same reason: most are unprocessed frames.

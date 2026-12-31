@@ -10,7 +10,7 @@ See what is worth looking up for tonight. Pick a place and Vesper shows when the
 - **Sky map:** stars, planets and comets, for tonight or any day since 1900, such as a birthday
 - **Moon and Sun:** what to look at on the Moon, golden hour, and the sunspots of today
 - **Eclipses:** how the coming ones will look from your place, minute by minute
-- **Globes:** the Moon, Mars and the Earth to turn, with city lights, polar lights and the shadow that makes satellites fade
+- **Globes:** the Moon, Mars and the Earth to turn, with city lights, polar lights, the shadow that makes satellites fade, and photos of the landings
 - **Solar system:** where the planets are and when each is at its best
 
 ![The path of the space station over the horizon, with the Moon, Venus and bright stars](docs/images/tonight.png)

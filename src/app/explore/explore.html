@@ -87,19 +87,24 @@
   </div>
 
   <div class="grid gap-3 px-5 pt-3 pb-5 sm:px-8 md:grid-cols-2 md:items-center lg:gap-10">
-    <div aria-live="polite" class="min-h-22">
-      @if (selected(); as mark) {
-        <h2 class="text-lg font-semibold">
-          {{ mark.name }}
-          @if (mark.across) {
-            <span class="ml-1 text-sm font-normal whitespace-nowrap text-mist">{{
-              mark.across
-            }}</span>
-          }
-        </h2>
-        <p class="text-pretty text-mist">{{ mark.about }}</p>
-      } @else {
-        <p class="text-pretty text-mist">{{ hint() }}</p>
+    <div>
+      <div aria-live="polite" [class.min-h-22]="!mission()">
+        @if (selected(); as mark) {
+          <h2 class="text-lg font-semibold">
+            {{ mark.name }}
+            @if (mark.across) {
+              <span class="ml-1 text-sm font-normal whitespace-nowrap text-mist">{{
+                mark.across
+              }}</span>
+            }
+          </h2>
+          <p class="text-pretty text-mist">{{ mark.about }}</p>
+        } @else {
+          <p class="text-pretty text-mist">{{ hint() }}</p>
+        }
+      </div>
+      @if (mission(); as mission) {
+        <app-mission-photos [mission]="mission" [name]="selected()!.name" />
       }
     </div>
     <div class="flex items-center gap-2">

@@ -33,6 +33,8 @@ import { groundPointAt } from '../sky/world';
 import type { Globe } from './globe';
 import { KINDS, LANDMARKS, World, WORLDS } from './landmarks';
 import { hiddenLayers, Layer, rememberHidden } from './layers';
+import { MissionPhotos } from './mission-photos';
+import { MISSIONS } from './missions';
 import { WorldSwitch } from './world-switch';
 
 const EARTH_RADIUS = 6371;
@@ -61,7 +63,7 @@ interface Mark extends Coordinates {
 
 /** The Moon, Mars and the Earth to turn, with the places worth knowing. */
 @Component({
-  imports: [Combobox, Icon, RouterLink, WorldSwitch],
+  imports: [Combobox, Icon, MissionPhotos, RouterLink, WorldSwitch],
   selector: 'app-explore',
   templateUrl: './explore.html',
 })
@@ -231,6 +233,7 @@ export class Explore {
     const number = new Intl.NumberFormat(this.messages().locale);
     return { ...mark, across: mark.size ? this.text().across(number.format(mark.size)) : '' };
   });
+  protected readonly mission = computed(() => MISSIONS[this.selected()?.id ?? ''] ?? null);
   protected readonly groups = computed(() => {
     const { kinds, moving } = this.text();
     const marks = this.marks();

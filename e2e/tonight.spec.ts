@@ -171,6 +171,28 @@ test.describe('online', () => {
     await expect(page.locator('.globe-mark-chosen span')).toBeVisible({ timeout: 20_000 });
   });
 
+  test('the photos of a landing open on the whole screen', async ({ page }) => {
+    await page.goto('/explore?world=Moon&show=apollo-17');
+    await expect(page.locator('main')).toContainText('Landed on 11 December 1972');
+    const first = page.getByRole('button', { name: /Open the photo: Harrison Schmitt/ });
+    await first.click();
+    const photos = page.getByRole('dialog', { name: 'Apollo 17' });
+    await expect(photos.getByText('1 of 3')).toBeInViewport();
+    await expectAccessible(page);
+
+    await photos.getByRole('button', { name: 'Next photo' }).click();
+    await expect(photos.getByText('2 of 3')).toBeInViewport();
+    await expect(photos.getByText('1 of 3')).not.toBeInViewport();
+    await photos.getByRole('list').press('ArrowRight');
+    await expect(photos.getByText('3 of 3')).toBeInViewport();
+    await photos.getByRole('button', { name: 'Next photo' }).click();
+    await expect(photos.getByText('1 of 3')).toBeInViewport();
+
+    await page.keyboard.press('Escape');
+    await expect(photos).toBeHidden();
+    await expect(first).toBeFocused();
+  });
+
   test('a pass is explained on the globe', async ({ page }) => {
     test.slow();
     await page.goto(BRATISLAVA);
