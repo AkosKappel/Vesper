@@ -106,6 +106,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | G-09 | Eclipses minute by minute | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/eclipses` for the next five years. Position and size of the discs, and which eclipses a place sees, checked against JPL Horizons, NASA's catalogue and the US Naval Observatory. |
 | G-10 | Photos and facts of landings | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Fourteen landings by NASA on the Moon and Mars. The photos are files in the app ([DEC-25](DECISIONS.md#dec-25-chosen-photos-in-the-app)). |
 | G-11 | Asteroid page | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/asteroids`: a month back and two ahead, with order, filters, a chart of the distances and a comparison of size. |
+| G-12 | Space station in front of the Moon and Sun | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/crossings`. At four spots found by it, JPL Horizons sees the station less than 0.011 degrees from the middle of the disc, within 0.8 seconds. |
 
 ## Ideas
 

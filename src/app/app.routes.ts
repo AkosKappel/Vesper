@@ -43,6 +43,11 @@ export const routes: Routes = [
     canActivate: [placeGuard],
   },
   {
+    path: 'crossings',
+    loadComponent: () => import('./crossings/crossings').then(({ Crossings }) => Crossings),
+    canActivate: [placeGuard],
+  },
+  {
     path: 'eclipses',
     loadComponent: () => import('./eclipse/eclipses').then(({ Eclipses }) => Eclipses),
     canActivate: [placeGuard],

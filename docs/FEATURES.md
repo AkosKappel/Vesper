@@ -30,6 +30,7 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Globes](#globes) | 7 | Shipped | G-01, G-02, G-04, G-08, G-10 |
 | [Solar system](#solar-system) | 7 | Shipped | G-07 |
 | [Eclipses](#eclipses) | 7 | Shipped | G-09 |
+| [Crossings](#crossings) | 7 | Shipped | G-12 |
 
 ## Place
 
@@ -214,3 +215,13 @@ How the eclipses of the next five years look from the place, minute by minute, a
 - Every eclipse of the Sun carries a warning about eye protection. Only a total one names the minutes in which it is not needed.
 - How red the Moon becomes cannot be predicted, and the page says so.
 - A link can name the day of the eclipse (`day`).
+
+## Crossings
+
+When the space station flies in front of the Moon or the Sun, at `/crossings`. Linked from the Moon page and from the map of the space station.
+
+- Only a strip a few kilometres wide sees a crossing. The page finds the closest spot in its middle, up to 150 km away, and says whether the place itself sees it too.
+- Two weeks ahead. An orbit four days older moved the spots by about 1 km one day ahead and by 7 to 23 km after nine to thirteen days, so later ones are marked as uncertain.
+- Crossings lower than 10 degrees, and those of a Moon less than 10% lit, are left out.
+- A crossing of the Sun always comes with a warning about the solar filter.
+- Every spot counts as if it lay at sea level. In high mountains the strip is up to two kilometres away from it.

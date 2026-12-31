@@ -557,6 +557,45 @@ export const EN = {
     pairDetail: (where: string, time: string) => `Side by side ${where}, best around ${time}.`,
   },
 
+  crossings: {
+    title: 'Space station in front of the Moon and Sun',
+    teaser: 'It takes about a second. See when and where it happens near you.',
+    open: 'When it crosses the Moon or Sun',
+    loading: 'Looking for crossings…',
+    failed: 'The orbit of the space station cannot be loaded right now. Try again later.',
+    none: 'No crossing within 150 km of here in the next two weeks. Later ones cannot be known yet, so look again in a few days.',
+    names: { Sun: 'In front of the Sun', Moon: 'In front of the Moon' },
+    caption:
+      'As through a telescope at the best spot, many moments in one picture. The station is drawn three times larger than it looks.',
+    from: {
+      seen: (seconds: string) => `From your place it can be seen too, for ${seconds} seconds.`,
+      missed: (way: string) =>
+        `From your place it passes beside it. Only a strip a few kilometres wide sees the crossing, and its middle is ${way} of you.`,
+    },
+    look: {
+      Sun: 'A small dark shape flies across the Sun.',
+      day: 'The sky is still bright, so the station is only a small pale shape in front of the Moon.',
+      lit: 'The station comes as a bright star and flies across the Moon.',
+      dark: 'The station is in the shadow of the Earth. Only a small dark shape flies across the bright part of the Moon.',
+    },
+    time: 'Exact time',
+    lasts: 'Lasts',
+    seconds: (seconds: string) => `${seconds} seconds`,
+    spot: 'Best spot',
+    where: 'Look there',
+    near: 'Known well by now: the time to a few seconds and the spot to a kilometre or two. Start filming a minute earlier.',
+    far: 'Still uncertain: the time can shift by a minute and the spot by 20 kilometres. Look here again the day before.',
+    tools:
+      'You need a telescope or a long lens, and a video catches it better than a photo. For the eye the station is too small in front of the Moon.',
+    safety:
+      'Never look or point a camera at the Sun without a solar filter in front of the lens. You need a telescope or a long lens, and a video catches it better than a photo.',
+    map: 'Show the spot on a map',
+    coming: 'The next two weeks',
+    note: 'All crossings with a spot within 150 km.',
+    away: (way: string) => `Best spot ${way}`,
+    here: 'Can be seen from your place',
+  },
+
   eclipses: {
     title: 'Eclipses',
     teaser: 'See how the next ones will look from your place, minute by minute.',

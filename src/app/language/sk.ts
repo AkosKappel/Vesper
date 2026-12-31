@@ -563,6 +563,45 @@ export const SK: Messages = {
     pairDetail: (where, time) => `Vedľa seba ${where}, najlepšie okolo ${time}.`,
   },
 
+  crossings: {
+    title: 'Vesmírna stanica pred Mesiacom a Slnkom',
+    teaser: 'Trvá to asi sekundu. Pozri sa, kedy a kde to bude v tvojom okolí.',
+    open: 'Kedy preletí pred Mesiacom či Slnkom',
+    loading: 'Hľadám prelety…',
+    failed: 'Dráhu vesmírnej stanice sa teraz nedá načítať. Skús to neskôr.',
+    none: 'Najbližšie dva týždne to nebude vidno nikde do 150 km odtiaľto. Neskoršie prelety sa ešte nedajú určiť, pozri sa sem znova o pár dní.',
+    names: { Sun: 'Pred Slnkom', Moon: 'Pred Mesiacom' },
+    caption:
+      'Ako v ďalekohľade na najlepšom mieste, viac okamihov na jednom obrázku. Stanica je nakreslená trikrát väčšia, než sa zdá.',
+    from: {
+      seen: (seconds) => `Vidno to aj od teba, trvá to tam ${seconds} s.`,
+      missed: (way) =>
+        `Od teba preletí vedľa. Vidno to len z pásu širokého niekoľko kilometrov a jeho stred je ${way} od teba.`,
+    },
+    look: {
+      Sun: 'Popred Slnko preletí malý tmavý tvar.',
+      day: 'Obloha je ešte svetlá, preto bude stanica pred Mesiacom len malý bledý tvar.',
+      lit: 'Stanica priletí ako jasná hviezda a prejde popred Mesiac.',
+      dark: 'Stanica je v tieni Zeme. Popred svietiacu časť Mesiaca preletí len malý tmavý tvar.',
+    },
+    time: 'Presný čas',
+    lasts: 'Trvá',
+    seconds: (seconds) => `${seconds} s`,
+    spot: 'Najlepšie miesto',
+    where: 'Kam sa pozerať',
+    near: 'Už je to dosť isté: čas na pár sekúnd a miesto na kilometer či dva. Začni nakrúcať o minútu skôr.',
+    far: 'Zatiaľ je to neisté: čas sa môže posunúť o minútu a miesto o 20 kilometrov. Pozri sa sem znova deň vopred.',
+    tools:
+      'Potrebuješ ďalekohľad alebo dlhý objektív a video to zachytí lepšie než fotka. Voľným okom je stanica pred Mesiacom príliš malá.',
+    safety:
+      'Nikdy sa nepozeraj na Slnko ani naň nemier fotoaparátom bez slnečného filtra pred objektívom. Potrebuješ ďalekohľad alebo dlhý objektív a video to zachytí lepšie než fotka.',
+    map: 'Ukázať miesto na mape',
+    coming: 'Najbližšie dva týždne',
+    note: 'Všetky prelety, ktoré vidno z miesta do 150 km.',
+    away: (way) => `Najlepšie miesto ${way}`,
+    here: 'Vidno to aj od teba',
+  },
+
   eclipses: {
     title: 'Zatmenia',
     teaser: 'Pozri sa, ako budú najbližšie vyzerať z tvojho miesta, minútu po minúte.',

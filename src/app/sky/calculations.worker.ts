@@ -1,4 +1,5 @@
 import { brightestComets } from './comets';
+import { findCrossings } from './crossings';
 import { findEclipses } from './eclipses';
 import { findEvents } from './events';
 import { groundTrack } from './ground-track';
@@ -10,6 +11,7 @@ const CALCULATIONS = {
   nights: findNights,
   events: findEvents,
   eclipses: findEclipses,
+  crossings: findCrossings,
   ground: groundTrack,
   comets: brightestComets,
 };

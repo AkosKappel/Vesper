@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Clock } from '../clock';
 import { stationTrack } from '../data/station';
 import { Icon } from '../layout/icon';
@@ -9,7 +10,7 @@ import { distanceBetween, mapPath, nightSide, onMap } from '../sky/world';
 
 /** Where the space station is right now, and where it flies next. */
 @Component({
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   selector: 'app-station-map',
   templateUrl: './station-map.html',
 })
@@ -20,6 +21,7 @@ export class StationMap {
   private readonly clock = inject(Clock);
   private readonly messages = inject(Language).messages;
   protected readonly text = computed(() => this.messages().map);
+  protected readonly crossings = computed(() => this.messages().crossings.open);
 
   private readonly track = stationTrack(this.satellites);
   protected readonly path = computed(() => mapPath(this.track.ahead()));

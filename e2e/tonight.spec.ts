@@ -268,6 +268,23 @@ test.describe('online', () => {
     await expectAccessible(page);
   });
 
+  test('the space station crosses the Sun near a place', async ({ page }) => {
+    await page.goto('/moon?name=Sydney&lat=-33.87&lon=151.21&tz=Australia%2FSydney');
+    await page.getByRole('link', { name: /^Space station in front/ }).click();
+    const list = page.getByRole('region', { name: 'The next two weeks' });
+    const crossing = list.getByRole('button', { name: /Friday 1 January/ });
+    await crossing.click();
+    await expect(crossing).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: 'In front of the Sun' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('30 km south-west of you');
+    await expect(page.locator('main')).toContainText('Never look or point a camera at the Sun');
+    await expect(page.getByRole('link', { name: 'Show the spot on a map' })).toHaveAttribute(
+      'href',
+      /mlat=-34\.0\d+&mlon=150\.9/,
+    );
+    await expectAccessible(page);
+  });
+
   test('asteroids are filtered and compared', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.getByRole('link', { name: 'All asteroids nearby' }).click();
@@ -368,6 +385,7 @@ test.describe('online', () => {
       '/sky?',
       '/moon?',
       '/eclipses?',
+      '/crossings?',
       '/asteroids?',
       '/explore?',
       '/about?',
