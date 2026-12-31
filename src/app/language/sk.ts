@@ -651,6 +651,57 @@ export const SK: Messages = {
     distance: (times) =>
       times === '1' ? 'Rovnako ďaleko ako Mesiac' : `${times}-násobok vzdialenosti Mesiaca`,
     size: (from, to) => `Priemer od ${from} do ${to} m`,
+    speed: (speed) => `${speed} km za sekundu`,
+    all: 'Všetky asteroidy nablízku',
+    page: {
+      title: 'Asteroidy blízko Zeme',
+      intro:
+        'Všetko, o čom sa vie a čo sa priblíži na menej než 20-násobok vzdialenosti Mesiaca. Žiadny nie je nebezpečný a takmer všetky sú na voľné oko príliš slabé.',
+      when: 'Kedy',
+      coming: 'Ešte len priletia',
+      past: 'Už preleteli',
+      sort: 'Poradie',
+      sorts: {
+        date: 'Podľa dátumu',
+        closest: 'Najbližšie',
+        largest: 'Najväčšie',
+        fastest: 'Najrýchlejšie',
+      },
+      size: 'Veľkosť',
+      anySize: 'Akákoľvek',
+      atLeast: (metres) => `Od ${metres} m`,
+      within: 'Vzdialenosť',
+      anyDistance: 'Do 20 vzdialeností Mesiaca',
+      closerThan: (moons) =>
+        moons === 1 ? 'Bližšie než Mesiac' : `Do ${moons} vzdialeností Mesiaca`,
+      count: (count) =>
+        count === 1
+          ? '1 asteroid'
+          : count > 1 && count < 5
+            ? `${count} asteroidy`
+            : `${count} asteroidov`,
+      chart: 'Ako blízko sa dostanú',
+      chartNote:
+        'Každý bod je asteroid. Väčšie sú nakreslené väčšie, ale nie v mierke. Ťuknutím ho porovnáš.',
+      moon: 'Mesiac',
+      moons: (count) => `${count}×`,
+      list: 'Jeden po druhom',
+      more: 'Zobraziť ďalšie',
+      none: 'Nevyhovuje žiadny asteroid. Vyber menšiu veľkosť alebo väčšiu vzdialenosť.',
+      loading: 'Zisťujem asteroidy…',
+      failed: 'NASA práve neodpovedá. Skús to neskôr.',
+      again: 'Skúsiť znova',
+      compared: {
+        bus: 'Vedľa 12 m dlhého autobusu',
+        pitch: 'Vedľa futbalového ihriska dlhého 105 m',
+        tower: 'Vedľa Eiffelovej veže vysokej 330 m',
+      },
+      estimate:
+        'Veľkosť je odhad podľa jasnosti: jasná časť je najmenšia možná, bledá najväčšia možná.',
+      facts: { date: 'Najbližšie', distance: 'Vzdialenosť', size: 'Veľkosť', speed: 'Rýchlosť' },
+      details: 'Jeho dráha na stránke NASA',
+      why: 'Väčšinu malých asteroidov objavia iba pár dní pred preletom, preto je zoznam minulých dlhší. Dátum nového sa ešte môže posunúť.',
+    },
   },
 
   chart: {

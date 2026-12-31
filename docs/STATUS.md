@@ -30,3 +30,4 @@ None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 - 2026-12-28: scheduled satellite downloads confirmed, app added to the status page, case study published.
 - 2026-12-31: eclipse page.
 - 2026-12-31: photos and facts of landings on the globes.
+- 2026-12-31: asteroid page.

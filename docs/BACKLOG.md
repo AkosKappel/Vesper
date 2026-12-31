@@ -105,6 +105,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | G-08 | Switches for what a globe shows | 🟠 P2 | ✅ Done | 2026-12-27. Asked for by the owner. Under the zoom buttons, as on ordinary maps. |
 | G-09 | Eclipses minute by minute | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/eclipses` for the next five years. Position and size of the discs, and which eclipses a place sees, checked against JPL Horizons, NASA's catalogue and the US Naval Observatory. |
 | G-10 | Photos and facts of landings | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Fourteen landings by NASA on the Moon and Mars. The photos are files in the app ([DEC-25](DECISIONS.md#dec-25-chosen-photos-in-the-app)). |
+| G-11 | Asteroid page | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/asteroids`: a month back and two ahead, with order, filters, a chart of the distances and a comparison of size. |
 
 ## Ideas
 

@@ -1,14 +1,14 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { asteroidResource } from '../data/asteroid';
+import { RouterLink } from '@angular/router';
 import { Icon } from '../layout/icon';
 import { Language } from '../language/language';
+import { MOON_DISTANCE } from '../sky/asteroids';
 import { calendarDay, clock } from '../sky/words';
-
-const MOON_DISTANCE = 384_400;
 
 /** Asteroids that pass the Earth this week. Nothing is shown when NASA does not answer. */
 @Component({
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   selector: 'app-asteroids',
   template: `
     @if (rows().length) {
@@ -25,6 +25,9 @@ const MOON_DISTANCE = 384_400;
             </li>
           }
         </ul>
+        <a routerLink="/asteroids" class="button-quiet mt-5 w-fit">
+          <app-icon class="size-4 text-ember" name="asteroid" />{{ text().all }}
+        </a>
       </section>
     }
   `,

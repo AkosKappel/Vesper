@@ -1,5 +1,5 @@
 import type { SatelliteData } from '../src/app/sky/satellite';
-import { fetchAsteroids } from './asteroids';
+import { fetchAsteroids, fetchClosest } from './asteroids';
 import { fetchComets } from './comets';
 import { fetchSatellites } from './celestrak';
 
@@ -31,6 +31,8 @@ async function answer(request: Request, env: Env): Promise<Response> {
     case '/api/satellites':
       return satellites(env);
     case '/api/asteroids':
+      return fromJpl(fetchClosest);
+    case '/api/asteroids/all':
       return fromJpl(fetchAsteroids);
     case '/api/comets':
       return fromJpl(fetchComets);

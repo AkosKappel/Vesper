@@ -18,6 +18,7 @@ const ASTEROID = {
   name: '2026 YP2',
   time: '2026-12-29T12:22:00Z',
   distance: 414_491,
+  speed: 9.5,
   smallest: 10,
   largest: 23,
 };

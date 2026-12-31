@@ -105,7 +105,8 @@ Google, Outlook, Microsoft 365 and Yahoo take an entry from a link (`src/app/cal
 | Address | Status | Answer |
 | --- | --- | --- |
 | `GET /api/satellites` | Works | `{ "updated", "satellites" }`: time of the download and the orbits for `satellite.js`. Cached for 30 minutes. 503 before the first download |
-| `GET /api/asteroids` | Works | The five closest approaches of the next 7 days: name, time, distance in km, limits of the estimated diameter in m. 502 when JPL does not answer |
+| `GET /api/asteroids` | Works | The five closest approaches of the next 7 days: name, time, distance in km, speed in km/s, limits of the estimated diameter in m. 502 when JPL does not answer |
+| `GET /api/asteroids/all` | Works | The same for all of the last 30 and the coming 60 days, in order of time |
 | `GET /api/comets` | Works | Comets near the Sun these years: name, orbit and brightness. 502 when JPL does not answer |
 | `GET /api/health` | Works | `{ "ok", "updated" }`. 503 when the satellites are missing or older than a day, for monitoring |
 | `HEAD` on any of them | Works | The same without content, for monitors |

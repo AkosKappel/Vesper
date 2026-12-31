@@ -13,7 +13,7 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Verdict](#verdict) | 2 | Shipped | V-04 |
 | [Moon and planets](#moon-and-planets) | 3 | Shipped | S-01, S-02 |
 | [Timeline](#timeline) | 3 | Shipped | S-03 |
-| [Asteroids](#asteroids) | 3 | Shipped | S-04 |
+| [Asteroids](#asteroids) | 3, 7 | Shipped | S-04, G-11 |
 | [Coming nights and calendar](#coming-nights-and-calendar) | 4 | Shipped | L-01, L-02 |
 | [Special events](#special-events) | 4 | Shipped | L-07 |
 | [Live mode](#live-mode) | 4 | Shipped | L-08 |
@@ -86,6 +86,13 @@ The night from sunset to sunrise on one axis: twilight, darkness, clouds, passes
 ## Asteroids
 
 The five closest of the next 7 days, with distance in Moon distances and an estimated size. Clearly marked as not visible to the eye, and without drama.
+
+Its own page at `/asteroids` holds all of the last 30 and the coming 60 days that come within 20 distances of the Moon.
+
+- They can be ordered by date, distance, size and speed, and filtered by size and distance.
+- A chart shows when and how close they come. The same is in the list, for those who cannot see it.
+- The chosen one is drawn to scale beside a bus, a football pitch or the Eiffel Tower, with the smallest and the largest size it can have.
+- Only the day is given: for an asteroid found recently the time can be hours off, sometimes days.
 
 ## Coming nights and calendar
 

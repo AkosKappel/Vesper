@@ -11,6 +11,7 @@ See what is worth looking up for tonight. Pick a place and Vesper shows when the
 - **Moon and Sun:** what to look at on the Moon, golden hour, and the sunspots of today
 - **Eclipses:** how the coming ones will look from your place, minute by minute
 - **Globes:** the Moon, Mars and the Earth to turn, with city lights, polar lights, the shadow that makes satellites fade, and photos of the landings
+- **Asteroids:** how close, how large and how fast they pass these weeks
 - **Solar system:** where the planets are and when each is at its best
 
 ![The path of the space station over the horizon, with the Moon, Venus and bright stars](docs/images/tonight.png)

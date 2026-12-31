@@ -649,6 +649,47 @@ export const EN = {
     distance: (times: string) =>
       times === '1' ? 'As far as the Moon' : `${times} times as far as the Moon`,
     size: (from: string, to: string) => `Between ${from} and ${to} m across`,
+    speed: (speed: string) => `${speed} km a second`,
+    all: 'All asteroids nearby',
+    page: {
+      title: 'Asteroids near the Earth',
+      intro:
+        'Everything known that comes within 20 times the distance of the Moon. None is a danger, and nearly all are far too faint for the eye.',
+      when: 'When',
+      coming: 'Coming',
+      past: 'Already past',
+      sort: 'Order',
+      sorts: { date: 'By date', closest: 'Closest', largest: 'Largest', fastest: 'Fastest' },
+      size: 'Size',
+      anySize: 'Any size',
+      atLeast: (metres: number) => `From ${metres} m`,
+      within: 'Distance',
+      anyDistance: 'Up to 20 Moon distances',
+      closerThan: (moons: number) =>
+        moons === 1 ? 'Closer than the Moon' : `Up to ${moons} Moon distances`,
+      count: (count: number) => (count === 1 ? '1 asteroid' : `${count} asteroids`),
+      chart: 'How close they come',
+      chartNote:
+        'Each dot is an asteroid, larger ones are drawn larger, but not to scale. Tap one to compare it.',
+      moon: 'Moon',
+      moons: (count: number) => `${count}×`,
+      list: 'One by one',
+      more: 'Show more',
+      none: 'No asteroid fits. Choose a smaller size or a greater distance.',
+      loading: 'Asking for asteroids…',
+      failed: 'NASA does not answer right now. Try again later.',
+      again: 'Try again',
+      compared: {
+        bus: 'Beside a bus 12 m long',
+        pitch: 'Beside a football pitch 105 m long',
+        tower: 'Beside the Eiffel Tower, 330 m high',
+      },
+      estimate:
+        'The size is estimated from its brightness: the bright part is the least it can have, the pale one the most.',
+      facts: { date: 'Closest on', distance: 'Distance', size: 'Size', speed: 'Speed' },
+      details: 'Its orbit at NASA',
+      why: 'Most small asteroids are found only days before they pass, so the list of past ones is longer. The date of a new one can still shift.',
+    },
   },
 
   chart: {

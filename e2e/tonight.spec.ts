@@ -268,6 +268,33 @@ test.describe('online', () => {
     await expectAccessible(page);
   });
 
+  test('asteroids are filtered and compared', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await page.getByRole('link', { name: 'All asteroids nearby' }).click();
+    await expect(page.getByRole('heading', { name: 'Asteroids near the Earth' })).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText('2 asteroids');
+    await expect(page.getByRole('heading', { name: '2026 YP2' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('Beside a bus 12 m long');
+    await expectAccessible(page);
+
+    await page.getByRole('button', { name: /^2024 RR14/ }).click();
+    await expect(page.getByRole('heading', { name: '2024 RR14' })).toBeVisible();
+    await expect(page.getByText('Beside the Eiffel Tower, 330 m high')).toBeInViewport();
+
+    await page.getByLabel('Size').selectOption('From 100 m');
+    await expect(page.getByRole('status')).toHaveText('1 asteroid');
+    await page.getByRole('combobox', { name: 'Distance' }).selectOption('Closer than the Moon');
+    await expect(page.locator('main')).toContainText('No asteroid fits.');
+
+    await page.getByRole('combobox', { name: 'Distance' }).selectOption('Up to 20 Moon distances');
+    await page.getByLabel('Size').selectOption('Any size');
+    await page.getByLabel('When').selectOption('Already past');
+    await expect(page.getByRole('link', { name: 'Its orbit at NASA' })).toHaveAttribute(
+      'href',
+      /sstr=893859$/,
+    );
+  });
+
   test('the pages are reached with the keyboard', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.keyboard.press('Tab');
@@ -336,7 +363,16 @@ test.describe('online', () => {
 
   test('nothing is wider than a small phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    for (const path of ['/?', '/sky?', '/moon?', '/eclipses?', '/explore?', '/about?', '/place?']) {
+    for (const path of [
+      '/?',
+      '/sky?',
+      '/moon?',
+      '/eclipses?',
+      '/asteroids?',
+      '/explore?',
+      '/about?',
+      '/place?',
+    ]) {
       await page.goto(BRATISLAVA.replace('/?', path));
       await expect(page.locator('main')).toBeVisible();
       await page.waitForLoadState('networkidle');

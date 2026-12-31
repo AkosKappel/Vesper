@@ -30,8 +30,29 @@ const ASTEROIDS = [
     name: '2026 YP2',
     time: '2026-12-29T12:22:00Z',
     distance: 414_491,
+    speed: 9.5,
     smallest: 10,
     largest: 23,
+  },
+];
+
+const ALL_ASTEROIDS = [
+  ...ASTEROIDS,
+  {
+    name: '2024 RR14',
+    time: '2027-01-13T19:24:00Z',
+    distance: 3_230_000,
+    speed: 7.1,
+    smallest: 150,
+    largest: 340,
+  },
+  {
+    name: '893859 (2016 VO1)',
+    time: '2026-12-10T08:00:00Z',
+    distance: 5_100_000,
+    speed: 12.3,
+    smallest: 60,
+    largest: 130,
   },
 ];
 
@@ -91,6 +112,7 @@ export const test = base.extend<{ cloudCover: number }>({
       route.fulfill({ path: 'public/icons/192.png' }),
     );
     await context.route('**/api/asteroids', (route) => route.fulfill({ json: ASTEROIDS }));
+    await context.route('**/api/asteroids/all', (route) => route.fulfill({ json: ALL_ASTEROIDS }));
     await page.clock.install({ time: EVENING });
 
     const errors: string[] = [];

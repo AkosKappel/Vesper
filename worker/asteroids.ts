@@ -1,11 +1,13 @@
 import type { Asteroid } from '../src/app/data/asteroid';
 
-const SOURCE =
-  'https://ssd-api.jpl.nasa.gov/cad.api?date-min=now&date-max=%2B7&dist-max=20LD&sort=dist&fullname=true';
+const SOURCE = 'https://ssd-api.jpl.nasa.gov/cad.api?dist-max=20LD&fullname=true';
 const DAY = 86_400;
 const KM_PER_AU = 149_597_870.7;
-/** Answers are longer when many asteroids pass, but only the closest are interesting. */
+/** The main page shows only the closest. */
 const COUNT = 5;
+/** Days of the long list. Small asteroids are found shortly before they pass, so most are past. */
+const PAST = 30;
+const COMING = 60;
 
 interface CloseApproaches {
   fields?: string[];
@@ -26,18 +28,19 @@ export function parseAsteroids({ fields, data }: CloseApproaches): Asteroid[] {
         // "2026-Dec-29 12:22", about a minute ahead of UTC.
         time: new Date(`${value('cd').replaceAll('-', ' ')} UTC`).getTime(),
         distance: Number(value('dist') || NaN) * KM_PER_AU,
+        speed: Math.round(Number(value('v_rel') || NaN) * 10) / 10,
         brightness: Number(value('h') || NaN),
       };
     })
     .filter(
-      ({ name, time, distance, brightness }) =>
-        name && [time, distance, brightness].every(Number.isFinite),
+      ({ name, time, distance, speed, brightness }) =>
+        name && [time, distance, speed, brightness].every(Number.isFinite),
     )
-    .slice(0, COUNT)
-    .map(({ name, time, distance, brightness }) => ({
+    .map(({ name, time, distance, speed, brightness }) => ({
       name,
       time: new Date(time).toISOString(),
       distance: Math.round(distance),
+      speed,
       ...size(brightness),
     }));
 }
@@ -49,9 +52,22 @@ function size(brightness: number): Pick<Asteroid, 'smallest' | 'largest'> {
   return { smallest: diameter(0.25), largest: diameter(0.05) };
 }
 
-/** Cloudflare keeps the answer for a day, so JPL is asked rarely however many visitors there are. */
+/** The closest of the next seven days. */
+export async function fetchClosest(): Promise<Asteroid[]> {
+  return (await ask('date-min=now&date-max=%2B7&sort=dist')).slice(0, COUNT);
+}
+
+/** All of the last and the coming weeks, in order of time. */
 export async function fetchAsteroids(): Promise<Asteroid[]> {
-  const response = await fetch(SOURCE, { cf: { cacheTtl: DAY, cacheEverything: true } });
+  const day = (days: number) => new Date(Date.now() + days * DAY * 1000).toISOString().slice(0, 10);
+  return ask(`date-min=${day(-PAST)}&date-max=${day(COMING)}&sort=date`);
+}
+
+/** Cloudflare keeps the answer for a day, so JPL is asked rarely however many visitors there are. */
+async function ask(query: string): Promise<Asteroid[]> {
+  const response = await fetch(`${SOURCE}&${query}`, {
+    cf: { cacheTtl: DAY, cacheEverything: true },
+  });
   if (!response.ok) throw new Error(`JPL answered with status ${response.status}`);
   return parseAsteroids(await response.json());
 }
