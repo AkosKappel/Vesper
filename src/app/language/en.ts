@@ -523,10 +523,8 @@ export const EN = {
   events: {
     title: 'Worth waiting for',
     note: 'What this place will see in the coming weeks, and eclipses up to a year ahead.',
-    solar: (total: boolean): string => (total ? 'Total solar eclipse' : 'Partial solar eclipse'),
     solarDetail: (percent: number, time: string) =>
       `The Moon covers ${percent}% of the Sun at ${time}. Never look at the Sun without eclipse glasses.`,
-    lunar: (total: boolean): string => (total ? 'Total lunar eclipse' : 'Partial lunar eclipse'),
     lunarDetail: (time: string) =>
       `The Moon passes through the Earth's shadow, deepest at ${time}.`,
     showers: {
@@ -545,6 +543,66 @@ export const EN = {
     moonlight: 'Moonlight will hide many of them.',
     pair: (a: string, b: string) => `${a} and ${b}`,
     pairDetail: (where: string, time: string) => `Side by side ${where}, best around ${time}.`,
+  },
+
+  eclipses: {
+    title: 'Eclipses',
+    teaser: 'See how the next ones will look from your place, minute by minute.',
+    open: 'See how it will look',
+    names: {
+      Sun: {
+        total: 'Total solar eclipse',
+        ring: 'Ring-shaped solar eclipse',
+        partial: 'Partial solar eclipse',
+      },
+      Moon: {
+        total: 'Total lunar eclipse',
+        ring: 'Lunar eclipse',
+        partial: 'Partial lunar eclipse',
+      },
+    },
+    caption: {
+      Sun: 'Drawn as through eclipse glasses, turned as it hangs in your sky.',
+      total: 'Drawn as without glasses, only while the Sun is covered completely.',
+      Moon: 'Turned as it hangs in your sky. How red it becomes depends on the air around the Earth.',
+    },
+    part: {
+      Sun: (percent: number) =>
+        `The Moon covers ${percent < 1 ? 'less than 1' : percent}% of the Sun.`,
+      Moon: (percent: number) =>
+        `The Earth's shadow covers ${percent < 1 ? 'less than 1' : percent}% of the Moon.`,
+    },
+    full: {
+      Sun: {
+        total: 'The Moon covers the whole Sun. It is dark, and the corona shines around the Moon.',
+        ring: 'The Moon is too far away to cover the Sun, and a ring of light stays around it.',
+      },
+      Moon: {
+        total: 'The whole Moon is in the shadow and glows red.',
+        ring: '',
+      },
+    },
+    stands: {
+      Sun: (height: string, where: string) => `The Sun stands ${height} ${where}.`,
+      Moon: (height: string, where: string) => `The Moon stands ${height} ${where}.`,
+    },
+    covered: (percent: number) => `${percent}% covered`,
+    begins: 'Begins',
+    deepest: 'Deepest',
+    ends: 'Ends',
+    rises: { Sun: 'Rises already eclipsed', Moon: 'Rises already eclipsed' },
+    sets: { Sun: 'Sets before the end', Moon: 'Sets before the end' },
+    whole: { total: 'Covered completely', ring: 'Ring of light', partial: '' },
+    glasses: 'Look at the Sun only through eclipse glasses, from the beginning to the end.',
+    glassesTotal:
+      'Look at the Sun only through eclipse glasses. Only while it is covered completely is it safe without them.',
+    safe: 'A lunar eclipse is safe to watch without any protection. Binoculars bring out its colours.',
+    time: 'Time',
+    coming: 'The next five years',
+    note: 'Eclipses that can be seen from this place, if the sky is clear.',
+    loading: 'Looking for eclipses…',
+    failed: 'The eclipses could not be calculated. Try to load the page again.',
+    none: 'No eclipse can be seen from this place in the next five years.',
   },
 
   live: {

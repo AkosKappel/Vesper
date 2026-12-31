@@ -1,6 +1,6 @@
 # Status
 
-*Updated 2026-12-28*
+*Updated 2026-12-31*
 
 **Phase:** 7, the explorer ([backlog](BACKLOG.md#phase-7-explorer)). Built and live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
 
@@ -12,6 +12,7 @@ None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 
 | What | Needed for |
 | --- | --- |
+| Pushing the eclipse page, which deploys it | G-09 |
 | Opening the live app on a real phone: speed, "Add to home screen", "Find it with your phone" and "Follow my phone" on the sky map | F-06, L-03, L-18, W-02 |
 
 ## Done so far
@@ -28,3 +29,4 @@ None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 - 2026-12-27: names on the Moon, globes of the Moon, Mars and the Earth; monitoring.
 - 2026-12-27: sky of any day, comets, city lights, polar lights and passes on the globe, sunspots and flares, solar system.
 - 2026-12-28: scheduled satellite downloads confirmed, app added to the status page, case study published.
+- 2026-12-31: eclipse page.

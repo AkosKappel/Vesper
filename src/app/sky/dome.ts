@@ -83,3 +83,14 @@ export function horizonCircle(view: View, size: Size): Point & { radius: number 
     radius: (2 / Math.sin(h)) * scale,
   };
 }
+
+export const dot = (a: Vector, b: Vector) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+export const cross = (a: Vector, b: Vector): Vector => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+export const unit = (vector: Vector): Vector => {
+  const length = Math.sqrt(dot(vector, vector));
+  return [vector[0] / length, vector[1] / length, vector[2] / length];
+};

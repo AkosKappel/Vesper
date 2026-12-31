@@ -65,6 +65,17 @@
       </ul>
     </section>
 
+    <a routerLink="/eclipses" class="map-link reveal group">
+      <span class="grid size-12 shrink-0 place-items-center rounded-full bg-ground/50">
+        <app-icon class="size-6 text-ember" name="eye" />
+      </span>
+      <span class="grow">
+        <span class="block text-lg font-semibold">{{ messages().eclipses.title }}</span>
+        <span class="block text-pretty text-paper/85">{{ messages().eclipses.teaser }}</span>
+      </span>
+      <app-icon class="rotate-180 transition-transform group-hover:translate-x-1" name="back" />
+    </a>
+
     <section aria-labelledby="sun" class="panel reveal">
       <h2 id="sun" class="title"><app-icon name="sun" />{{ text().sun }}</h2>
       <div class="mt-4">

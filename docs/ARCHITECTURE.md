@@ -49,6 +49,7 @@ src/app/
   sky/       calculations: night, passes, visibility, verdict, events. No Angular, no network.
              calculations.worker.ts runs the slow ones in the Web Worker
   moon/      the Moon and Sun page, and the drawn Moon
+  eclipse/   the page and the drawing of the coming eclipses
   explore/   globes: landmarks.ts (places and texts), globe.ts (all of three.js), the page,
              and the solar system (planets.ts)
   about/     what the app is and where its data comes from

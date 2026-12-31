@@ -1,6 +1,6 @@
 # Backlog
 
-*Updated 2026-12-27*
+*Updated 2026-12-31*
 
 | Priority | Meaning | Status | Meaning |
 | --- | --- | --- | --- |
@@ -103,6 +103,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | G-06 | Sunspot groups and strong flares | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-24. Numbered circles on the picture of the Sun, and a panel on the main page for three days after a flare of M5 or stronger. |
 | G-07 | The solar system from above | 🟠 P2 | ✅ Done | 2026-12-27. From idea I-20, at `/explore/planets`. SVG instead of three.js: DEC-24. |
 | G-08 | Switches for what a globe shows | 🟠 P2 | ✅ Done | 2026-12-27. Asked for by the owner. Under the zoom buttons, as on ordinary maps. |
+| G-09 | Eclipses minute by minute | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/eclipses` for the next five years. Position and size of the discs, and which eclipses a place sees, checked against JPL Horizons, NASA's catalogue and the US Naval Observatory. Not deployed yet. |
 
 ## Ideas
 

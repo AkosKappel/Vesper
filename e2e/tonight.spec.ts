@@ -222,6 +222,30 @@ test.describe('online', () => {
     await expectAccessible(page);
   });
 
+  test('an eclipse is followed minute by minute', async ({ page }) => {
+    await page.goto(BRATISLAVA);
+    await page.getByRole('link', { name: 'See how it will look' }).click();
+    await expect(page.getByRole('heading', { name: 'Partial solar eclipse' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('The Moon covers 47% of the Sun.');
+    await expect(page.locator('main')).toContainText('only through eclipse glasses');
+    await expectAccessible(page);
+
+    const time = page.getByRole('slider', { name: 'Time' });
+    await expect(time).toHaveAttribute('aria-valuetext', '11:18');
+    await time.focus();
+    await page.keyboard.press('Home');
+    await expect(time).toHaveAttribute('aria-valuetext', '10:15');
+    await expect(page.locator('main')).toContainText('covers less than 1% of the Sun');
+    await page.getByRole('button', { name: 'Let time run' }).click();
+    await expect(time).not.toHaveAttribute('aria-valuetext', '10:15');
+
+    await page.getByRole('link', { name: /31 December 2028/ }).click();
+    await expect(page).toHaveURL(/day=2028-12-31/);
+    await expect(page.getByRole('heading', { name: 'Total lunar eclipse' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('glows red');
+    await expectAccessible(page);
+  });
+
   test('the pages are reached with the keyboard', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.keyboard.press('Tab');
@@ -290,7 +314,7 @@ test.describe('online', () => {
 
   test('nothing is wider than a small phone', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    for (const path of ['/?', '/sky?', '/moon?', '/explore?', '/about?', '/place?']) {
+    for (const path of ['/?', '/sky?', '/moon?', '/eclipses?', '/explore?', '/about?', '/place?']) {
       await page.goto(BRATISLAVA.replace('/?', path));
       await expect(page.locator('main')).toBeVisible();
       await page.waitForLoadState('networkidle');

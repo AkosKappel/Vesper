@@ -14,7 +14,7 @@ import {
   SearchRiseSet,
 } from 'astronomy-engine';
 import { positionOf } from './bodies';
-import { skyAt, toVector, Vector } from './dome';
+import { cross, dot, skyAt, toVector, unit, Vector } from './dome';
 import { Coordinates } from './night';
 
 const HALF_DAY = 43_200_000;
@@ -128,14 +128,3 @@ function sunDirection(time: Date, place: Coordinates): Vector {
   const { ra, dec } = Equator(Body.Sun, time, observer, true, true);
   return toVector(Horizon(time, observer, ra, dec));
 }
-
-const dot = (a: Vector, b: Vector) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vector, b: Vector): Vector => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-const unit = (vector: Vector): Vector => {
-  const length = Math.sqrt(dot(vector, vector));
-  return [vector[0] / length, vector[1] / length, vector[2] / length];
-};

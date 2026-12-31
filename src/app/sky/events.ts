@@ -1,17 +1,14 @@
 import {
   AngleBetween,
   Body,
-  EclipseKind,
   GeoVector,
   Horizon,
   Illumination,
-  NextLunarEclipse,
   Observer,
-  SearchLocalSolarEclipse,
-  SearchLunarEclipse,
   SearchSunLongitude,
 } from 'astronomy-engine';
 import { Light, PLANETS, positionOf } from './bodies';
+import { Eclipse, findEclipses } from './eclipses';
 import { Coordinates, nightAt } from './night';
 
 const HOUR = 3_600_000;
@@ -39,8 +36,7 @@ const SHOWERS = {
 export type Shower = keyof typeof SHOWERS;
 
 export type SkyEvent = { time: Date } & (
-  | { kind: 'solar-eclipse'; covered: number }
-  | { kind: 'lunar-eclipse'; total: boolean }
+  | { kind: 'eclipse'; eclipse: Eclipse }
   | { kind: 'shower'; shower: Shower; rate: number; moonlight: boolean }
   | { kind: 'pair'; pair: [Light, Light]; degrees: number; azimuth: number }
 );
@@ -52,32 +48,15 @@ export interface EventsRequest {
 
 /** What is worth waiting for at this place, in order of time. */
 export function findEvents({ from, place }: EventsRequest): SkyEvent[] {
-  return [...eclipses(from, place), ...showers(from, place), ...pairs(from, place)].sort(
+  // From the day before: `from` is the coming sunset, and an eclipse of the Sun comes earlier.
+  const eclipses = findEclipses({
+    from: new Date(from.getTime() - DAY),
+    until: new Date(from.getTime() + ECLIPSES_WITHIN),
+    place,
+  }).map((eclipse): SkyEvent => ({ kind: 'eclipse', time: eclipse.best, eclipse }));
+  return [...eclipses, ...showers(from, place), ...pairs(from, place)].sort(
     (a, b) => a.time.getTime() - b.time.getTime(),
   );
-}
-
-function eclipses(from: Date, place: Coordinates): SkyEvent[] {
-  const until = from.getTime() + ECLIPSES_WITHIN;
-  const events: SkyEvent[] = [];
-
-  const solar = SearchLocalSolarEclipse(from, new Observer(place.latitude, place.longitude, 0));
-  const { time, altitude } = solar.peak;
-  if (time.date.getTime() < until && altitude > 0 && solar.obscuration > 0.02) {
-    events.push({ kind: 'solar-eclipse', time: time.date, covered: solar.obscuration });
-  }
-
-  let lunar = SearchLunarEclipse(from);
-  while (lunar.peak.date.getTime() < until) {
-    // A penumbral eclipse is too weak to notice.
-    const visible = positionOf('Moon', lunar.peak.date, place).altitude > 0;
-    if (visible && lunar.kind !== EclipseKind.Penumbral) {
-      const total = lunar.kind === EclipseKind.Total;
-      events.push({ kind: 'lunar-eclipse', time: lunar.peak.date, total });
-    }
-    lunar = NextLunarEclipse(lunar.peak);
-  }
-  return events;
 }
 
 function showers(from: Date, place: Coordinates): SkyEvent[] {

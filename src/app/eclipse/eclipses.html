@@ -1,0 +1,128 @@
+<main id="content" tabindex="-1" class="min-h-dvh">
+  <h1 class="sr-only">{{ text().title }}</h1>
+  <div class="dusk">
+    <div
+      class="mx-auto grid max-w-7xl gap-8 px-5 pt-8 pb-12 sm:px-8 md:grid-cols-[2fr_3fr] md:gap-14 lg:pt-14"
+    >
+      @if (chosen(); as eclipse) {
+        <div>
+          <app-eclipse-picture
+            class="mx-auto w-full max-w-96"
+            [body]="eclipse.body"
+            [time]="time()"
+            [place]="place()"
+          />
+          <p class="mx-auto mt-2 max-w-96 text-sm text-pretty text-paper/85">
+            {{ text().caption[moment().dark ? 'total' : eclipse.body] }}
+          </p>
+        </div>
+        <div>
+          <p class="font-medium text-ember first-letter:uppercase">{{ about().date }}</p>
+          <h2 class="mt-1 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+            {{ about().name }}
+          </h2>
+
+          <!-- Not read out while time runs. -->
+          <p
+            class="mt-4 min-h-21 max-w-xl text-lg text-pretty text-paper/90 sm:min-h-14"
+            [attr.aria-live]="running() ? 'off' : 'polite'"
+          >
+            {{ moment().words }}
+          </p>
+          <div class="mt-2 flex max-w-xl items-center gap-3">
+            <button
+              type="button"
+              class="round-button shrink-0"
+              [attr.aria-label]="running() ? messages().planets.pause : messages().planets.play"
+              (click)="toggle()"
+            >
+              <app-icon [name]="running() ? 'pause' : 'play'" />
+            </button>
+            <div class="min-w-0 grow">
+              <label for="minute" class="sr-only">{{ text().time }}</label>
+              <p aria-hidden="true" class="font-medium text-ember tabular-nums">{{ clock() }}</p>
+              <input
+                #slider
+                id="minute"
+                type="range"
+                class="h-8 w-full accent-ember"
+                [min]="range().min"
+                [max]="range().max"
+                [value]="minute()"
+                [attr.aria-valuetext]="clock()"
+                (input)="move(slider.valueAsNumber)"
+              />
+            </div>
+            <button
+              type="button"
+              class="button-quiet disabled:opacity-50"
+              [disabled]="minute() === 0"
+              (click)="move(0)"
+            >
+              {{ text().deepest }}
+            </button>
+          </div>
+
+          <dl class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            @for (fact of about().facts; track $index) {
+              <div>
+                <dt class="flex items-center gap-3 text-sm text-paper/85">
+                  <app-icon class="text-moon" [name]="fact.icon" />{{ fact.name }}
+                </dt>
+                <dd class="pl-8 font-medium tabular-nums">{{ fact.value }}</dd>
+              </div>
+            }
+          </dl>
+          <p class="mt-6 flex max-w-xl gap-3 text-pretty">
+            <app-icon class="mt-0.5 text-ember" name="shield" />{{ about().safety }}
+          </p>
+          <app-share-button
+            class="mt-6 block w-fit"
+            path="/eclipses"
+            [params]="about().params"
+            [title]="about().name"
+            [text]="about().date + ', ' + about().share"
+          />
+        </div>
+      } @else {
+        <p role="status" class="min-h-96 text-lg md:col-span-2">
+          {{
+            eclipses.isLoading() ? text().loading : eclipses.error() ? text().failed : text().none
+          }}
+        </p>
+      }
+    </div>
+  </div>
+
+  @if (list().length) {
+    <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-8">
+      <section aria-labelledby="coming" class="panel">
+        <h2 id="coming" class="title"><app-icon name="calendar" />{{ text().coming }}</h2>
+        <p class="mt-1 text-mist">{{ text().note }}</p>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          @for (item of list(); track item.day) {
+            <li>
+              <a
+                routerLink="/eclipses"
+                queryParamsHandling="merge"
+                [queryParams]="{ day: item.day }"
+                [attr.aria-current]="item.chosen ? 'page' : null"
+                class="flex h-full items-center gap-4 rounded-2xl p-3 ring-1 ring-paper/10 transition hover:bg-raised aria-[current=page]:bg-raised aria-[current=page]:ring-ember"
+              >
+                <app-icon class="size-6 text-ember" [name]="item.icon" />
+                <span>
+                  <span class="block text-sm text-mist first-letter:uppercase">{{
+                    item.date
+                  }}</span>
+                  <span class="block font-medium">{{ item.name }}</span>
+                  <span class="block text-sm text-mist">{{ item.covered }}</span>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+</main>
+<app-footer />

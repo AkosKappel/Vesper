@@ -38,6 +38,11 @@ export const routes: Routes = [
     canActivate: [placeGuard],
   },
   {
+    path: 'eclipses',
+    loadComponent: () => import('./eclipse/eclipses').then(({ Eclipses }) => Eclipses),
+    canActivate: [placeGuard],
+  },
+  {
     path: 'explore',
     loadComponent: () => import('./explore/explore').then(({ Explore }) => Explore),
   },

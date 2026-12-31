@@ -9,8 +9,8 @@ import {
 } from 'astronomy-engine';
 
 const DAY = 86_400_000;
-/** The upper edge of the Sun touches the horizon, bent light included. */
-const SUNSET = -0.833;
+/** The upper edge of the Sun or Moon touches the horizon, bent light included. */
+export const HORIZON = -0.833;
 /** Bright satellites can be seen once the Sun is this low. */
 const DARK = -6;
 
@@ -48,7 +48,7 @@ export function nightAt(now: Date, place: Coordinates): Night | NoNight {
   const sunset = (from: Date, days: number) =>
     SearchRiseSet(Body.Sun, observer, -1, from, days)?.date ?? null;
 
-  const isDay = sunAltitude(now, place) > SUNSET;
+  const isDay = sunAltitude(now, place) > HORIZON;
   let start = sunset(now, isDay ? 1 : -1);
   if (isDay && !start) return { next: sunset(now, 200) };
 

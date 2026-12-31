@@ -530,10 +530,8 @@ export const SK: Messages = {
   events: {
     title: 'Oplatí sa počkať',
     note: 'Čo odtiaľto uvidíš v najbližších týždňoch a zatmenia na rok dopredu.',
-    solar: (total) => (total ? 'Úplné zatmenie Slnka' : 'Čiastočné zatmenie Slnka'),
     solarDetail: (percent, time) =>
       `Mesiac zakryje ${percent}\u00a0% Slnka o ${time}. Nikdy sa nepozeraj na Slnko bez okuliarov na zatmenie.`,
-    lunar: (total) => (total ? 'Úplné zatmenie Mesiaca' : 'Čiastočné zatmenie Mesiaca'),
     lunarDetail: (time) => `Mesiac prechádza tieňom Zeme, najhlbšie o ${time}.`,
     showers: {
       quadrantids: 'Kvadrantidy',
@@ -551,6 +549,62 @@ export const SK: Messages = {
     moonlight: 'Mnohé zakryje svetlo Mesiaca.',
     pair: (a, b) => `${a} a ${b}`,
     pairDetail: (where, time) => `Vedľa seba ${where}, najlepšie okolo ${time}.`,
+  },
+
+  eclipses: {
+    title: 'Zatmenia',
+    teaser: 'Pozri sa, ako budú najbližšie vyzerať z tvojho miesta, minútu po minúte.',
+    open: 'Ako bude vyzerať',
+    names: {
+      Sun: {
+        total: 'Úplné zatmenie Slnka',
+        ring: 'Prstencové zatmenie Slnka',
+        partial: 'Čiastočné zatmenie Slnka',
+      },
+      Moon: {
+        total: 'Úplné zatmenie Mesiaca',
+        ring: 'Zatmenie Mesiaca',
+        partial: 'Čiastočné zatmenie Mesiaca',
+      },
+    },
+    caption: {
+      Sun: 'Nakreslené ako cez okuliare na zatmenie a natočené tak, ako bude na tvojej oblohe.',
+      total: 'Nakreslené ako bez okuliarov, iba kým je Slnko úplne zakryté.',
+      Moon: 'Natočený tak, ako bude na tvojej oblohe. Ako veľmi sčervenie, závisí od vzduchu okolo Zeme.',
+    },
+    part: {
+      Sun: (percent) => `Mesiac zakrýva ${percent < 1 ? 'menej než 1' : percent}\u00a0% Slnka.`,
+      Moon: (percent) =>
+        `Tieň Zeme zakrýva ${percent < 1 ? 'menej než 1' : percent}\u00a0% Mesiaca.`,
+    },
+    full: {
+      Sun: {
+        total: 'Mesiac zakrýva celé Slnko. Je tma a okolo Mesiaca žiari koróna.',
+        ring: 'Mesiac je priďaleko, aby zakryl celé Slnko, a okolo neho ostáva svetelný prstenec.',
+      },
+      Moon: { total: 'Celý Mesiac je v tieni a svieti načerveno.', ring: '' },
+    },
+    stands: {
+      Sun: (height, where) => `Slnko je ${height} ${where}.`,
+      Moon: (height, where) => `Mesiac je ${height} ${where}.`,
+    },
+    covered: (percent) => `zakrytých ${percent}\u00a0%`,
+    begins: 'Začiatok',
+    deepest: 'Najväčšie',
+    ends: 'Koniec',
+    rises: { Sun: 'Vychádza už zatmené', Moon: 'Vychádza už zatmený' },
+    sets: { Sun: 'Zapadá pred koncom', Moon: 'Zapadá pred koncom' },
+    whole: { total: 'Úplne zakryté', ring: 'Svetelný prstenec', partial: '' },
+    glasses: 'Na Slnko sa pozeraj iba cez okuliare na zatmenie, od začiatku až do konca.',
+    glassesTotal:
+      'Na Slnko sa pozeraj iba cez okuliare na zatmenie. Bez nich je to bezpečné, len kým je zakryté úplne.',
+    safe: 'Zatmenie Mesiaca môžeš pozorovať bez akejkoľvek ochrany. V ďalekohľade vyniknú jeho farby.',
+    time: 'Čas',
+    coming: 'Najbližších päť rokov',
+    note: 'Zatmenia, ktoré odtiaľto vidno, ak bude jasno.',
+    loading: 'Hľadám zatmenia…',
+    failed: 'Zatmenia sa nepodarilo vypočítať. Skús stránku načítať znova.',
+    none: 'V najbližších piatich rokoch odtiaľto nevidno žiadne zatmenie.',
   },
 
   live: {

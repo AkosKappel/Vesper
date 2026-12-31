@@ -2,6 +2,7 @@ import { Messages } from '../language/en';
 import { Aurora } from './aurora';
 import { clearestHours, WeatherHour } from './weather-hours';
 import { isBright, Moon, PlanetShowing } from './bodies';
+import { Eclipse } from './eclipses';
 import { SkyEvent } from './events';
 import { Span } from './night';
 import { entersShadow, leavesShadow, Pass, PassForecast } from './pass';
@@ -199,20 +200,27 @@ export function weatherText(
   return sentences.join(' ');
 }
 
+export const eclipseName = ({ body, type }: Eclipse, { eclipses }: Messages): string =>
+  eclipses.names[body][type];
+
+/** Nearly everything is not everything, and that matters for an eclipse. */
+export const percent = (part: number) => (part >= 1 ? 100 : Math.min(99, Math.round(part * 100)));
+
 export function eventText(
   event: SkyEvent,
   timeZone: string,
-  { events: say, bodies, inThe }: Messages,
+  messages: Messages,
 ): { title: string; detail: string } {
+  const { events: say, bodies, inThe } = messages;
   const time = clock(event.time, timeZone);
   switch (event.kind) {
-    case 'solar-eclipse':
+    case 'eclipse': {
+      const { body, covered } = event.eclipse;
       return {
-        title: say.solar(event.covered >= 1),
-        detail: say.solarDetail(Math.round(event.covered * 100), time),
+        title: eclipseName(event.eclipse, messages),
+        detail: body === 'Sun' ? say.solarDetail(percent(covered), time) : say.lunarDetail(time),
       };
-    case 'lunar-eclipse':
-      return { title: say.lunar(event.total), detail: say.lunarDetail(time) };
+    }
     case 'shower': {
       const rate = Math.max(5, Math.round(event.rate / 10) * 10);
       const detail = say.showerDetail(rate, time);

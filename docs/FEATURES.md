@@ -29,6 +29,7 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [About](#about) | 6 | Shipped | R-03 |
 | [Globes](#globes) | 7 | Shipped | G-01, G-02, G-04, G-08 |
 | [Solar system](#solar-system) | 7 | Shipped | G-07 |
+| [Eclipses](#eclipses) | 7 | In progress | G-09 |
 
 ## Place
 
@@ -194,3 +195,14 @@ The planets on their ways around the Sun, seen from above, at `/explore/planets`
 - A slider or the play button goes through the next two years, about the time Mars needs to come close again.
 - A chosen planet is joined to the Earth by a line. The text says whether it stands in the evening or morning sky, how far away it is, how old its light is and when it can be seen best.
 - Distances are drawn as square roots, and the page says that they are not true.
+
+## Eclipses
+
+How the eclipses of the next five years look from the place, minute by minute, at `/eclipses`. Reached from the special events and from the Moon and Sun page.
+
+- The Sun is drawn as through eclipse glasses, the Moon with the shadow of the Earth on it, both turned as they hang in the sky of the place.
+- A slider or the play button goes through the eclipse. A sentence says how much is covered and where to look. It opens at the deepest moment, or at the present one while the eclipse goes on.
+- Only what is above the horizon counts: an eclipse can begin with the moonrise or end with the sunset, and the page says so.
+- Every eclipse of the Sun carries a warning about eye protection. Only a total one names the minutes in which it is not needed.
+- How red the Moon becomes cannot be predicted, and the page says so.
+- A link can name the day of the eclipse (`day`).

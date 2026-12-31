@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, linkedSignal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Clock } from '../clock';
 import { Language } from '../language/language';
 import { Footer } from '../layout/footer';
@@ -24,7 +24,7 @@ const FAR = 400_000;
 
 /** The Moon and the Sun at a place: today, and the Moon on each of the next days. */
 @Component({
-  imports: [Footer, Icon, MoonPhase, MoonGuide, SunPicture],
+  imports: [Footer, Icon, MoonPhase, MoonGuide, RouterLink, SunPicture],
   selector: 'app-moon',
   templateUrl: './moon.html',
 })
