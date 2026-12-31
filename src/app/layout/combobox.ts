@@ -24,6 +24,8 @@ export class Combobox {
   readonly nothing = input.required<string>();
   readonly groups = input.required<OptionGroup[]>();
   readonly value = input.required<string | null>();
+  /** While the options are loading. An empty list would say that nothing was found. */
+  readonly disabled = input(false);
   readonly choose = output<string>();
 
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');

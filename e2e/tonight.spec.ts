@@ -285,6 +285,24 @@ test.describe('online', () => {
     await expectAccessible(page);
   });
 
+  test('the list of the sky map waits for the stars', async ({ page, context }) => {
+    let load!: () => void;
+    const loading = new Promise<void>((resolve) => (load = resolve));
+    await context.route('**/stars.json', async (route) => {
+      await loading;
+      await route.continue();
+    });
+    await page.goto(BRATISLAVA.replace('/?', '/sky?'));
+    await page.getByLabel('Time').fill('480');
+    const find = page.getByRole('combobox', { name: 'Find' });
+    await expect(find).toBeDisabled();
+
+    load();
+    await find.fill('sirus');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Sirius' })).toBeVisible();
+  });
+
   test('asteroids are filtered and compared', async ({ page }) => {
     await page.goto(BRATISLAVA);
     await page.getByRole('link', { name: 'All asteroids nearby' }).click();

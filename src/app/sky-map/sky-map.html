@@ -115,6 +115,7 @@
           [label]="text().find"
           [placeholder]="text().choose"
           [nothing]="text().nothing"
+          [disabled]="!groups().length"
           [groups]="groups()"
           [value]="selected()?.id ?? null"
           (choose)="find($event)"
