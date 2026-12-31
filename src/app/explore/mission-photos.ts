@@ -3,10 +3,17 @@ import { Language } from '../language/language';
 import { Icon } from '../layout/icon';
 import { Mission } from './missions';
 
+/** Milliseconds without movement after which scrolling is over. */
+const REST = 120;
+
 /** Facts about a landing and its photos, small in a row and one by one on the whole screen. */
 @Component({
   imports: [Icon],
   selector: 'app-mission-photos',
+  host: {
+    '(keydown.arrowLeft)': 'turn(-1, $event)',
+    '(keydown.arrowRight)': 'turn(1, $event)',
+  },
   template: `
     <p class="mt-1 text-sm text-pretty text-mist">{{ facts() }}</p>
     <ul class="mt-2 flex gap-2">
@@ -35,6 +42,7 @@ import { Mission } from './missions';
         tabindex="0"
         class="flex h-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden -outline-offset-2 motion-safe:scroll-smooth"
         [attr.aria-label]="text().title"
+        (scroll)="scrolled()"
       >
         @for (photo of photos(); track photo.id) {
           <li class="h-full w-full shrink-0 snap-center">
@@ -120,18 +128,36 @@ export class MissionPhotos {
       .join(' · ');
   });
 
+  /** The photo that is shown, or the one it is scrolling to. */
+  private index = 0;
+  private resting: ReturnType<typeof setTimeout> | undefined;
+
   protected open(index: number): void {
     this.dialog().nativeElement.showModal();
-    const strip = this.strip().nativeElement;
-    strip.focus();
-    strip.scrollTo({ left: index * strip.clientWidth, behavior: 'instant' });
+    this.strip().nativeElement.focus();
+    this.show(index, 'instant');
   }
 
   /** After the last one comes the first again. */
-  protected turn(step: 1 | -1): void {
-    const strip = this.strip().nativeElement;
+  protected turn(step: 1 | -1, event?: Event): void {
+    if (!this.dialog().nativeElement.open) return;
+    event?.preventDefault();
     const count = this.photos().length;
-    const index = Math.round(strip.scrollLeft / strip.clientWidth);
-    strip.scrollTo({ left: ((index + step + count) % count) * strip.clientWidth });
+    this.show((this.index + step + count) % count);
+  }
+
+  /** A finger scrolls past `turn`. Counted only at rest: on the way, a quick press would be lost. */
+  protected scrolled(): void {
+    clearTimeout(this.resting);
+    this.resting = setTimeout(() => {
+      const { scrollLeft, clientWidth } = this.strip().nativeElement;
+      if (clientWidth) this.index = Math.round(scrollLeft / clientWidth);
+    }, REST);
+  }
+
+  private show(index: number, behavior?: ScrollBehavior): void {
+    this.index = index;
+    const strip = this.strip().nativeElement;
+    strip.scrollTo({ left: index * strip.clientWidth, behavior });
   }
 }
