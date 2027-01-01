@@ -1,5 +1,6 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { EN, Messages } from './en';
+import { recall, remember } from '../storage';
 import { SK } from './sk';
 
 const MESSAGES = { en: EN, sk: SK } satisfies Record<string, Messages>;
@@ -11,7 +12,7 @@ const isKnown = (code: string | null): code is LanguageCode =>
 
 /** The visitor's choice, else the first known language of the browser, else English. */
 function initialLanguage(): LanguageCode {
-  const wanted = [localStorage.getItem(KEY), ...navigator.languages.map((tag) => tag.slice(0, 2))];
+  const wanted = [recall(KEY), ...navigator.languages.map((tag) => tag.slice(0, 2))];
   return wanted.find(isKnown) ?? 'en';
 }
 
@@ -27,6 +28,6 @@ export class Language {
 
   choose(code: LanguageCode): void {
     this.state.set(code);
-    localStorage.setItem(KEY, code);
+    remember(KEY, code);
   }
 }

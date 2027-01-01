@@ -1,5 +1,6 @@
 import { Params } from '@angular/router';
 import { Coordinates } from '../sky/night';
+import { recall, remember } from '../storage';
 
 export interface Place extends Coordinates {
   /** Null when the device's location is used. */
@@ -49,7 +50,7 @@ function isTimeZone(value: unknown): value is string {
 /** The places used last, newest first. */
 export function recentPlaces(): Place[] {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    const saved: unknown = JSON.parse(recall(KEY) ?? '[]');
     return Array.isArray(saved) ? saved.flatMap((params) => fromParams(params ?? {}) ?? []) : [];
   } catch {
     return [];
@@ -64,7 +65,7 @@ export function forgetPlace(place: Place): void {
   save(recentPlaces().filter((other) => !isSamePlace(other, place)));
 }
 
-const save = (places: Place[]) => localStorage.setItem(KEY, JSON.stringify(places.map(toParams)));
+const save = (places: Place[]) => remember(KEY, JSON.stringify(places.map(toParams)));
 
 const isSamePlace = (a: Place, b: Place) =>
   round(a.latitude) === round(b.latitude) && round(a.longitude) === round(b.longitude);

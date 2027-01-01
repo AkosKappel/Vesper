@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { isSamePass, Pass } from '../sky/pass';
+import { recall, remember } from '../storage';
 
 const KEY = 'sightings';
 
@@ -41,13 +42,13 @@ export class SightingStore {
 
   private save(sightings: Sighting[]): void {
     this.list.set(sightings);
-    localStorage.setItem(KEY, JSON.stringify(sightings));
+    remember(KEY, JSON.stringify(sightings));
   }
 }
 
 function read(): Sighting[] {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    const saved: unknown = JSON.parse(recall(KEY) ?? '[]');
     return Array.isArray(saved) ? saved.filter((item) => item?.id && Date.parse(item.time)) : [];
   } catch {
     return [];

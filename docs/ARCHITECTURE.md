@@ -36,7 +36,7 @@ One Cloudflare Worker serves the app as static files and answers `/api/*`. The b
 | Passes and the verdict | Derived from the above with `computed` and `resource`, never stored |
 | Satellite orbits on the server | KV, one entry |
 
-This covers everything, so there is no separate state library.
+This covers everything, so there is no separate state library. `localStorage` is used only through `storage.ts`, because it can be blocked or full, and the app then works without it.
 
 ## Code layout
 
