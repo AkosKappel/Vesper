@@ -9,7 +9,9 @@ BROKEN,2000-001A,2026-12-26T16:04:20.616384,,.0006566,51.6,67.3,170.3,189.7,0,U,
 
 function setup(stored: string | null = null) {
   const values = new Map(stored ? [['satellites', stored]] : []);
+  const limit = vi.fn<RateLimit['limit']>(async () => ({ success: true }));
   const env = {
+    API_LIMIT: { limit },
     ASSETS: { fetch: async (url: URL) => new Response(`file ${url.pathname}`) },
     DATA: {
       get: async (key: string, type?: string) => {
@@ -22,7 +24,7 @@ function setup(stored: string | null = null) {
   const get = (path: string, init?: RequestInit) =>
     worker.fetch(new Request(`https://vesper.test${path}`, init) as never, env);
   const update = () => worker.scheduled({} as ScheduledController, env);
-  return { get, update };
+  return { get, update, limit };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -97,7 +99,7 @@ describe('worker', () => {
   });
 
   it('answers pages of the app with its file, and a missing file with 404', async () => {
-    const { get } = setup();
+    const { get, limit } = setup();
 
     for (const path of ['/asteroids', '/explore/planets', '/sky?name=St.%20Moritz&lat=46.5']) {
       expect(await (await get(path)).text()).toBe('file /');
@@ -107,6 +109,25 @@ describe('worker', () => {
       expect(response.status).toBe(404);
       expect(response.headers.get('Cache-Control')).toBe('no-store');
     }
+    expect(limit).not.toHaveBeenCalled();
+  });
+
+  it('limits each visitor, a whole network for IPv6', async () => {
+    const { get, limit } = setup('{}');
+    const from = (address: string) =>
+      get('/api/satellites', { headers: { 'CF-Connecting-IP': address } });
+
+    for (const address of ['2001:db8:1:2:3::4', '2001:db8::1', '192.0.2.7']) await from(address);
+    expect(limit.mock.calls.map(([{ key }]) => key)).toEqual([
+      '2001:db8:1:2',
+      '2001:db8:0:0',
+      '192.0.2.7',
+    ]);
+
+    limit.mockResolvedValueOnce({ success: false });
+    const refused = await from('192.0.2.7');
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get('Retry-After')).toBe('60');
   });
 
   it('refuses unknown addresses and methods', async () => {

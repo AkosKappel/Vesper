@@ -13,6 +13,8 @@ pnpm dev
 
 All commands: [README](../README.md#run-it). The app has no settings or secrets. The deployment uses the GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
+`/api/*` is limited to 120 requests a minute per visitor (`ratelimits` in `wrangler.jsonc`), an IPv6 network counting as one.
+
 The local store starts empty, also after the KV id in `wrangler.jsonc` changes. With `pnpm preview` running, open `http://localhost:8787/cdn-cgi/handler/scheduled` once to download the satellites. The data stays in `.wrangler/`; repeat at most every 2 hours ([why](API.md#celestrak)).
 
 - `wrangler.jsonc` configures the Worker. `pnpm exec wrangler deploy --dry-run` checks a deployment without contacting Cloudflare.

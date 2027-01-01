@@ -31,6 +31,9 @@ async function answer(request: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(request.url);
   if (!pathname.startsWith('/api/')) return page(request, env);
 
+  const { success } = await env.API_LIMIT.limit({ key: visitor(request) });
+  if (!success) return problem(429, 'Too many requests', { 'Retry-After': '60' });
+
   switch (pathname) {
     case '/api/satellites':
       return satellites(env);
@@ -58,6 +61,15 @@ async function page(request: Request, env: Env): Promise<Response> {
     return problem(404, 'Not found', { 'Cache-Control': 'no-store' });
   }
   return env.ASSETS.fetch(new URL('/', request.url));
+}
+
+/** An IPv6 visitor usually has a whole /64 network, so the network counts as one visitor. */
+function visitor(request: Request): string {
+  const address = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  if (!address.includes(':') || address.includes('.')) return address;
+  const [start, end = []] = address.split('::').map((part) => (part ? part.split(':') : []));
+  const zeros = Array<string>(Math.max(0, 8 - start.length - end.length)).fill('0');
+  return [...start, ...zeros, ...end].slice(0, 4).join(':');
 }
 
 async function satellites(env: Env): Promise<Response> {

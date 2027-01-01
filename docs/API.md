@@ -111,3 +111,4 @@ Google, Outlook, Microsoft 365 and Yahoo take an entry from a link (`src/app/cal
 | `GET /api/health` | Works | `{ "ok", "updated" }`. 503 when the satellites are missing or older than a day, for monitoring |
 | `HEAD` on any of them | Works | The same without content, for monitors |
 | Anything else under `/api/` | Works | 404 with `{ "error": "Not found" }` |
+| Too many requests | Works | 429 with `Retry-After` after 120 requests a minute from one visitor |

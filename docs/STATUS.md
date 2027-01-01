@@ -33,3 +33,4 @@ None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 - 2026-12-31: asteroid page.
 - 2026-12-31: space station in front of the Moon and Sun.
 - 2027-01-01: "What was that light?" page.
+- 2027-01-01: blocked or full storage, tabs open during a release, a request limit and other findings of an audit.
