@@ -31,6 +31,7 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Solar system](#solar-system) | 7 | Shipped | G-07 |
 | [Eclipses](#eclipses) | 7 | Shipped | G-09 |
 | [Crossings](#crossings) | 7 | Shipped | G-12 |
+| [What was that light?](#what-was-that-light) | 7 | In progress | G-13 |
 
 ## Place
 
@@ -225,3 +226,16 @@ When the space station flies in front of the Moon or the Sun, at `/crossings`. L
 - Crossings lower than 10 degrees, and those of a Moon less than 10% lit, are left out.
 - A crossing of the Sun always comes with a warning about the solar filter.
 - Every spot counts as if it lay at sea level. In high mountains the strip is up to two kilometres away from it.
+
+## What was that light?
+
+For someone who saw a light and wonders what it was, at `/light`. Linked from the main page.
+
+- Asks what it did, when, where it stood, how high, and where it flew. Only the first two are needed. A phone can be pointed at the place instead of choosing it.
+- **It flew:** compared with all passes around that time. A clock that is five minutes wrong or a direction that is 30 degrees off still fits, several such errors together do not. A train gets ten minutes, because it is long.
+- **It stood still:** compared with the planets and the brightest stars. The Moon is left out, because everybody knows it.
+- **It blinked or shot past:** answered without a calculation, as a plane or a shooting star.
+- "Most likely" is said only about space stations, trains, planets and stars that fit well. Faint satellites are only "perhaps", and so is every planet or star without a direction. Up to three others that fit are listed.
+- Without a match the page says what it may have been, and that thousands of fainter satellites are not followed.
+- Goes back two days. The orbits are those of today, and fresh Starlink trains climb and spread within days.
+- Twilight counts: space stations from a Sun 3 degrees below the horizon, other satellites from 6.

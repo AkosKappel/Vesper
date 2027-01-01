@@ -602,6 +602,67 @@ export const SK: Messages = {
     here: 'Vidno to aj od teba',
   },
 
+  light: {
+    title: 'Čo to bolo za svetlo?',
+    teaser: 'Niečo svietilo na oblohe a nevieš, čo to bolo? Zisti to.',
+    intro:
+      'Opíš svetlo, ktoré bolo na oblohe za posledné dva dni. Čo si nepamätáš, nechaj nevyplnené.',
+    motion: 'Čo robilo?',
+    motions: {
+      glided: 'Plynulo letelo po oblohe',
+      row: 'Viac svetiel v rade za sebou',
+      still: 'Stálo na mieste alebo sa skoro nehýbalo',
+      blinked: 'Blikalo alebo malo farebné svetlá',
+      flashed: 'Preletelo za sekundu či dve',
+    },
+    when: 'Kedy',
+    wrongTime: 'Vyber čas za posledné dva dni. K starším preletom Vesper nemá dráhy.',
+    where: 'Kde to bolo',
+    height: 'Ako vysoko',
+    heading: 'Kam letelo',
+    unknown: 'neviem',
+    phone: 'Ukázať telefónom',
+    keep: 'Bolo to tam',
+    answer: 'Odpoveď',
+    waiting: 'Vyber, čo svetlo robilo, a tu sa objaví odpoveď.',
+    loading: 'Hľadám, čo vtedy letelo…',
+    failed: 'Dráhy družíc sa teraz nedajú načítať. Skús to neskôr.',
+    likely: 'Najpravdepodobnejšie',
+    possible: 'Možno',
+    others: 'Vtedy na oblohe aj',
+    flew: (start, from, end, to) =>
+      from === to ? `Od ${start} do ${end} ${to}.` : `Od ${start} ${from} do ${end} ${to}.`,
+    highest: (time, height, where) => `Najvyššie o ${time}, ${height} ${where}.`,
+    planet: 'Planéta. Svieti pokojne a takmer sa nehýbe, takže tam bola aj o pár minút neskôr.',
+    star: 'Jasná hviezda. Nízko nad obzorom hviezdy silno blikocú a môžu meniť farby.',
+    unmatched: {
+      glided: {
+        title: 'Lietadlo alebo slabšia družica',
+        text: 'Žiadna z najjasnejších družíc tam vtedy neletela. Vesper ich sleduje asi 150 a tisíce slabších sa môžu na chvíľu rozžiariť. Aj vzdialené lietadlo vyzerá rovnako, kým nezabočí.',
+      },
+      row: {
+        title: 'Žiadna známa reťaz družíc',
+        text: 'Čerstvo vypustené družice Starlink vtedy neleteli. Podobne môžu vyzerať lietadlá na rovnakej trase alebo lampióny šťastia.',
+      },
+      still: {
+        title: 'Planéta ani jasná hviezda to nebola',
+        text: 'Žiadna z nich tam vtedy nestála. Lietadlo, ktoré letí smerom k tebe, akoby celé minúty stálo na mieste. Hviezdu pripomína aj dron alebo svetlo na kopci.',
+      },
+      bright: {
+        title: 'Družica to sotva bola',
+        text: 'Obloha bola ešte príliš svetlá. Lietadlá a balóny sa na slnku lesknú, najmä keď je nízko.',
+      },
+    },
+    blinked: {
+      title: 'Lietadlo',
+      text: 'Družice nemajú lampy a svietia stále rovnako. Červené, zelené a pravidelne blikajúce svetlá majú lietadlá, vrtuľníky a drony. Ak nemalo farby a medzi zábleskami boli sekundy, mohol to byť starý raketový stupeň, ktorý sa prevracia.',
+    },
+    flashed: {
+      title: 'Padajúca hviezda',
+      text: 'Zrnko prachu, ktoré zhorelo asi 100 km nad tebou. Za jasnej a tmavej noci ich za hodinu vidno niekoľko. Ak to trvalo oveľa dlhšie a rozpadlo sa to na kusy, zrejme padal vesmírny odpad.',
+    },
+  },
+
   eclipses: {
     title: 'Zatmenia',
     teaser: 'Pozri sa, ako budú najbližšie vyzerať z tvojho miesta, minútu po minúte.',

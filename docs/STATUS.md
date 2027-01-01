@@ -1,6 +1,6 @@
 # Status
 
-*Updated 2026-12-31*
+*Updated 2027-01-01*
 
 **Phase:** 7, the explorer ([backlog](BACKLOG.md#phase-7-explorer)). Built and live at [vesper.akoskappel.dev](https://vesper.akoskappel.dev), code on [GitHub](https://github.com/AkosKappel/Vesper).
 
@@ -12,7 +12,7 @@ None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 
 | What | Needed for |
 | --- | --- |
-| Opening the live app on a real phone: speed, "Add to home screen", "Find it with your phone" and "Follow my phone" on the sky map | F-06, L-03, L-18, W-02 |
+| Opening the live app on a real phone: speed, "Add to home screen", "Find it with your phone", "Point your phone there" on the page of the light, and "Follow my phone" on the sky map | F-06, L-03, L-18, W-02, G-13 |
 
 ## Done so far
 
@@ -32,3 +32,4 @@ None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 - 2026-12-31: photos and facts of landings on the globes.
 - 2026-12-31: asteroid page.
 - 2026-12-31: space station in front of the Moon and Sun.
+- 2027-01-01: "What was that light?", built and not yet deployed.

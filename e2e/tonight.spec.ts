@@ -355,6 +355,41 @@ test.describe('online', () => {
     await expect(page.locator('app-sightings li')).toHaveText(/Space station/);
   });
 
+  test('a light is recognized', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-28T07:00:00Z'));
+    await page.goto(BRATISLAVA);
+    await page.getByRole('link', { name: 'What was that light?' }).click();
+    const answer = page.getByRole('region', { name: 'The answer' });
+    await expect(answer).toContainText('Choose what it did');
+    await expectAccessible(page);
+
+    // The space station left the shadow in the east and sank there.
+    await page.getByRole('radio', { name: 'Glided steadily' }).check();
+    await page.getByLabel('When').fill('2026-12-28T05:12');
+    await expect(answer).toContainText('Most likely');
+    await expect(answer.getByRole('heading', { name: 'Space station' })).toBeVisible();
+    await expect(answer.locator('app-sky-view')).toBeVisible();
+    await expectAccessible(page);
+    await page.screenshot({ path: 'test-results/light.png', fullPage: true });
+
+    await page.getByLabel('Where you saw it').selectOption('in the north-west');
+    await page.getByLabel('How high').selectOption('low');
+    await expect(answer.getByRole('heading', { name: 'Space station' })).toBeHidden();
+
+    await page.getByLabel('Where you saw it').selectOption('in the south-east');
+    await page.getByRole('radio', { name: 'Stood still' }).check();
+    await page.getByLabel('When').fill('2026-12-28T06:30');
+    await expect(answer.getByRole('heading', { name: 'Venus' })).toBeVisible();
+    await expect(answer).toContainText('Most likely');
+    await expectAccessible(page);
+
+    await page.getByLabel('When').fill('2026-12-20T06:30');
+    await expect(answer).toContainText('Choose a time in the last two days.');
+    await page.getByLabel('When').fill('2026-12-28T06:30');
+    await answer.getByRole('link', { name: 'On the sky map' }).click();
+    await expect(page.getByRole('heading', { name: 'Venus' })).toBeVisible();
+  });
+
   test('a phone is led to the pass', async ({ page, context, isMobile }) => {
     test.skip(!isMobile, 'Computers do not offer it');
     await context.grantPermissions(['accelerometer', 'gyroscope', 'magnetometer']);
@@ -405,6 +440,7 @@ test.describe('online', () => {
       '/eclipses?',
       '/crossings?',
       '/asteroids?',
+      '/light?',
       '/explore?',
       '/about?',
       '/place?',

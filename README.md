@@ -12,6 +12,7 @@ See what is worth looking up for tonight. Pick a place and Vesper shows when the
 - **Eclipses:** how the coming ones will look from your place, minute by minute
 - **Globes:** the Moon, Mars and the Earth to turn, with city lights, polar lights, the shadow that makes satellites fade, and photos of the landings
 - **Crossings:** when and where the space station flies in front of the Moon or the Sun
+- **What was that light?** Say what you saw and when, and learn whether it was the space station, a planet or a plane
 - **Asteroids:** how close, how large and how fast they pass these weeks
 - **Solar system:** where the planets are and when each is at its best
 

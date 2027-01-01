@@ -11,14 +11,14 @@
     <span
       class="light"
       [class]="'light-' + light.kind"
-      [class.max-sm:hidden]="light.behindLabel"
+      [class.@max-3xl:hidden]="light.behindLabel"
       [style.left.%]="light.x"
       [style.top.%]="light.y"
     >
       @if (light.label) {
         <span
           class="absolute top-2 left-0 -translate-x-1/2 text-xs text-paper/85"
-          [class.max-sm:hidden]="!light.onPhone"
+          [class.@max-3xl:hidden]="!light.onPhone"
           >{{ light.label }}</span
         >
       }

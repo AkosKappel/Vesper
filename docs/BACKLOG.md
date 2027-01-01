@@ -107,6 +107,7 @@ IDs are permanent. When an item is done, set the status and add the date with a 
 | G-10 | Photos and facts of landings | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Fourteen landings by NASA on the Moon and Mars. The photos are files in the app ([DEC-25](DECISIONS.md#dec-25-chosen-photos-in-the-app)). |
 | G-11 | Asteroid page | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/asteroids`: a month back and two ahead, with order, filters, a chart of the distances and a comparison of size. |
 | G-12 | Space station in front of the Moon and Sun | 🟠 P2 | ✅ Done | 2026-12-31. Chosen by the owner. Own page at `/crossings`. At four spots found by it, JPL Horizons sees the station less than 0.011 degrees from the middle of the disc, within 0.8 seconds. |
+| G-13 | What was that light? | 🟠 P2 | ✅ Done | 2027-01-01. Chosen by the owner. Own page at `/light`: what someone remembers of a light is compared with the passes, planets and bright stars of that moment. |
 
 ## Ideas
 

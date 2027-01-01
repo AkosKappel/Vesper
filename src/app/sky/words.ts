@@ -12,12 +12,15 @@ export function direction(azimuth: number): number {
   return Math.round((((azimuth % 360) + 360) % 360) / 45) % 8;
 }
 
-export function height(altitude: number, { heights }: Messages): string {
-  if (altitude < 25) return heights[0];
-  if (altitude < 50) return heights[1];
-  if (altitude < 75) return heights[2];
-  return heights[3];
+/** One of four heights, from low to overhead. */
+export function heightLevel(altitude: number): number {
+  if (altitude < 25) return 0;
+  if (altitude < 50) return 1;
+  return altitude < 75 ? 2 : 3;
 }
+
+export const height = (altitude: number, { heights }: Messages): string =>
+  heights[heightLevel(altitude)];
 
 export function cloudLevel(cover: number | null): keyof Messages['clouds'] {
   if (cover === null) return 'unknown';

@@ -45,6 +45,7 @@ describe('texts with directions', () => {
           messages.instruction.look(towards, '20:00'),
           messages.instruction.climbs(messages.heights[2], where),
           messages.live.now(where, messages.heights[3]),
+          messages.light.flew('20:00', where, '20:05', where),
         ];
         for (const text of texts) expect(text).not.toMatch(/(^|\s)(\p{L}+) \2(\s|$)/iu);
       }

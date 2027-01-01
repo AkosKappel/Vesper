@@ -180,6 +180,16 @@
         [pass]="recentPass()"
         [place]="place()"
       />
+      <a routerLink="/light" class="map-link reveal group">
+        <span class="grid size-12 shrink-0 place-items-center rounded-full bg-ground/50">
+          <app-icon class="size-6 text-ember" name="eye" />
+        </span>
+        <span class="grow">
+          <span class="block text-lg font-semibold">{{ messages().light.title }}</span>
+          <span class="block text-pretty text-paper/85">{{ messages().light.teaser }}</span>
+        </span>
+        <app-icon class="rotate-180 transition-transform group-hover:translate-x-1" name="back" />
+      </a>
       <app-asteroids class="panel reveal block empty:hidden" [timeZone]="place().timeZone" />
 
       <div class="px-1 text-sm text-mist">

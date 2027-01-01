@@ -596,6 +596,67 @@ export const EN = {
     here: 'Can be seen from your place',
   },
 
+  light: {
+    title: 'What was that light?',
+    teaser: 'You saw something in the sky and wonder what it was? Find out.',
+    intro: 'Tell what you saw in the last two days. Leave open what you do not remember.',
+    motion: 'What did it do?',
+    motions: {
+      glided: 'Glided steadily across the sky',
+      row: 'Several lights in a row, one behind the other',
+      still: 'Stood still, or nearly',
+      blinked: 'Blinked or had coloured lights',
+      flashed: 'Shot past in a second or two',
+    },
+    when: 'When',
+    wrongTime: 'Choose a time in the last two days. Vesper keeps no orbits for older ones.',
+    where: 'Where you saw it',
+    height: 'How high',
+    heading: 'Where it flew',
+    unknown: 'not sure',
+    phone: 'Point your phone there',
+    keep: 'It was there',
+    answer: 'The answer',
+    waiting: 'Choose what it did, and the answer appears here.',
+    loading: 'Looking at what flew by…',
+    failed: 'The orbits cannot be loaded right now. Try again later.',
+    likely: 'Most likely',
+    possible: 'Perhaps',
+    others: 'Also in the sky then',
+    flew: (start: string, from: string, end: string, to: string) =>
+      from === to ? `From ${start} to ${end} ${to}.` : `From ${start} ${from} to ${end} ${to}.`,
+    highest: (time: string, height: string, where: string) =>
+      `Highest at ${time}, ${height} ${where}.`,
+    planet: 'A planet. It shines calmly and barely moves, so it was still there minutes later.',
+    star: 'A bright star. Low above the horizon stars twinkle strongly and can flash in colours.',
+    unmatched: {
+      glided: {
+        title: 'A plane or a fainter satellite',
+        text: 'None of the brightest satellites flew there at that time. Vesper follows about 150 of them, and thousands of fainter ones can shine up for a moment. A plane far away can look the same until it turns.',
+      },
+      row: {
+        title: 'No train that we know of',
+        text: 'No fresh Starlink train flew by at that time. Planes on the same route or flying lanterns can look like one.',
+      },
+      still: {
+        title: 'Not a planet or a bright star',
+        text: 'None of them stood there at that time. A plane that flies towards you seems to stand still for minutes. A drone or a light on a hill can look like a star too.',
+      },
+      bright: {
+        title: 'Hardly a satellite',
+        text: 'The sky was still too bright to see one. Planes and balloons shine in the light of the Sun, above all when it is low.',
+      },
+    },
+    blinked: {
+      title: 'A plane',
+      text: 'Satellites have no lamps and shine steadily. Red, green and regular flashes belong to planes, helicopters and drones. Without colours and with seconds between the flashes, it may have been an old rocket stage that tumbles.',
+    },
+    flashed: {
+      title: 'A shooting star',
+      text: 'A grain of dust that burned up about 100 km above you. On a clear, dark night a few can be seen every hour. If it took much longer and broke into pieces, it was probably space junk falling down.',
+    },
+  },
+
   eclipses: {
     title: 'Eclipses',
     teaser: 'See how the next ones will look from your place, minute by minute.',

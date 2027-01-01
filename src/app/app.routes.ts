@@ -48,6 +48,11 @@ export const routes: Routes = [
     canActivate: [placeGuard],
   },
   {
+    path: 'light',
+    loadComponent: () => import('./light/light-finder').then(({ LightFinder }) => LightFinder),
+    canActivate: [placeGuard],
+  },
+  {
     path: 'eclipses',
     loadComponent: () => import('./eclipse/eclipses').then(({ Eclipses }) => Eclipses),
     canActivate: [placeGuard],

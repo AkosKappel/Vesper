@@ -1,0 +1,147 @@
+<main id="content" tabindex="-1" class="min-h-dvh">
+  <div class="dusk">
+    <div class="mx-auto max-w-7xl px-5 pt-8 pb-10 sm:px-8 lg:pt-14">
+      <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-5xl">{{ text().title }}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-pretty text-paper/90">{{ text().intro }}</p>
+    </div>
+  </div>
+
+  <div class="mx-auto grid max-w-7xl items-start gap-5 px-4 pt-6 sm:px-8 lg:grid-cols-[2fr_3fr]">
+    <form class="panel grid gap-5" (submit)="$event.preventDefault()">
+      <fieldset>
+        <legend class="title"><app-icon name="eye" />{{ text().motion }}</legend>
+        <div class="mt-4 grid gap-2">
+          @for (name of motions; track name) {
+            <label
+              class="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl px-4 py-2 ring-1 ring-paper/10 transition hover:bg-raised has-checked:bg-raised has-checked:ring-ember has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ember"
+            >
+              <input
+                type="radio"
+                name="motion"
+                class="size-4 shrink-0 accent-ember outline-none"
+                [checked]="motion() === name"
+                (change)="motion.set(name)"
+              />
+              {{ text().motions[name] }}
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <label class="text-sm text-mist">
+        {{ text().when }}
+        <input
+          #whenInput
+          type="datetime-local"
+          class="field"
+          [value]="when()"
+          [min]="limits().first"
+          [max]="limits().last"
+          [attr.aria-invalid]="!time()"
+          (change)="when.set(whenInput.value)"
+        />
+      </label>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="text-sm text-mist">
+          {{ text().where }}
+          <select #whereSelect class="field" (change)="choose({ where: step(whereSelect) })">
+            <option [selected]="direction().where === null">{{ text().unknown }}</option>
+            @for (label of messages().compass; track label) {
+              <option [selected]="direction().where === $index">
+                {{ messages().inThe($index) }}
+              </option>
+            }
+          </select>
+        </label>
+        <label class="text-sm text-mist">
+          {{ text().height }}
+          <select #heightSelect class="field" (change)="choose({ height: step(heightSelect) })">
+            <option [selected]="direction().height === null">{{ text().unknown }}</option>
+            @for (label of messages().heights; track label) {
+              <option [selected]="direction().height === $index">{{ label }}</option>
+            }
+          </select>
+        </label>
+        @if (flew()) {
+          <label class="text-sm text-mist">
+            {{ text().heading }}
+            <select #headingSelect class="field" (change)="heading.set(step(headingSelect))">
+              <option [selected]="heading() === null">{{ text().unknown }}</option>
+              @for (label of messages().compass; track label) {
+                <option [selected]="heading() === $index">{{ messages().towards($index) }}</option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+
+      @if (phone.available) {
+        <div>
+          @if (phone.state() === 'on') {
+            <p class="mb-2 text-sm text-mist">{{ messages().finder.hint }}</p>
+            <button type="button" class="button-main" (click)="choose({})">
+              <app-icon name="check" />{{ text().keep }}
+            </button>
+          } @else {
+            <button type="button" class="button-quiet" (click)="phone.start()">
+              <app-icon class="size-4" name="phone" />{{ text().phone }}
+            </button>
+          }
+          <p role="alert" class="mt-2 text-sm text-mist empty:hidden">
+            {{ phone.state() === 'failed' ? messages().finder.failed : '' }}
+          </p>
+        </div>
+      }
+    </form>
+
+    <section [attr.aria-label]="text().answer" class="panel min-w-0 overflow-hidden">
+      <div aria-live="polite">
+        @if (answer(); as answer) {
+          @if (answer.likely !== null) {
+            <p class="font-medium text-ember">
+              {{ answer.likely ? text().likely : text().possible }}
+            </p>
+          }
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            {{ answer.title }}
+          </h2>
+          @for (line of answer.texts; track line; let first = $first) {
+            <p class="mt-3 max-w-xl text-pretty" [class.text-mist]="!first">{{ line }}</p>
+          }
+        } @else {
+          <p class="text-lg text-pretty text-mist">{{ status() }}</p>
+        }
+      </div>
+
+      @if (answer(); as answer) {
+        @if (answer.pass; as pass) {
+          <div class="dusk -mx-5 mt-6 sm:-mx-7">
+            <app-sky-view class="block" [pass]="pass" [place]="place()" />
+          </div>
+        }
+        @if (answer.light; as light) {
+          <a
+            routerLink="/sky"
+            [queryParams]="{ show: light.name, at: time()!.toISOString() }"
+            class="button-quiet mt-5 w-fit"
+          >
+            <app-icon class="size-4" name="compass" />{{ messages().binoculars.onMap }}
+          </a>
+        }
+        @if (answer.others?.length) {
+          <h3 class="mt-6 font-semibold">{{ text().others }}</h3>
+          <ul class="mt-2 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            @for (other of answer.others; track other.name + other.detail) {
+              <li>
+                <p class="font-medium">{{ other.name }}</p>
+                <p class="text-sm text-mist">{{ other.detail }}</p>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </section>
+  </div>
+</main>
+<app-footer />

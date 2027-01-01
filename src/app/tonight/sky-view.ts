@@ -16,7 +16,8 @@ interface Position {
 @Component({
   selector: 'app-sky-view',
   templateUrl: './sky-view.html',
-  host: { 'aria-hidden': 'true' },
+  // A container, because names give way where the chart is narrow, not only the window.
+  host: { 'aria-hidden': 'true', class: '@container' },
 })
 export class SkyView {
   protected readonly messages = inject(Language).messages;

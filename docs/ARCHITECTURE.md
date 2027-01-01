@@ -52,6 +52,7 @@ src/app/
   eclipse/   the page and the drawing of the coming eclipses
   asteroids/ the page of all asteroids nearby
   crossings/ the space station in front of the Moon and Sun
+  light/     finding out what a light in the sky was (the comparison is sky/identify.ts)
   explore/   globes: landmarks.ts (places and texts), globe.ts (all of three.js), the page,
              and the solar system (planets.ts)
   about/     what the app is and where its data comes from
