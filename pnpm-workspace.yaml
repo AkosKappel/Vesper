@@ -8,3 +8,7 @@ allowBuilds:
   msgpackr-extract: false
   workerd: true
   sharp: true
+# miniflare, a part of wrangler, asks for exactly ws 8.23.1, which has an open advisory. Remove once
+# miniflare uses ws 8.23.4 or later.
+overrides:
+  miniflare>ws: ^8.23.4
