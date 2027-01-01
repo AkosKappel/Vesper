@@ -21,3 +21,4 @@ None.
 | 2026-12-31 | S3 | In the photos of a landing, a press on "Next" while the arrow keys were still scrolling counted from the wrong photo. Found by CI on a slow phone | The shown photo is remembered, and read from the position only when scrolling rests |
 | 2026-12-31 | S3 | A name typed on the sky map before the stars had loaded was answered with "Nothing with this name is up", and Enter did nothing. Found by CI, where a test failed now and then | The list is disabled until it has something to choose from. A test that sometimes fails can be a bug that visitors meet too |
 | 2027-01-01 | S1 | The app stayed empty when the browser blocks storage: the language was read from it while starting | Storage can throw when it is read, not only when it is full. Use `storage.ts` |
+| 2027-01-01 | S3 | Opening `/sitemap.xml` or `/api/satellites` in the browser replaced the offline copy of the app | Not every navigation is a page of the app |
