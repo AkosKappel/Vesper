@@ -10,6 +10,7 @@ BROKEN,2000-001A,2026-12-26T16:04:20.616384,,.0006566,51.6,67.3,170.3,189.7,0,U,
 function setup(stored: string | null = null) {
   const values = new Map(stored ? [['satellites', stored]] : []);
   const env = {
+    ASSETS: { fetch: async (url: URL) => new Response(`file ${url.pathname}`) },
     DATA: {
       get: async (key: string, type?: string) => {
         const value = values.get(key) ?? null;
@@ -93,6 +94,19 @@ describe('worker', () => {
     const head = await setup().get('/api/health', { method: 'HEAD' });
     expect([head.status, await head.text()]).toEqual([503, '']);
     expect((await setup().get('/api/health')).status).toBe(503);
+  });
+
+  it('answers pages of the app with its file, and a missing file with 404', async () => {
+    const { get } = setup();
+
+    for (const path of ['/asteroids', '/explore/planets', '/sky?name=St.%20Moritz&lat=46.5']) {
+      expect(await (await get(path)).text()).toBe('file /');
+    }
+    for (const path of ['/chunk-ABCD1234.js', '/media/font-ABCD1234.woff2']) {
+      const response = await get(path);
+      expect(response.status).toBe(404);
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+    }
   });
 
   it('refuses unknown addresses and methods', async () => {

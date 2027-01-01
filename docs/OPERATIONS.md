@@ -44,7 +44,7 @@ Checked 2026-12-27 ([Workers](https://developers.cloudflare.com/workers/platform
 
 | Limit | Value | Vesper needs |
 | --- | --- | --- |
-| Requests | 100,000 a day | Only `/api/*` counts; static files are free |
+| Requests | 100,000 a day | `/api/*` and addresses without a file count, such as `/moon`; static files are free |
 | CPU time | 10 ms per request, also for scheduled jobs | Reading one KV entry, parsing two CSV files: 7 ms measured on 2026-12-28 |
 | Schedules | 5 per account | 1 |
 | KV reads | 100,000 a day | 1 per request for satellites |

@@ -7,7 +7,8 @@ const KEY = 'satellites';
 /** Four scheduled downloads. After that something is wrong, although the data still works. */
 const OLD = 24 * 3_600_000;
 
-// Only /api/* reaches the Worker; Cloudflare serves the Angular app as static files.
+// Cloudflare serves the Angular app as static files. Only /api/* and addresses without a file
+// reach the Worker.
 export default {
   async fetch(request, env) {
     if (request.method === 'GET') return answer(request, env);
@@ -27,7 +28,10 @@ export default {
 } satisfies ExportedHandler<Env>;
 
 async function answer(request: Request, env: Env): Promise<Response> {
-  switch (new URL(request.url).pathname) {
+  const { pathname } = new URL(request.url);
+  if (!pathname.startsWith('/api/')) return page(request, env);
+
+  switch (pathname) {
     case '/api/satellites':
       return satellites(env);
     case '/api/asteroids':
@@ -41,6 +45,19 @@ async function answer(request: Request, env: Env): Promise<Response> {
     default:
       return problem(404, 'Not found');
   }
+}
+
+/**
+ * Every page of the app is the same file, and the router shows the right one. A name with a dot is
+ * a file that does not exist, such as a script of an older version: the page in its place would
+ * break the app and be kept for as long as a script.
+ */
+async function page(request: Request, env: Env): Promise<Response> {
+  const { pathname } = new URL(request.url);
+  if (pathname.slice(pathname.lastIndexOf('/')).includes('.')) {
+    return problem(404, 'Not found', { 'Cache-Control': 'no-store' });
+  }
+  return env.ASSETS.fetch(new URL('/', request.url));
 }
 
 async function satellites(env: Env): Promise<Response> {
@@ -74,6 +91,6 @@ async function health(env: Env): Promise<Response> {
   );
 }
 
-function problem(status: number, error: string): Response {
-  return Response.json({ error }, { status });
+function problem(status: number, error: string, headers?: HeadersInit): Response {
+  return Response.json({ error }, { status, headers });
 }

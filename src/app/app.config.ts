@@ -8,9 +8,11 @@ import {
   PreloadAllModules,
   provideRouter,
   withInMemoryScrolling,
+  withNavigationErrorHandler,
   withPreloading,
   withViewTransitions,
 } from '@angular/router';
+import { reloadForNewVersion } from './new-version';
 import { enableOffline } from './offline';
 import { routes } from './app.routes';
 
@@ -24,6 +26,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withPreloading(PreloadAllModules),
+      withNavigationErrorHandler(({ error, url }) => void reloadForNewVersion(error, url)),
       withViewTransitions({
         skipInitialTransition: true,
         // Only a change of page fades, not one of the place or the time.

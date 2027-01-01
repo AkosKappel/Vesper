@@ -23,6 +23,7 @@ import { stationTrack } from '../data/station';
 import { Language } from '../language/language';
 import { Combobox } from '../layout/combobox';
 import { Icon } from '../layout/icon';
+import { reloadForNewVersion } from '../new-version';
 import { recentPlaces } from '../place/place';
 import { Calculator } from '../sky/calculator';
 import { Coordinates, nightAt, sameNight } from '../sky/night';
@@ -280,6 +281,7 @@ export class Explore {
         if (left) return;
         this.globe.set(new Globe(this.canvas().nativeElement, () => this.placeLabels()));
       } catch (error) {
+        if (!left && reloadForNewVersion(error)) return;
         console.warn('No 3D view', error);
         this.state.set('failed');
       }

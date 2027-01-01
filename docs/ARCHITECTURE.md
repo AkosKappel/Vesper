@@ -18,7 +18,7 @@ flowchart LR
   app -->|polar lights, Sun| noaa["NOAA"]
 ```
 
-One Cloudflare Worker serves the app as static files and answers `/api/*`. The browser does the calculations.
+One Cloudflare Worker serves the app as static files and answers `/api/*`. For an address without a file it answers with the app, whose router shows the page, or with 404 when the address names a file ([DEC-26](DECISIONS.md#dec-26-the-worker-answers-for-missing-files)). The browser does the calculations.
 
 - **Orbits in the browser:** the free plan allows 10 ms of processing per request, far too little. It also keeps the place on the visitor's device.
 - **CelesTrak through a scheduled job:** it allows one download per update, however many visitors there are.

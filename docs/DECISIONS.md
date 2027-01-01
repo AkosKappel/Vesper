@@ -115,3 +115,7 @@ The surfaces are files in the app instead of map tiles from NASA: three requests
 ## DEC-25: Chosen photos in the app
 
 2026-12-31. The photos of the landings are files in the app, about 4 MB together, and each is loaded only when its landing is chosen. Asking NASA's image library live would find thousands, but many are drawings, charts or duplicates, their captions are long and in English only, and NASA would learn what each visitor looks at. The photos were picked by eye, and their short captions are our own in both languages. A rover's newest pictures were left out for the same reason: most are unprocessed frames.
+
+## DEC-26: The Worker answers for missing files
+
+2027-01-01. Cloudflare's rule for single-page apps answers every unknown address with the page, also a script of an older version, and `_headers` then lets browsers keep that page as a script for a year. So the rule is off and the Worker decides: an address with a dot in its last part is a file and gets 404, any other is a page of the app. Opening a page other than the main one therefore counts as a request to the Worker. An open tab that misses a part after a release reloads once (`src/app/new-version.ts`).
