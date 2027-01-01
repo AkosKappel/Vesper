@@ -32,4 +32,4 @@ None planned. Further features are a choice from the [ideas](BACKLOG.md#ideas).
 - 2026-12-31: photos and facts of landings on the globes.
 - 2026-12-31: asteroid page.
 - 2026-12-31: space station in front of the Moon and Sun.
-- 2027-01-01: "What was that light?", built and not yet deployed.
+- 2027-01-01: "What was that light?" page.

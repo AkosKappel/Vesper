@@ -31,7 +31,7 @@ What each feature does and when it counts as working. Work items are in [BACKLOG
 | [Solar system](#solar-system) | 7 | Shipped | G-07 |
 | [Eclipses](#eclipses) | 7 | Shipped | G-09 |
 | [Crossings](#crossings) | 7 | Shipped | G-12 |
-| [What was that light?](#what-was-that-light) | 7 | In progress | G-13 |
+| [What was that light?](#what-was-that-light) | 7 | Shipped | G-13 |
 
 ## Place
 
