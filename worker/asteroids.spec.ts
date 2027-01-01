@@ -32,6 +32,8 @@ const ANSWER = {
   ],
 };
 
+const env = { API_LIMIT: { limit: async () => ({ success: true }) } } as unknown as Env;
+
 afterEach(() => vi.unstubAllGlobals());
 
 describe('asteroids', () => {
@@ -62,12 +64,27 @@ describe('asteroids', () => {
     });
     const count = async (path: string) => {
       const request = new Request(`https://vesper.test${path}`) as never;
-      return ((await (await worker.fetch(request, {} as Env)).json()) as unknown[]).length;
+      return ((await (await worker.fetch(request, env)).json()) as unknown[]).length;
     };
 
     expect(await count('/api/asteroids')).toBe(5);
     expect(await count('/api/asteroids/all')).toBe(8);
     expect(asked[1]).toMatch(/date-min=\d{4}-\d\d-\d\d&date-max=\d{4}-\d\d-\d\d&sort=date$/);
+  });
+
+  it('lets Cloudflare keep answers for a day, but not errors', async () => {
+    const fetch = vi.fn(async () => Response.json(ANSWER));
+    vi.stubGlobal('fetch', fetch);
+    for (const path of ['/api/asteroids', '/api/asteroids/all', '/api/comets']) {
+      await worker.fetch(new Request(`https://vesper.test${path}`) as never, env);
+    }
+
+    expect(fetch).toHaveBeenCalledTimes(3);
+    for (const call of fetch.mock.calls as unknown[][]) {
+      expect(call[1]).toEqual({
+        cf: { cacheTtlByStatus: { '200-299': 86_400, '300-599': -1 }, cacheEverything: true },
+      });
+    }
   });
 
   it.each([
@@ -80,7 +97,7 @@ describe('asteroids', () => {
 
     const response = await worker.fetch(
       new Request('https://vesper.test/api/asteroids') as never,
-      {} as Env,
+      env,
     );
 
     expect(response.status).toBe(status);

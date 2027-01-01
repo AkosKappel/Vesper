@@ -56,7 +56,7 @@ Strength of the polar lights from 0 to 100 for every degree, about an hour ahead
 
 `https://ssd-api.jpl.nasa.gov/cad.api` with `dist-max`, `date-min`, `date-max` ([documentation](https://ssd-api.jpl.nasa.gov/doc/cad.html))
 
-Close approaches of asteroids. Values arrive as text in arrays, with the column names in `fields`. It sends no CORS header, so the Worker asks for it, and Cloudflare keeps the answer for a day. The diameter is estimated from the brightness `h`, for a light (25%) and a dark (5%) surface.
+Close approaches of asteroids. Values arrive as text in arrays, with the column names in `fields`. It sends no CORS header, so the Worker asks for it, and Cloudflare keeps a good answer for a day and an error not at all. The diameter is estimated from the brightness `h`, for a light (25%) and a dark (5%) surface.
 
 `https://ssd-api.jpl.nasa.gov/sbdb_query.api` with `sb-kind=c` ([documentation](https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html))
 

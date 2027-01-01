@@ -63,10 +63,13 @@ export async function fetchAsteroids(): Promise<Asteroid[]> {
   return ask(`date-min=${day(-PAST)}&date-max=${day(COMING)}&sort=date`);
 }
 
-/** Cloudflare keeps the answer for a day, so JPL is asked rarely however many visitors there are. */
+/**
+ * Cloudflare keeps a good answer for a day, so JPL is asked rarely however many visitors there
+ * are. An error is not kept: the next visitor asks again.
+ */
 async function ask(query: string): Promise<Asteroid[]> {
   const response = await fetch(`${SOURCE}&${query}`, {
-    cf: { cacheTtl: DAY, cacheEverything: true },
+    cf: { cacheTtlByStatus: { '200-299': DAY, '300-599': -1 }, cacheEverything: true },
   });
   if (!response.ok) throw new Error(`JPL answered with status ${response.status}`);
   return parseAsteroids(await response.json());

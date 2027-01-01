@@ -16,6 +16,8 @@ const comet = (name: string, e = '1.0', tp = '2461604.9', m1: string | null = '6
   '16.',
 ];
 
+const env = { API_LIMIT: { limit: async () => ({ success: true }) } } as unknown as Env;
+
 afterEach(() => vi.unstubAllGlobals());
 
 describe('comets', () => {
@@ -44,6 +46,6 @@ describe('comets', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
     const request = new Request('https://vesper.test/api/comets') as never;
-    expect((await worker.fetch(request, {} as Env)).status).toBe(status);
+    expect((await worker.fetch(request, env)).status).toBe(status);
   });
 });

@@ -42,7 +42,7 @@ export function parseComets(
   });
 }
 
-/** Cloudflare keeps the answer for a day. The address changes only once in a hundred days. */
+/** Cloudflare keeps a good answer for a day, an error not at all. The address changes only once in a hundred days. */
 export async function fetchComets(): Promise<Comet[]> {
   const today = Date.now() / 1000 / DAY + UNIX_EPOCH;
   const since = Math.floor((today - OLDEST) / 100) * 100;
@@ -53,7 +53,7 @@ export async function fetchComets(): Promise<Comet[]> {
     'sb-cdata': JSON.stringify(limits),
   });
   const response = await fetch(`https://ssd-api.jpl.nasa.gov/sbdb_query.api?${query}`, {
-    cf: { cacheTtl: DAY, cacheEverything: true },
+    cf: { cacheTtlByStatus: { '200-299': DAY, '300-599': -1 }, cacheEverything: true },
   });
   if (!response.ok) throw new Error(`JPL answered with status ${response.status}`);
   return parseComets(await response.json(), today);
